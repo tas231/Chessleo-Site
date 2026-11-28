@@ -165,6 +165,8 @@ def seo_block(lang, description):
                 "width": 1024,
                 "height": 1024,
             },
+            # Offizieller Kanal (2026-11-28): Damit Suchmaschinen ihn der App zuordnen, nicht einem fremden „chessleo“-Video.
+            "sameAs": ["https://www.youtube.com/@ChessLeoAcademy"],
         },
         "offers": [{"@type": "Offer", "price": price, "priceCurrency": currency} for price, currency in OFFERS],
     }
