@@ -50,6 +50,26 @@ GENERATED_NOTE = "<!-- Generated from /index.html by tools/build_languages.py. E
 
 PRESS_URLS = {"de": "https://chessleo.de/presse.html", "en": "https://chessleo.de/en/press.html"}
 
+# The 32-second trailer (2026-11-28) exists in German and English only: its captions are part of the video. Other
+# language pages lose every <!-- TRAILER:BEGIN --> … <!-- TRAILER:END --> block; /en/ loads trailer-en.mp4.
+# Source: scripts/build_trailer.py in the app repo (YouTube master, re-encoded for the web at 1080p).
+TRAILER_LANGS = ("de", "en")
+TRAILER_BLOCKS = 2  # the button next to the App Store button and the video window
+TRAILER = {
+    "de": {
+        "name": "ChessLeo Academy – Schach lernen für Kinder (Trailer)",
+        "description": "Die werbefreie Schachschule für Kinder von 6 bis 10 in 32 Sekunden: Coach Vogel liest alles "
+                       "vor, 5 Schulklassen, 28 Minispiele, 6.300+ Rätsel und Gegner, die mitwachsen.",
+    },
+    "en": {
+        "name": "ChessLeo Academy – Learn Chess for Kids (Trailer)",
+        "description": "The ad-free chess school for kids aged 6 to 10 in 32 seconds: Coach Bird reads it all aloud, "
+                       "5 school grades, 28 mini-games, 6,300+ puzzles and opponents who grow with your child.",
+    },
+}
+TRAILER_UPLOAD_DATE = "2026-11-28T12:00:00+01:00"
+TRAILER_DURATION = "PT32S"
+
 
 # The school page /schach-ag-grundschule.html is online but unlisted (no link, no sitemap entry, noindex) until the
 # user has checked it (decision 2026-11-23). Add it here again when it goes public.
@@ -170,10 +190,24 @@ def seo_block(lang, description):
         },
         "offers": [{"@type": "Offer", "price": price, "priceCurrency": currency} for price, currency in OFFERS],
     }
-    ld = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
-    lines.append('  <script type="application/ld+json">')
-    lines.extend("  " + line for line in ld.split("\n"))
-    lines.append("  </script>")
+    blocks = [data]
+    if lang in TRAILER_LANGS:
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": TRAILER[lang]["name"],
+            "description": TRAILER[lang]["description"],
+            "inLanguage": HTML_LANG[lang],
+            "thumbnailUrl": f"{SITE}/assets/trailer-thumbnail-{lang}.webp",
+            "contentUrl": f"{SITE}/assets/trailer-{lang}.mp4",
+            "uploadDate": TRAILER_UPLOAD_DATE,
+            "duration": TRAILER_DURATION,
+        })
+    for block in blocks:
+        ld = json.dumps(block, ensure_ascii=False, indent=2).replace("</", "<\\/")
+        lines.append('  <script type="application/ld+json">')
+        lines.extend("  " + line for line in ld.split("\n"))
+        lines.append("  </script>")
     lines.append("  <!-- SEO-LANG:END -->")
     return "\n".join(lines) + "\n"
 
@@ -213,13 +247,18 @@ def build_page(source, i18n, lang, root_description):
 
     # Parts that only exist in German, e.g. the link to the school page.
     page = re.sub(r"[ \t]*<!-- DE-ONLY:BEGIN -->.*?<!-- DE-ONLY:END -->\n", "", page, flags=re.S)
+    if lang not in TRAILER_LANGS:
+        page, removed = re.subn(r"[ \t]*<!-- TRAILER:BEGIN -->.*?<!-- TRAILER:END -->\n", "", page, flags=re.S)
+        if removed != TRAILER_BLOCKS:
+            sys.exit(f"index.html: {removed} TRAILER blocks found, expected {TRAILER_BLOCKS}")
     page, count = translate_body(page, i18n, lang)
 
     # Screenshots and media that exist per language.
     def localize_media(match):
         tag = match.group(0)
         if ('id="heroMockupImg"' in tag or 'id="diplomaMockupImg"' in tag or "data-screen-base=" in tag or
-            'id="gameplayVideo"' in tag or 'id="gameplayVideoSource"' in tag or 'id="gameplayFallbackImg"' in tag):
+            'id="gameplayVideo"' in tag or 'id="gameplayVideoSource"' in tag or 'id="gameplayFallbackImg"' in tag or
+            'id="trailerVideo"' in tag or 'id="trailerSource"' in tag):
             gameplay = 'id="gameplay' in tag
             suffix = MEDIA_LANG.get(lang, lang) if gameplay else lang
             tag = tag.replace("-de.webp", f"-{suffix}.webp").replace("-de.mp4", f"-{suffix}.mp4")
