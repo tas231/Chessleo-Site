@@ -50,10 +50,10 @@ GENERATED_NOTE = "<!-- Generated from /index.html by tools/build_languages.py. E
 
 PRESS_URLS = {"de": "https://chessleo.de/presse.html", "en": "https://chessleo.de/en/press.html"}
 
-# The 32-second trailer (2026-11-28) exists in German and English only: its captions are part of the video. Other
-# language pages lose every <!-- TRAILER:BEGIN --> … <!-- TRAILER:END --> block; /en/ loads trailer-en.mp4.
+# The 32-second trailer (2026-11-28, French added 2026-11-29) exists in German, English and French: its captions are
+# part of the video. Other language pages lose every <!-- TRAILER:BEGIN --> … <!-- TRAILER:END --> block.
 # Source: scripts/build_trailer.py in the app repo (YouTube master, re-encoded for the web at 1080p).
-TRAILER_LANGS = ("de", "en")
+TRAILER_LANGS = ("de", "en", "fr")
 TRAILER_BLOCKS = 2  # the button next to the App Store button and the video window
 TRAILER = {
     "de": {
@@ -65,6 +65,11 @@ TRAILER = {
         "name": "ChessLeo Academy – Learn Chess for Kids (Trailer)",
         "description": "The ad-free chess school for kids aged 6 to 10 in 32 seconds: Coach Bird reads it all aloud, "
                        "5 school grades, 28 mini-games, 6,300+ puzzles and opponents who grow with your child.",
+    },
+    "fr": {
+        "name": "ChessLeo Academy – Apprendre les échecs pour les enfants (Bande-annonce)",
+        "description": "L’école d’échecs sans publicité pour les enfants de 6 à 10 ans en 32 secondes : Coach Oiseau "
+                       "lit tout à voix haute, 5 classes, 28 mini-jeux, 6 300+ énigmes et des adversaires à sa mesure.",
     },
 }
 TRAILER_UPLOAD_DATE = "2026-11-28T12:00:00+01:00"
