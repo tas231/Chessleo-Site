@@ -2729,6 +2729,21 @@
           gameplayFallbackImg.src = '/assets/screen-freeplay-' + mediaLang + '.webp' + mediaVersion;
         }
 
+        // Update 32-second trailer video & poster when available for the language (de, en, fr, zh)
+        const trailerVideo = document.getElementById('trailerVideo');
+        const trailerSource = document.getElementById('trailerSource');
+        const trailerBtn = document.getElementById('trailerBtn');
+        const hasTrailer = ['de', 'en', 'fr', 'zh'].includes(lang);
+        if (trailerBtn) {
+          trailerBtn.hidden = !hasTrailer;
+        }
+        if (hasTrailer && trailerVideo && trailerSource) {
+          const trailerVer = (trailerSource.getAttribute('src').match(/\?v=[^"&]*/) || ['?v=20261130'])[0];
+          trailerSource.src = '/assets/trailer-' + lang + '.mp4' + trailerVer;
+          trailerVideo.poster = '/assets/trailer-poster-' + lang + '.webp' + trailerVer;
+          trailerVideo.load();
+        }
+
         // Remember the language only when the visitor picks it in the menu
         if (remember) {
           try {
