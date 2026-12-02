@@ -1,7 +1,10 @@
 /* Self-hosted web fonts, so the site loads nothing from other servers.
    Cinzel Decorative (700) and Outfit (variable, 400–800), latin and latin-ext subsets as served by Google Fonts.
-   Both are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org);
-   the copyright notices are stored inside the font files. */
+   Both are licensed under the SIL Open Font License 1.1; the full licence texts sit next to the fonts:
+   Cinzel Decorative: Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+     -> /assets/fonts/OFL-CinzelDecorative.txt
+   Outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+     -> /assets/fonts/OFL-Outfit.txt */
 
 /* latin-ext */
 @font-face {
