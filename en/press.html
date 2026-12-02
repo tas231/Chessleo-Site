@@ -110,7 +110,12 @@
     .brand img {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #111a2e 0%, #070c18 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.75);
+      padding: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
@@ -989,7 +994,7 @@
   <header>
     <div class="nav-container">
       <a href="/en/" class="brand">
-        <img src="/assets/logo-modern.jpg?v=1.5.0" alt="ChessLeo Academy Logo">
+        <img src="/assets/logo-print-dark.webp?v=1.0" alt="" width="276" height="276" decoding="async">
         <div class="brand-text">
           <span class="brand-name">ChessLeo Academy</span>
           <span class="brand-tag">Press &amp; Media</span>
