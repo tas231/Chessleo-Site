@@ -14,8 +14,9 @@ for base in screen-zaubertisch screen-design-edel screen-design-bunt screen-scho
 done
 cwebp -quiet -q 82 -m 6 -sharp_yuv screen-freeplay.png -o screen-freeplay.webp
 
-# Logo is shown 148 px wide, avatars 96 px: three times that is enough for every screen.
+# Logo is shown 148 px wide, contact badge 92 px, avatars 96 px: three times that is enough for every screen.
 cwebp -quiet -q 85 -m 6 -alpha_q 90 -resize 444 0 logo-artistic-transparent.png -o logo-artistic-transparent.webp
+cwebp -quiet -q 85 -m 6 -alpha_q 90 -resize 276 0 logo-print-dark.png -o logo-print-dark.webp
 for name in avatar_max avatar_lina avatar_theo avatar_titan; do
   cwebp -quiet -q 82 -m 6 -resize 288 0 "$name.jpg" -o "$name.webp"
 done
