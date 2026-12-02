@@ -37,10 +37,10 @@ PRESSKIT = Path("/Users/tobias/Documents/MacDev/ChessLeo/Pressekit")
 # ships it as LICENSE_Chess_Pieces.txt (licence condition for redistribution).
 PIECE_LICENSE = SITE / "legal" / "LICENSE-cburnett-chess-pieces.txt"
 DATE = (2026, 11, 12, 0, 0, 0)
-STAND = "22.11.2026"
+STAND = "02.12.2026"
 # A kit added or rebuilt later carries its own date; changing STAND would rebuild every kit (and add its size to git
-# again). de: sticker album screenshot back in the kit (2026-11-26).
-STAND_BY_LANG = {"zh-hant": "25.11.2026", "de": "26.11.2026"}
+# again). All 7 kits rebuilt on 2026-12-02 with the new Staunton piece set.
+STAND_BY_LANG: dict[str, str] = {}
 
 # In-game screenshots that must not appear before the matching release (empty: the sticker album is live since 1.0.5).
 NOT_YET_RELEASED: set[str] = set()
