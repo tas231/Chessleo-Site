@@ -2576,7 +2576,7 @@
           trailerBtn.hidden = !hasTrailer;
         }
         if (hasTrailer && trailerVideo && trailerSource) {
-          const trailerVer = (trailerSource.getAttribute('src').match(/\?v=[^"&]*/) || ['?v=20261203'])[0];
+          const trailerVer = (trailerSource.getAttribute('src').match(/\?v=[^"&]*/) || ['?v=20261203b'])[0];
           trailerSource.src = '/assets/trailer-' + lang + '.mp4' + trailerVer;
           trailerVideo.poster = '/assets/trailer-poster-' + lang + '.webp' + trailerVer;
           trailerVideo.load();

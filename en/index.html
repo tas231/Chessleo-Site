@@ -1957,8 +1957,8 @@
     <dialog class="trailer-dialog" id="trailerDialog" aria-labelledby="trailerTitle">
       <span class="sr-only" id="trailerTitle" data-i18n="trailer_title">ChessLeo in 32 seconds</span>
       <button type="button" class="trailer-close" id="trailerClose"><span aria-hidden="true">✕</span><span class="sr-only" data-i18n="trailer_close">Close video</span></button>
-      <video id="trailerVideo" controls playsinline preload="none" width="1920" height="1080" poster="/assets/trailer-poster-en.webp?v=20261203">
-        <source id="trailerSource" src="/assets/trailer-en.mp4?v=20261203" type="video/mp4">
+      <video id="trailerVideo" controls playsinline preload="none" width="1920" height="1080" poster="/assets/trailer-poster-en.webp?v=20261203b">
+        <source id="trailerSource" src="/assets/trailer-en.mp4?v=20261203b" type="video/mp4">
       </video>
     </dialog>
     <script>
@@ -2639,7 +2639,7 @@
           trailerBtn.hidden = !hasTrailer;
         }
         if (hasTrailer && trailerVideo && trailerSource) {
-          const trailerVer = (trailerSource.getAttribute('src').match(/\?v=[^"&]*/) || ['?v=20261203'])[0];
+          const trailerVer = (trailerSource.getAttribute('src').match(/\?v=[^"&]*/) || ['?v=20261203b'])[0];
           trailerSource.src = '/assets/trailer-' + lang + '.mp4' + trailerVer;
           trailerVideo.poster = '/assets/trailer-poster-' + lang + '.webp' + trailerVer;
           trailerVideo.load();
