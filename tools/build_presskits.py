@@ -33,7 +33,7 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent.parent
 ASSETS = SITE / "assets"
 PRESSKIT = Path("/Users/tobias/Documents/MacDev/ChessLeo/Pressekit")
-# BSD-3-Clause notice for the "Classic" piece set (Cburnett, Wikimedia Commons) seen on some screenshots; every kit
+# BSD-3-Clause notice for the "Chess Book" piece set („Schachbuch“, Cburnett, Wikimedia Commons) on the Boutique shot; every kit
 # ships it as LICENSE_Chess_Pieces.txt (licence condition for redistribution).
 PIECE_LICENSE = SITE / "legal" / "LICENSE-cburnett-chess-pieces.txt"
 DATE = (2026, 11, 12, 0, 0, 0)
@@ -118,8 +118,8 @@ Einzelne Bilder in voller Auflösung gibt es auch auf https://chessleo.de/presse
 
 NUTZUNG
 Alle Bilder und Texte dürfen für die redaktionelle Berichterstattung über
-ChessLeo Academy honorarfrei verwendet werden. Auf einigen Screenshots ist das
-Figuren-Set „Klassisch“ von Cburnett und Mitwirkenden (Wikimedia Commons) zu sehen;
+ChessLeo Academy honorarfrei verwendet werden. Auf dem Boutique-Screenshot ist das
+Figuren-Set „Schachbuch“ von Cburnett und Mitwirkenden (Wikimedia Commons) zu sehen;
 dafür gilt zusätzlich die BSD-3-Clause-Lizenz in LICENSE_Chess_Pieces.txt.
 
 KONTAKT
@@ -138,7 +138,7 @@ FOLDERS
 {diploma}
 USAGE
 All images and texts may be used free of charge for editorial coverage of
-ChessLeo Academy. Some screenshots show the “Classic” piece set by Cburnett and
+ChessLeo Academy. The Boutique screenshot in the German kit shows the “Chess Book” piece set by Cburnett and
 contributors (Wikimedia Commons), which is additionally subject to the BSD 3-Clause
 License in LICENSE_Chess_Pieces.txt.
 

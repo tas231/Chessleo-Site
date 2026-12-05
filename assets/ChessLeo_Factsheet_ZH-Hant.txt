@@ -83,6 +83,6 @@ Tobias Schudy 樂意接受採訪、提供引述與背景說明（英文或德文
 使用授權
 --------
 本媒體資料包中的所有截圖、角色插圖、標誌與圖像，均可免費用於報導 ChessLeo Academy 的編輯用途。
-部分截圖中的「經典」棋子造型出自 Cburnett 及其他貢獻者（Wikimedia Commons），
+德文媒體資料包的商店截圖中，「棋譜」棋子造型出自 Cburnett 及其他貢獻者（Wikimedia Commons），
 另適用 BSD 3-Clause 授權（LICENSE_Chess_Pieces.txt，https://chessleo.de/impressum.html#figuren）。
 ============================================================
