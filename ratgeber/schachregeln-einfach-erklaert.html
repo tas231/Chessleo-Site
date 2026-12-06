@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- One address for the site: www.chessleo.de goes to chessleo.de -->
+  <script>
+    if (location.hostname === 'www.chessleo.de') {
+      location.replace('https://chessleo.de' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <!-- German only, hand-written. The board pictures come from tools/build_ratgeber.py, which checks that the mate,
+       stalemate, castling and en passant positions really are what the captions say. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schachregeln einfach erklärt – für Kinder und Eltern – ChessLeo</title>
+  <meta name="description" content="Die Schachregeln einfach erklärt: Aufstellung, wie die Figuren ziehen, Schach, Matt und Patt, Rochade, Umwandlung und en passant – mit Bildern, Tipps für den ersten Spielabend und Poster zum Ausdrucken.">
+  <link rel="canonical" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html">
+  <meta name="apple-itunes-app" content="app-id=6814943166, affiliate-data=ct=ratgeber&amp;pt=129481811">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="ChessLeo Academy">
+  <meta property="og:url" content="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html">
+  <meta property="og:title" content="Schachregeln einfach erklärt – für Kinder und Eltern">
+  <meta property="og:description" content="Alle Regeln auf einer Seite, mit Bildern und einem Poster zum Ausdrucken.">
+  <meta property="og:image" content="https://chessleo.de/assets/ratgeber/poster-vorschau.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-modern.jpg?v=1.6.0" sizes="512x512">
+  <link rel="apple-touch-icon" href="/assets/logo-modern.jpg?v=1.6.0" sizes="512x512">
+  <link href="/assets/fonts/fonts.css?v=20261107" rel="stylesheet">
+  <link href="/ratgeber/ratgeber.css?v=20261206" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">ChessLeo Academy</a>
+      <a href="/ratgeber/">Ratgeber</a>
+      <a href="/#curriculum">Schachschule</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="/ratgeber/">Ratgeber</a> › Schachregeln einfach erklärt</p>
+    <h1>Schachregeln einfach erklärt – für Kinder und Eltern</h1>
+    <p class="lead">Ihr Kind möchte Schach spielen, und Sie wissen die Regeln nicht mehr genau? Hier steht alles Wichtige auf einer Seite, mit Bildern. Die Gangarten der Figuren gibt es zusätzlich als <a href="/ratgeber/schachfiguren-poster.html">Poster zum Ausdrucken</a>.</p>
+
+    <h2>Das Ziel: Matt</h2>
+    <p>Zwei Spieler, Weiß und Schwarz, ziehen abwechselnd. Wer den gegnerischen König so angreift, dass er sich nicht mehr retten kann, setzt ihn <strong>matt</strong> und gewinnt. Der König wird dabei nie geschlagen: Die Partie endet, sobald er matt ist.</p>
+
+    <h2>Brett und Aufstellung</h2>
+    <div class="board-side">
+      <div>
+        <p>Das Brett hat 64 Felder, abwechselnd hell und dunkel. Die Spalten heißen <strong>Linien</strong> und tragen die Buchstaben a bis h, die Zeilen heißen <strong>Reihen</strong> und tragen die Zahlen 1 bis 8. So hat jedes Feld einen Namen, zum Beispiel e4.</p>
+        <ul>
+          <li>Rechts unten liegt ein <strong>helles Feld</strong>.</li>
+          <li>In die Ecken kommen die Türme, daneben die Springer, daneben die Läufer.</li>
+          <li>Die Dame steht <strong>auf ihrer Farbe</strong>: die weiße auf dem hellen Feld d1, die schwarze auf dem dunklen Feld d8. Der König kommt daneben auf e1 und e8.</li>
+          <li>Davor stehen die acht Bauern.</li>
+          <li><strong>Weiß beginnt.</strong></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/aufstellung.webp" width="560" height="560" alt="Grundstellung: Weiß unten, Schwarz oben, rechts unten ein helles Feld" loading="lazy">
+        <figcaption>Die Grundstellung</figcaption>
+      </figure>
+    </div>
+
+    <h2>So ziehen die Figuren</h2>
+    <ul>
+      <li><strong>König:</strong> ein Feld in jede Richtung. Er darf nie auf ein Feld ziehen, das angegriffen ist.</li>
+      <li><strong>Dame:</strong> so weit sie will, gerade und schräg. Sie ist die stärkste Figur.</li>
+      <li><strong>Turm:</strong> so weit er will, gerade nach vorn, nach hinten und zur Seite.</li>
+      <li><strong>Läufer:</strong> so weit er will, aber nur schräg. Er bleibt deshalb immer auf seiner Feldfarbe.</li>
+      <li><strong>Springer:</strong> im „L“, zwei Felder gerade und dann eins zur Seite. Als einzige Figur darf er über andere springen.</li>
+      <li><strong>Bauer:</strong> ein Feld geradeaus vorwärts, beim allerersten Zug auch zwei. Er zieht nie zurück.</li>
+    </ul>
+    <p>Dame, Turm und Läufer dürfen nicht über Figuren hinwegziehen. Alle Bilder dazu stehen auf dem <a href="/ratgeber/schachfiguren-poster.html">Poster „So ziehen die Schachfiguren“</a>.</p>
+
+    <h2>Schlagen</h2>
+    <p>Zieht eine Figur auf ein Feld, auf dem eine gegnerische Figur steht, wird diese geschlagen und vom Brett genommen. Eigene Figuren kann man nicht schlagen. Alle Figuren schlagen so, wie sie ziehen. Nur der <strong>Bauer</strong> ist anders: Er zieht geradeaus, schlägt aber ein Feld schräg nach vorn. Steht direkt vor ihm eine Figur, ist er blockiert.</p>
+
+    <h2>Schach und Matt</h2>
+    <div class="board-side">
+      <div>
+        <p>Wird der König angegriffen, steht er im <strong>Schach</strong>. Dann muss er sofort gerettet werden, und es gibt genau drei Möglichkeiten:</p>
+        <ol>
+          <li>Der König zieht auf ein sicheres Feld.</li>
+          <li>Eine Figur stellt sich zwischen König und Angreifer.</li>
+          <li>Der Angreifer wird geschlagen.</li>
+        </ol>
+        <p>Klappt keine der drei, ist es <strong>Matt</strong>, und die Partie ist vorbei. Einen Zug, nach dem der eigene König im Schach steht, darf man nicht machen.</p>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/regeln-matt.webp" width="560" height="560" alt="Matt: weißer Turm a8 gibt dem schwarzen König e8 Schach, der weiße König e6 bewacht d7, e7 und f7" loading="lazy">
+        <figcaption>Matt: Der Turm greift an, der weiße König bewacht die Felder davor.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Patt und Unentschieden</h2>
+    <div class="board-side">
+      <div>
+        <p><strong>Patt</strong> heißt: Wer am Zug ist, steht nicht im Schach, hat aber keinen erlaubten Zug. Dann endet die Partie unentschieden, auch wenn der andere viel mehr Figuren hat. Wer gewinnt, muss also aufpassen, dass er dem König noch einen Zug lässt.</p>
+        <p>Unentschieden (Remis) endet eine Partie außerdem, wenn beide sich darauf einigen oder wenn keiner mehr mattsetzen kann, zum Beispiel bei König gegen König. Ein Spieler darf Remis verlangen, wenn</p>
+        <ul>
+          <li>dieselbe Stellung zum dritten Mal mit demselben Spieler am Zug vorkommt oder</li>
+          <li>50 Züge lang kein Bauer gezogen und nichts geschlagen wurde.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/regeln-patt.webp" width="560" height="560" alt="Patt: Schwarz ist am Zug, der schwarze König h8 steht nicht im Schach, aber alle Felder um ihn sind bewacht" loading="lazy">
+        <figcaption>Patt: Schwarz ist am Zug, steht nicht im Schach und kann nicht ziehen.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Drei Sonderregeln</h2>
+    <h3>Rochade</h3>
+    <p>König und Turm ziehen in einem einzigen Zug: Der König geht zwei Felder in Richtung Turm, der Turm springt über ihn auf das Feld daneben. Das geht zur kurzen Seite (Turm h1) und zur langen Seite (Turm a1). Erlaubt ist die Rochade nur, wenn</p>
+    <ul>
+      <li>König und Turm vorher noch nicht gezogen haben,</li>
+      <li>alle Felder zwischen ihnen frei sind,</li>
+      <li>der König nicht im Schach steht, über kein angegriffenes Feld zieht und auf keinem landet.</li>
+    </ul>
+    <div class="board-row">
+      <figure>
+        <img src="/assets/ratgeber/regeln-rochade-vorher.webp" width="560" height="560" alt="Vor der kurzen Rochade: weißer König e1, Turm h1, Punkt auf g1" loading="lazy">
+        <figcaption>Vorher: Der König soll nach g1.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/ratgeber/regeln-rochade-nachher.webp" width="560" height="560" alt="Nach der kurzen Rochade: weißer König g1, Turm f1" loading="lazy">
+        <figcaption>Nachher: König g1, Turm f1.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Umwandlung</h3>
+    <p>Erreicht ein Bauer die letzte Reihe auf der anderen Seite, wird er sofort zu einer Dame, einem Turm, einem Läufer oder einem Springer derselben Farbe. Meistens nimmt man die Dame, auch wenn die erste Dame noch auf dem Brett steht.</p>
+
+    <h3>En passant</h3>
+    <div class="board-side">
+      <p>Zieht ein Bauer von seinem Startfeld zwei Felder vor und landet direkt neben einem gegnerischen Bauern, darf dieser ihn schlagen, als wäre er nur ein Feld gezogen. Das geht nur im direkt folgenden Zug. „En passant“ ist Französisch und heißt „im Vorbeigehen“.</p>
+      <figure>
+        <img src="/assets/ratgeber/regeln-en-passant.webp" width="560" height="560" alt="En passant: schwarzer Bauer d5 ist gerade von d7 gekommen, weißer Bauer e5 kann nach d6 ziehen und d5 schlagen" loading="lazy">
+        <figcaption>Schwarz hat gerade d7–d5 gezogen. Weiß darf den Bauern d5 schlagen und landet dabei auf d6.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Berührt – geführt</h2>
+    <p>Im Verein und bei Turnieren gilt: Wer eine eigene Figur absichtlich berührt, muss mit ihr ziehen, wenn das möglich ist. Wer eine gegnerische Figur berührt, muss sie schlagen, wenn das möglich ist. Zu Hause können Sie das lockerer halten, besonders in den ersten Partien.</p>
+
+    <h2>Tipps für den ersten Spielabend</h2>
+    <ul>
+      <li><strong>Mit wenigen Figuren anfangen:</strong> zum Beispiel nur mit Bauern. Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt; wer nicht mehr ziehen kann, verliert. Danach kommt eine Figur nach der anderen dazu.</li>
+      <li><strong>Vor jedem Zug fragen:</strong> „Was droht?“ Greift der andere etwas an? Steht eine Figur ungeschützt?</li>
+      <li><strong>Kurz spielen und loben:</strong> Lieber zwei kurze Partien als eine lange. Ein guter Zug verdient ein Lob, auch wenn die Partie verloren geht.</li>
+      <li><strong>Matt üben:</strong> Das <a href="/ratgeber/schachraetsel-kinder.html">Rätselheft mit 24 × Matt in 1</a> zeigt die wichtigsten Mattbilder, mit Lösungen.</li>
+    </ul>
+
+    <div class="box">
+      <h2>Zum Ausdrucken</h2>
+      <p><a href="/downloads/chessleo-schachfiguren-poster-a4.pdf" download>Poster „So ziehen die Schachfiguren“ (PDF, A4)</a> · <a href="/downloads/chessleo-schachfiguren-poster-a3.pdf" download>A3</a><br>
+      <a href="/downloads/chessleo-schachraetsel-matt-in-1.pdf" download>Rätselheft: 24 × Matt in 1 mit Lösungen (PDF, A4)</a></p>
+      <p>Beides ist kostenlos und darf in Familie, Schule und Verein weitergegeben werden.</p>
+    </div>
+
+    <div class="box">
+      <h2>Schach lernen mit Coach Vogel</h2>
+      <p>In der App ChessLeo Academy führt Coach Vogel Kinder Schritt für Schritt durch das Schachspiel, mit Lektionen, Minispielen und Rätseln. Für iPhone, iPad und Mac, als Einmalkauf ohne Werbung.</p>
+      <p><a class="button" href="https://apps.apple.com/de/app/apple-store/id6814943166?pt=129481811&amp;ct=ratgeber&amp;mt=8" target="_blank" rel="noopener noreferrer">ChessLeo im App Store</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/">Startseite</a>
+      <a href="/ratgeber/">Ratgeber</a>
+      <a href="/#privacy">Datenschutz</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/presse.html">Presse</a>
+    </div>
+  </footer>
+</body>
+</html>

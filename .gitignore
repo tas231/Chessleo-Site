@@ -8,3 +8,7 @@ CLAUDE.md
 # Temp & scratch
 *.tmp
 *.log
+
+# Build output of tools/build_ratgeber.py
+_build/
+__pycache__/

@@ -89,4 +89,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/press.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/press.html"/>
   </url>
+  <url>
+    <loc>https://chessleo.de/ratgeber/</loc>
+  </url>
+  <url>
+    <loc>https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html</loc>
+  </url>
+  <url>
+    <loc>https://chessleo.de/ratgeber/schachraetsel-kinder.html</loc>
+  </url>
+  <url>
+    <loc>https://chessleo.de/ratgeber/schachfiguren-poster.html</loc>
+  </url>
 </urlset>

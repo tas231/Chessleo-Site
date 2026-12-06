@@ -83,7 +83,13 @@ TRAILER_DURATION = "PT32S"
 
 # The school page /schach-ag-grundschule.html is online but unlisted (no link, no sitemap entry, noindex) until the
 # user has checked it (decision 2026-11-23). Add it here again when it goes public.
-GERMAN_ONLY_URLS = []
+# Ratgeber pages (German only, hand-written, since 2026-12-06; plan: docs/RATGEBER_PLAN.md in the app repository).
+GERMAN_ONLY_URLS = [
+    f"{SITE}/ratgeber/",
+    f"{SITE}/ratgeber/schachregeln-einfach-erklaert.html",
+    f"{SITE}/ratgeber/schachraetsel-kinder.html",
+    f"{SITE}/ratgeber/schachfiguren-poster.html",
+]
 
 
 def page_url(lang):
