@@ -1168,6 +1168,59 @@
       font-size: 0.95rem;
     }
 
+    /* --- RATGEBER: kostenlose Artikel und PDFs (nur auf der deutschen Seite) --- */
+    .ratgeber-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .ratgeber-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.9rem;
+      border: 1px solid var(--card-border);
+      border-radius: 1.25rem;
+      background: var(--card-bg);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ratgeber-card:hover,
+    .ratgeber-card:focus-visible {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .ratgeber-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 0.6rem;
+      background: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .ratgeber-card strong {
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+    .ratgeber-card span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .ratgeber-all {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    .ratgeber-all a {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .ratgeber-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* --- FORTSCHRITT: LERNEN, ÜBEN, AN DER CHESSLEO-ELO ABLESEN --- */
     .progress-section {
       background: rgba(16, 185, 129, 0.03);
@@ -1932,7 +1985,8 @@
         <li><a href="#characters" data-i18n="nav_characters">Jouer aux échecs</a></li>
         <li><a href="#privacy" data-i18n="nav_privacy">Confidentialité</a></li>
         <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
-        <li class="nav-meta"><a href="/en/press.html" data-i18n="nav_press">Presse et médias</a>
+        <li class="nav-meta">
+        <a href="/en/press.html" data-i18n="nav_press">Presse et médias</a>
         <span class="nav-sep" aria-hidden="true">•</span>
         <a href="/impressum.html" data-i18n="nav_imprint">Mentions Légales</a>
         <span class="nav-sep" aria-hidden="true">•</span>
@@ -2625,6 +2679,7 @@
         </div>
       </div>
     </section>
+
 
     <!-- FAQ: before the legal block, so parents find it -->
     <section id="faq">
