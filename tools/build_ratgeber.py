@@ -395,6 +395,10 @@ ARTICLE_BOARDS = {
     "regeln-rochade-vorher": ("4k3/8/8/8/8/8/8/4K2R w K - 0 1", dict(dots=["g1"])),
     "regeln-rochade-nachher": ("4k3/8/8/8/8/8/8/5RK1 b - - 0 1", {}),
     "regeln-en-passant": ("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1", dict(dots=["d6"], rings=["d5"])),
+    # Artikel „Ab welchem Alter …“: Mini-Spiele ohne König
+    "alter-bauernkrieg": ("8/pppppppp/8/8/8/8/PPPPPPPP/8", {}),
+    "alter-turm-sammelt": ("8/8/1p4p1/8/8/1p4p1/8/3R4", dict(dots=["d2", "d3", "d4", "d5", "d6", "d7", "d8",
+                                                              "a1", "b1", "c1", "e1", "f1", "g1", "h1"])),
 }
 
 
@@ -449,7 +453,14 @@ def previews(pdf, prefix, pages, width=900):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", choices=["winter", "none"], default="winter")
+    parser.add_argument("--images-only", action="store_true",
+                        help="only the article pictures; leaves the PDFs untouched (Chrome stamps a new date into them)")
     args = parser.parse_args()
+    if args.images_only:
+        BUILD.mkdir(parents=True, exist_ok=True)
+        WEB_ASSETS.mkdir(parents=True, exist_ok=True)
+        article_boards()
+        return
     problems = check_puzzles()
     if problems:
         sys.exit("Rätsel fehlerhaft:\n" + "\n".join(problems))
