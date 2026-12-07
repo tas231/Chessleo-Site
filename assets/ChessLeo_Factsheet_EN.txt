@@ -43,8 +43,8 @@ Tactic Puzzles:     6,300+ tactic puzzles from 500 to 2,500 Elo (including daily
 
 GAME MODES & VISUAL WORLDS
 --------------------------
-Game Modes:         • Play against the computer (4 levels: Leo – Easy, Lina – Medium, Grandpa Theo – Legend, Titan – Super AI)
-                    • ChessLeo Elo: playing-strength number from games against the computer, with a history for parents
+Game Modes:         • Play against the computer (4 opponents: Leo – Easy, Lina – Medium, Grandpa Theo – Legend, Titan – Super AI in 5 levels)
+                    • ChessLeo Elo: playing-strength number from games against the computer, with a history for parents; opponent values approx. 110–225 (Leo), 730 (Lina), 970 (Grandpa Theo), 1240–2880 (Titan), measured in test games between computers, not a FIDE or club rating
                     • Pass & Play (two kids playing together on a single device)
                     • Online games with friends via Apple Game Center (invitation-based)
 Home Screen:        3 selectable designs:

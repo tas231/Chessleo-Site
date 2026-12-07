@@ -43,8 +43,8 @@ Taktik-Rätsel:      6.300+ Taktik-Rätsel von 500 bis 2.500 Elo (inkl. täglich
 
 SPIELMODI & WELTEN
 ------------------
-Spielmodi:          • Freies Spiel gegen den Computer (4 Spielstärken: Leo – Leicht, Lina – Mittel, Opa Theo – Legende, Titan – Super-KI)
-                    • ChessLeo-Elo: Spielstärke-Zahl aus den Partien gegen den Computer, mit Verlauf für Eltern
+Spielmodi:          • Freies Spiel gegen den Computer (4 Gegner: Leo – Leicht, Lina – Mittel, Opa Theo – Legende, Titan – Super-KI in 5 Stufen)
+                    • ChessLeo-Elo: Spielstärke-Zahl aus den Partien gegen den Computer, mit Verlauf für Eltern; Gegnerwerte ca. 110–225 (Leo), 730 (Lina), 970 (Opa Theo), 1240–2880 (Titan), in Testpartien zwischen Computern gemessen, keine DWZ- oder FIDE-Zahl
                     • Pass & Play (zwei Kinder spielen gemeinsam an einem Gerät)
                     • Online-Partien mit Freunden über Apple Game Center (einladungsbasiert)
 Startbildschirm:    3 wählbare Designs:
