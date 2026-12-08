@@ -82,6 +82,10 @@ td.piece { display: flex; gap: 0.5rem; align-items: center; color: var(--text); 
 td.piece img { width: 34px; height: 34px; }
 td.piece small { display: block; color: var(--muted); font-weight: 500; font-size: 0.85rem; }
 
+.note { border-color: rgba(251, 191, 36, 0.45); }
+table.answers th { width: 11rem; }
+figure.screen { max-width: 360px; }
+
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-size: 0.9rem; }
 footer a { margin-right: 1rem; }
 
@@ -93,6 +97,8 @@ footer a { margin-right: 1rem; }
 
 @media (max-width: 520px) {
   h1 { font-size: 1.7rem; hyphens: auto; }
+  table.answers th, table.answers td { display: block; width: auto; }
+  table.answers th { padding-bottom: 0; border-bottom: none; }
   .pages { grid-template-columns: 1fr; }
   table { font-size: 0.9rem; }
 }

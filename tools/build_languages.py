@@ -88,6 +88,7 @@ GERMAN_ONLY_URLS = [
     f"{SITE}/ratgeber/",
     f"{SITE}/ratgeber/schachregeln-einfach-erklaert.html",
     f"{SITE}/ratgeber/schach-lernen-ab-welchem-alter.html",
+    f"{SITE}/ratgeber/gute-schach-app-fuer-kinder.html",
     f"{SITE}/ratgeber/schachraetsel-kinder.html",
     f"{SITE}/ratgeber/schachfiguren-poster.html",
 ]
