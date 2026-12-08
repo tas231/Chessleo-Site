@@ -84,7 +84,7 @@ td.piece small { display: block; color: var(--muted); font-weight: 500; font-siz
 
 .note { border-color: rgba(251, 191, 36, 0.45); }
 table.answers th { width: 11rem; }
-figure.screen { max-width: 360px; }
+figure.screen { max-width: 728px; }
 
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-size: 0.9rem; }
 footer a { margin-right: 1rem; }
@@ -93,6 +93,7 @@ footer a { margin-right: 1rem; }
   .pages { grid-template-columns: 1fr 1fr; }
   .board-side { grid-template-columns: minmax(0, 1fr); }
   .board-side figure { max-width: 300px; }
+  figure.screen { max-width: 420px; }
 }
 
 @media (max-width: 520px) {
