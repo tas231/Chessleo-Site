@@ -164,6 +164,30 @@ def translate_body(page, i18n, lang):
     return page, len(ranges)
 
 
+# Attributes that carry text for screen readers. index.html marks them with the i18n key; the value there is German.
+ATTRIBUTE_KEYS = {"data-i18n-alt": "alt", "data-i18n-aria-label": "aria-label"}
+
+
+def translate_attributes(page, i18n, lang):
+    """Fills alt and aria-label of every element marked data-i18n-alt / data-i18n-aria-label (plain text)."""
+    def fill(match):
+        tag = match.group(0)
+        for source, target in ATTRIBUTE_KEYS.items():
+            key = re.search(source + r'="([^"]+)"', tag)
+            if not key:
+                continue
+            value = (i18n.get(key.group(1)) or {}).get(lang)
+            if not value:
+                sys.exit(f"index.html: no {lang} text for {key.group(1)}")
+            tag, count = re.subn(r'(\s' + target + r'=")[^"]*(")',
+                                 lambda m: m.group(1) + html.escape(value, quote=True) + m.group(2), tag, count=1)
+            if count != 1:
+                sys.exit(f"index.html: {source}=\"{key.group(1)}\" without {target}")
+        return tag
+
+    return re.sub(r'<[a-z][^>]*\sdata-i18n-(?:alt|aria-label)="[^"]*"[^>]*>', fill, page)
+
+
 def app_store_url(lang):
     country = APP_STORE_COUNTRY[lang]
     l_param = APP_STORE_LANG_PARAM.get(lang)
@@ -270,6 +294,7 @@ def build_page(source, i18n, lang, root_description):
         if removed != TRAILER_BLOCKS:
             sys.exit(f"index.html: {removed} TRAILER blocks found, expected {TRAILER_BLOCKS}")
     page, count = translate_body(page, i18n, lang)
+    page = translate_attributes(page, i18n, lang)
 
     # Screenshots and media that exist per language.
     def localize_media(match):
