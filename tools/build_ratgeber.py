@@ -309,7 +309,7 @@ POSTER_PIECES = [
     ("Turm", "T", "5", chess.ROOK, "d4", "Zieht so weit er will: gerade nach vorn, nach hinten und zur Seite."),
     ("Läufer", "L", "3", chess.BISHOP, "c4", "Zieht so weit er will, aber nur schräg. Er bleibt immer auf seiner Feldfarbe."),
     ("Springer", "S", "3", chess.KNIGHT, "d4",
-     "Springt im „L“: zwei Felder gerade, dann eins zur Seite. Er darf über andere Figuren springen."),
+     "Springt im „L“: zwei Felder gerade und eins zur Seite oder eins gerade und zwei zur Seite. Er darf über andere Figuren springen."),
     ("Bauer", "–", "1", chess.PAWN, None,
      "Zieht ein Feld vorwärts, beim ersten Zug auch zwei. Er schlägt schräg nach vorn. Steht eine Figur direkt vor ihm, ist er blockiert."),
 ]
