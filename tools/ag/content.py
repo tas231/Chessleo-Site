@@ -82,7 +82,7 @@ MEETINGS = [
              "„Wer auf einem Stein landet, nimmt ihn. Wer am Ende mehr Steine hat, gewinnt.“"),
             ("40–45", "Abschluss",
              "Merksatz gemeinsam sprechen. Schach-Pass und Rätselblatt 1 austeilen. Figuren zählen und einräumen.",
-             "„Zu Hause: Rätselblatt 1 oder in der App die Lektionen Turm und Läufer. Beides zählt im Schach-Pass.“"),
+             "„Zu Hause: Rätselblatt 1 oder in der App die Lektion Turm oder Läufer. Beides zählt im Schach-Pass.“"),
         ],
         task=dict(
             board="t1-turm-felder", solution_board="t1-turm-felder-loesung",
@@ -115,8 +115,8 @@ MEETINGS = [
              "Geht es überhaupt? (Nur, wenn der Stein auf der Farbe des Läufers liegt.)",
         stuck="Mit nur einer Figur spielen: erst nur Türme, in der zweiten Runde nur Läufer.",
         done="Das Kind legt das Brett richtig hin und zieht Turm und Läufer, ohne zu springen.",
-        home_app="Prolog „Start hier: Was ist Schach?“, Lektionen 1 bis 3, Arena: Feld-Ninja, Turm-Münzrausch, "
-                 "Läufer-Labyrinth",
+        home_app="Lektion 2 „Der Turm“ oder 3 „Der Läufer“, dazu ein Spiel aus der Arena: Turm-Münzrausch oder "
+                 "Läufer-Labyrinth. Wer die App neu hat, beginnt mit dem Prolog „Start hier: Was ist Schach?“",
         home_paper="Rätselblatt 1",
         tight="Aus der Brett-Lektion nur Schritt 4. Den Läufer nur am Brett zeigen.",
     ),
@@ -249,11 +249,11 @@ MEETINGS = [
              "In der AG darf man „Schach“ sagen. Das hilft beiden."),
         ],
         fast="Am Brett: Weißer König f7, weiße Dame g5, schwarzer König h8, Weiß am Zug. Es gibt fünf Züge, die matt "
-             "setzen, und zwei, die Patt machen. Wer findet sie? (Lösung im Lösungsteil.)",
-        stuck="Königsjagd mit Dame und einem Turm mehr Zügen (20) oder gemeinsam mit einem Helferkind.",
+             "setzen, und zwei, die Patt machen. Wer findet sie? (Lösung im Leitfaden bei den Lösungen.)",
+        stuck="Königsjagd mit mehr Zügen (20 statt 15) oder gemeinsam mit einem Helferkind.",
         done="Das Kind zeigt bei einem Schach einen Ausweg und erklärt Matt und Patt mit eigenen Worten. Nicht jedes "
              "Kind schafft das schon, in Treffen 4 kommt Matt noch einmal.",
-        home_app="Lektion 5 „Der König“ ganz, Arena: Matt-Detektiv, Patt-Falle",
+        home_app="Lektion 5 „Der König“ ganz, dazu Arena: Matt-Detektiv oder Patt-Falle",
         home_paper="Rätselblatt 3",
         tight="Ausprobieren nur mit Bild A und B. Königsjagd nur eine Runde je Farbe.",
     ),
@@ -282,9 +282,11 @@ MEETINGS = [
              "Rätselblatt 4, Aufgabe 1: Was kann der Springer schlagen? Am Brett nachstellen.",
              "„Die Dame steht direkt neben dem Springer. Kann er sie schlagen?“"),
             ("20–40", "Spielen",
-             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel. Schnelle Paare spielen danach "
-             "Königsjagd.",
-             "„Sammelt die Steine, aber passt auf: Wer den anderen Springer schlägt, gewinnt sofort.“"),
+             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel. Gut zu wissen: Beide Springer "
+             "starten auf hellen Feldern. Darum kann nur Schwarz den weißen Springer schlagen, Weiß nie. Mit dem "
+             "Farbwechsel ist jedes Kind einmal Jäger. Schnelle Paare spielen danach Königsjagd.",
+             "„Sammelt die Steine. Schwarz darf Jagd auf den weißen Springer machen. Weiß, pass auf, wohin der "
+             "schwarze Springer springen kann!“"),
             ("40–45", "Abschluss",
              "Merksatz sprechen. Rätselblatt 4 austeilen.",
              "„Zu Hause: Rätselblatt 4 oder in der App die Springer-Lektion und den Springer-Parcours.“"),
@@ -301,7 +303,7 @@ MEETINGS = [
             setup="Jedes Kind hat einen Springer. Zehn Spielsteine liegen wie auf dem Bild.",
             rules=["Weiß beginnt, dann wird abgewechselt.",
                    "Der Springer springt über Steine hinweg. Wer auf einem Stein landet, nimmt ihn.",
-                   "Wer den anderen Springer schlägt, gewinnt sofort.",
+                   "Wer den anderen Springer schlägt, gewinnt sofort. Das kann nur Schwarz. Knobelt: Warum?",
                    "Sind alle Steine weg, wird gezählt. Dann Farben tauschen."],
             win="Wer den anderen Springer schlägt, sonst wer mehr Steine hat.",
         ),
@@ -313,7 +315,9 @@ MEETINGS = [
             ("Er schlägt die Figur, über die er springt.",
              "Geschlagen wird nur, wo er landet."),
         ],
-        fast="Rätselblatt 4, Aufgabe 3 (Springer-Sterne), oder Königsjagd.",
+        fast="Knobelfrage: Warum kann Weiß beim Springer-Sammeln den schwarzen Springer nie schlagen? (Ist Weiß am "
+             "Zug, stehen beide Springer auf derselben Farbe. Der weiße Springer landet aber immer auf der anderen.) "
+             "Oder Rätselblatt 4, Aufgabe 3 (Springer-Sterne).",
         stuck="Springer-Sammeln ohne den zweiten Springer: Wer sammelt alle Steine in den wenigsten Zügen?",
         done="Das Kind zeigt alle acht Felder, die ein Springer in der Brettmitte erreicht.",
         home_app="Lektion 6 „Der Springer“, Arena: Springer-Parcours",
@@ -385,7 +389,7 @@ MEETINGS = [
              "(Suchbild).",
         stuck="Bauern-Krieg mit vier Bauern je Seite (zum Beispiel nur auf den vier mittleren Linien).",
         done="Das Kind baut allein richtig auf und zieht und schlägt mit dem Bauern richtig.",
-        home_app="Lektion 7 „Der Bauer“ ganz, Arena: Bauer zur Krone, Der Bauern-Krieg",
+        home_app="Lektion 7 „Der Bauer“ ganz, dazu Arena: Bauer zur Krone oder Der Bauern-Krieg",
         home_paper="Rätselblatt 5, Bauern-Krieg zu Hause spielen",
         tight="Aufbau-Wettlauf fällt weg, die Grundstellung kommt in Treffen 6 noch einmal.",
     ),
@@ -402,14 +406,17 @@ MEETINGS = [
         copies="Rätselblatt 6 und Elternbrief, Seite 2 („Wer Lust hat, macht weiter“) für jedes Kind, Regelkarte für "
                "jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen)",
         app="„8. Die Rochade“",
-        app_plan="Die ganze Lektion: zwei kurze Erklärungen und drei Aufgaben. Etwa 4 Minuten.",
+        app_plan="Bis einschließlich Rochade-Quiz: die Burg, „Ab in die Burg!“ (drei Kinder rochieren nacheinander), "
+                 "die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 6 Minuten. Das "
+                 "letzte Minispiel „Welche Seite ist frei?“ ist für zu Hause.",
         timing=[
-            ("5", "Schnell-Quiz: fünf Fragen aus den Treffen 1 bis 5, die Kinder antworten mit Daumen oder im Chor."),
-            ("5", "App „8. Die Rochade“ am Beamer."),
+            ("3", "Schnell-Quiz: fünf Fragen aus den Treffen 1 bis 5, die Kinder antworten mit Daumen oder im Chor."),
+            ("6", "App „8. Die Rochade“ am Beamer, bis einschließlich Rochade-Quiz."),
+            ("3", "Rochade-Aufgabe am Vorführbrett (unten)."),
             ("3", "Regelkarte vorlesen: Hand geben, Weiß beginnt, berührt – geführt, ein unmöglicher Zug wird "
                   "zurückgenommen, bei Streit Hand heben."),
-            ("25", "Ganze Partie. Nach 10 Minuten kurz anhalten: Wer hat schon rochiert? Steht jemand im Schach? "
-                   "Nach 25 Minuten werden offene Partien gezählt (Figurenwerte)."),
+            ("23", "Ganze Partie. Nach 10 Minuten kurz anhalten: Wer hat schon rochiert? Steht jemand im Schach? "
+                   "Am Ende werden offene Partien gezählt (Figurenwerte)."),
             ("7", "Schach-Pass ansehen, Urkunden überreichen, Elternbrief Seite 2 („Wer Lust hat, macht weiter“) "
                   "mitgeben."),
         ],
@@ -421,22 +428,25 @@ MEETINGS = [
             ("Wie schlägt der Bauer?", "Schräg nach vorn."),
         ],
         steps=[
-            ("0–5", "Schnell-Quiz", "Fünf Fragen (unten), die Kinder antworten im Chor oder mit dem Daumen.",
+            ("0–3", "Schnell-Quiz", "Fünf Fragen (unten), die Kinder antworten im Chor oder mit dem Daumen.",
              "„Daumen hoch, wenn ihr es wisst!“"),
-            ("5–10", "Neues", "App „8. Die Rochade“ am Beamer. Die Kinder sagen bei den Aufgaben laut Ja oder Nein.",
+            ("3–9", "Neues", "App „8. Die Rochade“ am Beamer bis einschließlich Rochade-Quiz (Plan oben). Bei „Ab in die Burg!“ kommen drei Kinder nach vorn, beim Quiz antworten alle laut mit Ja oder Nein.",
              "„Der König zieht zwei Felder zum Turm, und der Turm springt über ihn.“"),
-            ("10–13", "Regeln", "Regelkarte vorlesen, eine Karte je Brett.",
+            ("9–12", "Ausprobieren", "Die Rochade-Aufgabe (unten) am Vorführbrett aufbauen. Die Kinder zeigen mit "
+             "dem Daumen: Darf Weiß kurz rochieren? Und lang?",
+             "„Schaut auf das Feld, über das der König laufen muss. Greift es jemand an?“"),
+            ("12–15", "Regeln", "Regelkarte vorlesen, eine Karte je Brett.",
              "„Berührt – geführt: Wer eine eigene Figur anfasst, zieht mit ihr. Wer einen unmöglichen Zug macht, "
              "nimmt ihn zurück und zieht neu.“"),
-            ("13–38", "Spielen",
-             "Ganze Partie. Nach 10 Minuten „Hände weg vom Brett!“ und zwei Fragen. Danach weiterspielen. Nach 25 "
-             "Minuten offene Partien zählen.",
+            ("15–38", "Spielen",
+             "Ganze Partie. Nach 10 Minuten „Hände weg vom Brett!“ und zwei Fragen. Danach weiterspielen. Bei "
+             "Minute 38 offene Partien zählen.",
              "„Wer hat schon rochiert? Steht gerade ein König im Schach?“"),
             ("38–45", "Abschluss", "Schach-Pass ansehen, Urkunden überreichen, Elternbrief Seite 2 mitgeben.",
              "„Ihr kennt jetzt alle Regeln. Wer Lust hat, macht weiter!“"),
         ],
         task=dict(
-            board="t6-aufgabe",
+            board="t6-aufgabe", label="Ausprobieren am Vorführbrett (3 Minuten)",
             question="Weiß ist am Zug. Darf Weiß kurz rochieren (zum Turm rechts)? Darf Weiß lang rochieren (zum Turm "
                      "links)?",
             solution="Lang ja. Kurz nein: Der König müsste über das Feld neben sich ziehen, und das greift der schwarze "
@@ -462,9 +472,11 @@ MEETINGS = [
         fast="Zweite Partie mit vertauschten Farben, oder das Rätselheft „Matt in 1“.",
         stuck="Ein Helferkind setzt sich dazu und fragt vor jedem Zug: „Steht etwas ungeschützt?“",
         done="Das Kind baut allein auf und spielt eine Partie zu Ende oder bis zum Zählen.",
-        home_app="Lektion 8 „Die Rochade“, Arena: Räuberschach, Freies Spiel gegen Leo",
+        home_app="Lektion 8 „Die Rochade“ ganz (mit „Welche Seite ist frei?“), dazu Räuberschach in der Arena oder "
+                 "Freies Spiel gegen Leo",
         home_paper="Rätselblatt 6",
-        tight="Das Quiz fällt weg. Die Partie hat Vorrang.",
+        tight="Das Quiz fällt weg, die Rochade-Aufgabe wird Hausaufgabe (Rätselblatt 6, Aufgabe 1). Die Partie hat "
+             "Vorrang.",
     ),
 ]
 
@@ -488,7 +500,7 @@ WORKSHEETS = {
                                        "Zügen hin? Male den Weg ein.",
                  boards=["t1-laeufer-weg"], answer="Erst ganz nach links unten an den Rand, dann quer hinauf zum Stern "
                  "(c1–a3–f8). Der andere Weg ist durch den Bauern versperrt."),
-            dict(where="zuhause", text="Wer bin ich?\n„Ich fahre nur gerade, nach vorn und zur Seite,\nich mag lange "
+            dict(where="zuhause", text="Wer bin ich?\n„Ich fahre nur gerade: vor, zurück, zur Seite,\nich mag lange "
                                        "Wege und viel freie Weite.“",
                  line=True, answer="Der Turm."),
         ],
@@ -663,9 +675,10 @@ IDEAS = [
          answer="Der Springer springt nach e7: Schach und Angriff auf die Dame zugleich (Se7+).",
          app="2. Klasse: „Die Springer-Gabel“, Arena: Gabel-Detektiv"),
     dict(title="Klassenturnier", board=None,
-         short="Drei bis vier Partien gegen verschiedene Gegner, am Ende eine Urkunde für alle.",
-         text="Jedes Kind spielt drei bis vier Partien gegen verschiedene Gegner, 15 Minuten je Partie. Sieg 2 "
-              "Punkte, Unentschieden 1. Am Ende gibt es für alle eine Urkunde, nicht nur für die Besten.",
+         short="Zwei Partien je Treffen gegen verschiedene Gegner, Punkte für alle.",
+         text="Jedes Kind spielt zwei Partien gegen verschiedene Gegner, 15 Minuten je Partie. Sieg 2 Punkte, "
+              "Unentschieden 1. Wer mag, spielt im nächsten Treffen zwei weitere Runden. Gelobt werden alle, nicht "
+              "nur die Besten.",
          answer=None,
          app="Freies Spiel gegen Leo, Lina oder Opa Theo"),
 ]

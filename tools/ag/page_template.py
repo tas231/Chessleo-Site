@@ -341,7 +341,7 @@ def meeting(m, web_board, describe, esc):
         {quiz}
         <div class="pair">
           <div>
-            <h4>Ausprobieren</h4>
+            <h4>{esc(t.get("label", "Ausprobieren"))}</h4>
             <div class="with-board"><div class="boards">{task_boards}</div><div><p>{esc(t["question"])}</p>
             <details class="solution"><summary>Lösung zeigen</summary>{sol}<p>{esc(t["solution"])}</p></details></div></div>
           </div>

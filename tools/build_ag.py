@@ -352,7 +352,7 @@ def meeting_pages(m):
     task_w = "62mm" if t.get("board2") else "44mm"
     b = (f'<div class="kicker">Treffen {n} · {esc(m["short"])}</div>'
          f'<div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 1.5mm">'
-         f'<div class="box"><h3>Ausprobieren (5 Minuten)</h3><div style="width:{task_w}">{dias}</div>'
+         f'<div class="box"><h3>{esc(t.get("label", "Ausprobieren (5 Minuten)"))}</h3><div style="width:{task_w}">{dias}</div>'
          f'<p style="margin-top:2mm">{esc(t["question"])}</p>'
          f'<div class="answer">{sol_dia}<p><b>Lösung:</b> {esc(t["solution"])}</p></div></div>'
          f'<div class="box"><h3>Spielen: {esc(g["name"])}</h3><div style="width:44mm">{diagram(g["board"])}</div>'
@@ -368,6 +368,10 @@ def meeting_pages(m):
     if m.get("timing"):
         a = a.replace("<h3>Ablauf</h3>", "<h3>Ablauf (dieses Treffen hat einen eigenen Ablauf)</h3>", 1)
     return [page(a, None), page(b, None)]
+
+
+NOTATION = ("Kurzschrift in Klammern: T = Turm, D = Dame, L = Läufer, S = Springer, x = schlägt, "
+            "+ = Schach, # = Matt. Tb8# heißt: Der Turm zieht nach b8 und setzt matt.")
 
 
 def leitfaden():
@@ -461,7 +465,7 @@ def leitfaden():
         f'<p><b>Patt:</b> Kein Schach, aber der Spieler am Zug kann nicht ziehen. Unentschieden.</p>'
         f'<p><b>Rochade:</b> Der König zieht zwei Felder zu einem Turm, der Turm springt über ihn auf das Feld daneben. '
         f'Nur wenn beide noch nicht gezogen haben, nichts dazwischen steht und der König weder im Schach steht noch '
-        f'über ein angegriffenes Feld zieht.</p>'
+        f'über ein angegriffenes Feld zieht oder darauf landet.</p>'
         f'<p><b>Umwandlung:</b> Ein Bauer auf der letzten Reihe wird zu Dame, Turm, Läufer oder Springer, meistens zur '
         f'Dame.</p>'
         f'<p class="small"><b>Wenn ein Kind fragt:</b> Zieht ein Bauer zwei Felder und landet neben einem gegnerischen '
@@ -521,7 +525,7 @@ def leitfaden():
              'Feld mehr, steht aber nicht im Schach.</p></div>')
     pages.append(page(f'<div class="head"><h2>Lösungen der Rätselblätter</h2></div>'
                       f'<p class="small">Die Zahlen sind die Aufgaben auf dem Blatt, die Buchstaben A, B, C … die Bilder. '
-                      f'Feldnamen wie a2 helfen beim Besprechen: erst die Linie (Buchstabe), dann die Reihe (Zahl).</p>'
+                      f'Feldnamen wie a2 helfen beim Besprechen: erst die Linie (Buchstabe), dann die Reihe (Zahl). {NOTATION}</p>'
                       f'<div class="cols">{"".join(sols[:3])}</div><div class="cols">{"".join(sols[3:])}</div>{fast3}',
                       None))
 
@@ -534,6 +538,7 @@ def leitfaden():
     pages.append(page(
         f'<div class="head"><h2>Wer Lust hat, macht weiter</h2></div>'
         f'<p>Sechs Ideen für weitere Treffen, im gleichen Ablauf. Jede passt in ein Treffen.</p>'
+        f'<p class="small">{NOTATION}</p>'
         f'{"".join(ideas)}', None))
 
     facts = "".join(f"<li><b>{esc(k)}:</b> {esc(v)}</li>" for k, v in C.SCHOOL_FACTS)
