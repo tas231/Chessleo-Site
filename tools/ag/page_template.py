@@ -318,6 +318,10 @@ def meeting(m, web_board, describe, esc):
     sol = ""
     if t.get("solution_board"):
         sol = f'<div class="boards" style="max-width:180px">{figure(t["solution_board"], web_board, describe, esc)}</div>'
+    if t.get("solution_board2"):
+        sol = (f'<div class="boards" style="max-width:360px">'
+               f'{figure(t["solution_board"], web_board, describe, esc, "A")}'
+               f'{figure(t["solution_board2"], web_board, describe, esc, "B")}</div>')
     g = m["game"]
     rules = "".join(f"<li>{esc(r)}</li>" for r in g["rules"])
     mistakes = "".join(f"<li><strong>{esc(f)}</strong> {esc(r)}</li>" for f, r in m["mistakes"])

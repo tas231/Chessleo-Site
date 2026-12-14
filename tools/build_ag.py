@@ -298,6 +298,8 @@ LEITFADEN_CSS = """
 .meetings td:first-child { font-weight: 800; font-size: 11pt; width: 7mm; }
 .task { display: grid; grid-template-columns: 50mm 1fr; gap: 4mm; }
 .solution-dia { width: 34mm; float: right; margin: 0 0 1mm 3mm; }
+.solution-dia.two { width: 100%; float: none; margin: 0 0 1.5mm 0; }
+.solution-dia.two .dia-row figure { flex: 0 0 30mm; max-width: 30mm; }
 .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 5mm; margin-bottom: 2mm; }
 .rules-grid figure p { font-size: 8.8pt; margin-top: 1mm; }
 .observe td, .observe th { border: 0.3mm solid #cbbf9f; height: 8.6mm; }
@@ -346,6 +348,10 @@ def meeting_pages(m):
         dias = (f'<div class="dia-row"><figure>{diagram(t["board"])}<figcaption>A</figcaption></figure>'
                 f'<figure>{diagram(t["board2"])}<figcaption>B</figcaption></figure></div>')
     sol_dia = (f'<div class="solution-dia">{diagram(t["solution_board"])}</div>' if t.get("solution_board") else "")
+    if t.get("solution_board2"):
+        sol_dia = (f'<div class="solution-dia two"><div class="dia-row"><figure>{diagram(t["solution_board"])}'
+                   f'<figcaption>A</figcaption></figure><figure>{diagram(t["solution_board2"])}'
+                   f'<figcaption>B</figcaption></figure></div></div>')
     g = m["game"]
     rules = "".join(f"<li>{esc(r)}</li>" for r in g["rules"])
     mistakes = "".join(f"<tr><td>{esc(f)}</td><td>{esc(r)}</td></tr>" for f, r in m["mistakes"])

@@ -96,6 +96,9 @@ P = {
     "t1-turm-felder": ("8/8/2P5/8/8/2R2n2/8/8", {}),
     "t1-turm-felder-loesung": ("8/8/2P5/8/8/2R2n2/8/8",
                                dict(dots=["c4", "c5", "c2", "c1", "a3", "b3", "d3", "e3"], rings=["f3"])),
+    "t1-laeufer-felder": ("8/8/4P3/8/2B5/8/4n3/8", {}),
+    "t1-laeufer-felder-loesung": ("8/8/4P3/8/2B5/8/4n3/8",
+                                  dict(dots=["d5", "b5", "a6", "b3", "a2", "d3"], rings=["e2"])),
     "t1-laeufer-weg": ("8/8/8/8/8/4P3/8/2B5", dict(stars=["f8"])),
     # Treffen 2 – Dame und Figurenwerte
     "t2-aufgabe": ("8/4b3/3n3r/8/8/8/3Q4/8", {}),
@@ -201,6 +204,14 @@ def check(problems=None, use_stockfish=True):
     b = board(P["t1-turm-felder"][0])
     expect(reach(b, "c3") == names([chess.parse_square(s) for s in
                                     ["c4", "c5", "c2", "c1", "a3", "b3", "d3", "e3", "f3"]]), f"t1 Turmfelder {reach(b, 'c3')}")
+    # Läufer-Felder (Treffen 1, Bild B): eigener Bauer bremst, Springer schlagbar, alle Felder hell
+    b = board(P["t1-laeufer-felder"][0])
+    lf = ["d5", "b5", "a6", "b3", "a2", "d3", "e2"]
+    expect(reach(b, "c4") == sorted(lf), f"t1 Läuferfelder {reach(b, 'c4')}")
+    expect(all(chess.BB_SQUARES[chess.parse_square(s)] & chess.BB_LIGHT_SQUARES for s in lf + ["c4"]),
+           "t1 Läuferfelder nicht alle hell")
+    expect(P["t1-laeufer-felder-loesung"][1]["dots"] + P["t1-laeufer-felder-loesung"][1]["rings"] == lf,
+           "t1 Läuferfelder-Lösung passt nicht zur Prüfung")
     # Läufer-Weg c1 -> f8 in zwei Zügen, e3 ist Mauer: nur über a3
     b = board(P["t1-laeufer-weg"][0])
     via = []

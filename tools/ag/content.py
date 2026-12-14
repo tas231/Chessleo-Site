@@ -60,8 +60,9 @@ MEETINGS = [
         copies="Schach-Pass und Rätselblatt 1 für jedes Kind, Spielkarte „Sammel-Duell“ für jedes Brett",
         app="„1. Das Schachbrett & Grundregeln“, „2. Der Turm“ und „3. Der Läufer“",
         app_plan="Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte "
-                 "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 bis 3. Läufer: nur Schritt 1. Zusammen etwa "
-                 "4 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“: Tippen Sie auf "
+                 "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 und 2. Läufer: Schritt 1, dann die Schritte 2 und 3 "
+                 "überspringen, dann Schritt 4 „Sternenjagd“: Ein Kind kommt nach vorn und sammelt mit dem Läufer "
+                 "vier Sterne ein. Schritt 5 ist für zu Hause. Zusammen etwa 4 bis 5 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“: Tippen Sie auf "
                  "„Überspringen“, sonst wird die Zeit knapp. Die Kinder sehen ihn zu Hause.",
         steps=[
             ("0–5", "Ankommen",
@@ -70,13 +71,16 @@ MEETINGS = [
              "„Schach spielen zwei. Heute lernt ihr die ersten zwei Figuren, und dann spielt ihr gleich mit ihnen.“"),
             ("5–15", "Neues",
              "App am Beamer (Plan oben). Danach am Brett: Brett so drehen, dass rechts unten ein helles Feld liegt. "
-             "Turm und Läufer zeigen, Merksatz an die Tafel.",
+             "Den Turm zeigen: gerade, so weit er will. Dann den Läufer auf ein helles Feld stellen: Ein Kind "
+             "fährt mit dem Finger eine Schräge entlang, ein zweites Kind eine andere. Fragen: Welche Farbe haben "
+             "alle Felder? Merksatz an die Tafel.",
              "„Fahrt mit dem Finger Feld für Feld. Steht etwas im Weg, ist dort Schluss. Steht dort ein Gegner, "
              "darf man ihn schlagen.“"),
             ("15–20", "Ausprobieren",
-             "Aufgabe aus Rätselblatt 1 (Turm-Felder): zu zweit am Brett nachstellen oder auf dem Blatt anmalen. "
-             "Dann gemeinsam auflösen.",
-             "„Welche Felder erreicht der Turm? Was kann er schlagen?“"),
+             "Bild A (Turm-Felder, Rätselblatt 1): zu zweit am Brett nachstellen oder auf dem Blatt anmalen. Bild B "
+             "(Läufer-Felder) bauen Sie am Vorführbrett auf: Die Paare stellen es nach und legen auf jedes Feld, "
+             "das der Läufer erreicht, einen Spielstein. Beide gemeinsam auflösen.",
+             "„Welche Felder erreicht der Turm? Und der Läufer: Welche Farbe haben alle seine Felder?“"),
             ("20–40", "Spielen",
              "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Sind alle Steine weg oder 8 Minuten um: zählen, dann Farben tauschen. "
              "Herumgehen und auf Springen über Figuren achten.",
@@ -86,12 +90,13 @@ MEETINGS = [
              "„Zu Hause: Rätselblatt 1 oder in der App die Lektion Turm oder Läufer. Beides zählt im Schach-Pass.“"),
         ],
         task=dict(
-            board="t1-turm-felder", solution_board="t1-turm-felder-loesung",
-            question="Weißer Turm, weißer Bauer, schwarzer Springer. Welche Felder erreicht der Turm? Was kann er "
-                     "schlagen?",
-            solution="Acht leere Felder (grüne Punkte) und den Springer (roter Kreis). Nach oben ist nach zwei Feldern "
-                     "Schluss: Dort steht der eigene Bauer, und eigene Figuren schlägt man nicht. Hinter dem Springer "
-                     "geht es nicht weiter.",
+            board="t1-turm-felder", board2="t1-laeufer-felder",
+            solution_board="t1-turm-felder-loesung", solution_board2="t1-laeufer-felder-loesung",
+            question="A: Welche Felder erreicht der Turm? Was kann er schlagen? B: Dasselbe für den Läufer. Welche "
+                     "Farbe haben alle seine Felder?",
+            solution="A: Acht Felder (grüne Punkte) und den Springer (roter Kreis). Nach oben bremst der eigene "
+                     "Bauer, denn eigene Figuren schlägt man nicht. B: Sechs Felder und den Springer. Alle Felder "
+                     "sind hell, wie das Feld des Läufers.",
         ),
         game=dict(
             name="Sammel-Duell", board="spiel-sammel-duell",
@@ -119,7 +124,7 @@ MEETINGS = [
         home_app="Lektion 2 „Der Turm“ oder 3 „Der Läufer“, dazu ein Spiel aus der Arena: Turm-Münzrausch oder "
                  "Läufer-Labyrinth. Wer die App neu hat, beginnt mit dem Prolog „Start hier: Was ist Schach?“",
         home_paper="Rätselblatt 1",
-        tight="Aus der Brett-Lektion nur Schritt 4. Den Läufer nur am Brett zeigen.",
+        tight="Brett-Lektion nur Schritt 4, ohne Sternenjagd. Bild B gemeinsam am Vorführbrett.",
     ),
     dict(
         n=2,
