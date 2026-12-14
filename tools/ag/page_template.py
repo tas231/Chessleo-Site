@@ -21,7 +21,7 @@ HEAD = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schach-AG in der Grundschule: Grundkurs in 6 Treffen – ChessLeo</title>
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="Schach-AG in der Grundschule: ein Vorschlag für 6 Treffen zu je 45 Minuten, mit Leitfaden für die Lehrkraft, Rätselblättern, Spielkarten, Urkunde und Elternbrief zum Ausdrucken. Kostenlos.">
+  <meta name="description" content="Schach-AG in der Grundschule: ein Vorschlag für 6 Treffen zu je 45 Minuten, mit Leitfaden für die Lehrkraft, 48 Rätseln, Rätselblättern, Spielkarten, Urkunde und Elternbrief zum Ausdrucken. Kostenlos.">
   <link rel="canonical" href="https://chessleo.de/schach-ag-grundschule.html">
   <meta name="apple-itunes-app" content="app-id=6814943166, affiliate-data=ct=schule&amp;pt=129481811">
 
@@ -118,6 +118,9 @@ HEAD = """<!DOCTYPE html>
     .idea { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--surface); }
     .idea h3 { margin-top: 0; }
     .idea p { margin: 0.3rem 0 0; }
+    .riddles { columns: 2; column-gap: 1.5rem; padding-left: 1.4rem; }
+    .riddles li { break-inside: avoid; }
+    .riddles .st { color: var(--gold); letter-spacing: 0.05em; }
     .button { display: inline-block; padding: 0.7rem 1.2rem; border: 1px solid var(--gold); border-radius: 999px;
               color: var(--gold); font-weight: 700; text-decoration: none; }
     footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-size: 0.9rem; }
@@ -127,6 +130,7 @@ HEAD = """<!DOCTYPE html>
       .routine { flex-direction: column; }
       .routine div { width: auto !important; border-right: 0; border-bottom: 2px solid var(--bg); }
       .ideas { grid-template-columns: 1fr; }
+      .riddles { columns: 1; }
     }
     @media (max-width: 520px) {
       h1 { font-size: 1.7rem; hyphens: auto; }
@@ -181,7 +185,7 @@ def render(C, web_board, describe, esc, counts):
 
     goals = "".join(f"<li>{esc(g)}</li>" for g in C.GOALS)
     add(f"""    <h1>Schach-AG in der Grundschule: Grundkurs in 6&nbsp;Treffen</h1>
-    <p class="lead">Ein Vorschlag für sechs Treffen zu je 45 Minuten, mit Leitfaden, Rätselblättern, Spielkarten und
+    <p class="lead">Ein Vorschlag für sechs Treffen zu je 45 Minuten, mit Leitfaden, Rätseln, Spielkarten und
     Elternbrief zum Ausdrucken. Sie brauchen selbst keine Schachkenntnisse. Passen Sie den Kurs an Ihre Gruppe an: Wer
     Lust hat, macht danach weiter.</p>
     <p><strong>Nach sechs Treffen kann jedes Kind</strong></p>
@@ -194,13 +198,13 @@ def render(C, web_board, describe, esc, counts):
       <a class="download" href="/downloads/chessleo-schach-ag-leitfaden.pdf">
         <img src="/assets/schach-ag/leitfaden-seite-1.webp" width="700" height="990" alt="Titelseite des Leitfadens mit Coach Vogel" loading="lazy">
         <div><strong>Leitfaden für die Lehrkraft</strong>
-        <span>{counts["leitfaden"]} Seiten: Ablauf jedes Treffens mit Sätzen zum Sagen, Aufgaben mit Lösungen, alle Regeln auf einer Seite, Beobachtungsbogen.</span></div>
+        <span>{counts["leitfaden"]} Seiten: Ablauf jedes Treffens mit Sätzen zum Sagen, alle Aufgaben und Rätsel mit Lösungsbildern, alle Regeln auf einer Seite, Beobachtungsbogen.</span></div>
         <span class="get">PDF laden</span>
       </a>
       <a class="download" href="/downloads/chessleo-schach-ag-kopiervorlagen.pdf">
-        <img src="/assets/schach-ag/kopiervorlagen-seite-2.webp" width="700" height="990" alt="Rätselblatt 1 mit Brettbildern zum Anmalen" loading="lazy">
+        <img src="/assets/schach-ag/kopiervorlagen-seite-2.webp" width="700" height="990" alt="Rätsel-Runde 1 mit acht Rätseln und Brettbildern" loading="lazy">
         <div><strong>Kopiervorlagen für die Kinder</strong>
-        <span>{counts["kopiervorlagen"]} Seiten: Schach-Pass, sechs Rätselblätter, Spielkarten mit Startbild, Regelkarte und Urkunde.</span></div>
+        <span>{counts["kopiervorlagen"]} Seiten: Schach-Pass, sechs Rätsel-Runden mit je acht Rätseln, sechs Rätselblätter für zu Hause, Spielkarten mit Startbild, Regelkarte und Urkunde.</span></div>
         <span class="get">PDF laden</span>
       </a>
       <a class="download" href="/downloads/chessleo-schach-ag-elternbrief.pdf">
@@ -215,7 +219,7 @@ def render(C, web_board, describe, esc, counts):
     1“</a> für schnelle Kinder.</p>
 """)
 
-    widths = {"5": 12, "10": 22, "20": 42}
+    widths = {"5": 12, "10": 22, "8": 17, "17": 37}
     bar = "".join(f'<div class="r{i}" style="width:{widths[m]}%"><b>{m} Min</b>{esc(name)}</div>'
                   for i, (m, name, _) in enumerate(C.ROUTINE))
     routine = "".join(f"<li><strong>{esc(name)} ({m} Minuten):</strong> {esc(text)}</li>" for m, name, text in C.ROUTINE)
@@ -223,8 +227,9 @@ def render(C, web_board, describe, esc, counts):
     <h2>So läuft jedes Treffen</h2>
     <div class="routine" aria-hidden="true">{bar}</div>
     <ul>{routine}</ul>
-    <p>Das Spielen fällt nie weg. Wird es knapp, wird die Aufgabe zur Hausaufgabe. Bei einer Doppelstunde laufen zwei
-    Treffen hintereinander. Treffen 6 hat einen eigenen Ablauf.</p>
+    <p>Die Rätsel-Runde hat acht Rätsel von leicht bis knifflig. Niemand muss alle schaffen, aber kein Paar wartet auf
+    die nächste Aufgabe. Das Spielen fällt nie weg. Wird es knapp, geht die Rätsel-Runde mit nach Hause. Bei einer
+    Doppelstunde laufen zwei Treffen hintereinander. Treffen 6 hat einen eigenen Ablauf.</p>
     <p><strong>Sie brauchen:</strong> ein Schachspiel für je zwei Kinder, zehn Spielsteine je Brett (Knöpfe, Münzen
     oder Muggelsteine) und die Kopien. Wer mag, nimmt ein iPad oder einen Mac mit ChessLeo Academy am Beamer dazu.</p>
 """)
@@ -241,11 +246,12 @@ def render(C, web_board, describe, esc, counts):
     kommen zum Schluss, weil sie besondere Regeln haben. Die ganze Partie kommt am Ende.</p>
 
     <h2>Die sechs Treffen im Einzelnen</h2>
-    <p>Hier das Wichtigste zu jedem Treffen. Der Leitfaden hat dazu eine Doppelseite je Treffen.</p>
+    <p>Hier das Wichtigste zu jedem Treffen. Der Leitfaden hat dazu drei Seiten je Treffen, die letzte mit allen
+    Lösungen der Rätsel-Runde.</p>
 """)
 
     for m in C.MEETINGS:
-        add(meeting(m, web_board, describe, esc))
+        add(meeting(m, web_board, describe, esc, C.RAETSEL_RUNDEN[m["n"]]))
 
     app_rows = "".join(f'<tr><td class="n">{m["n"]}</td><td>{esc(m["app"])}</td><td>{esc(m["app_plan"])}</td></tr>'
                        for m in C.MEETINGS)
@@ -268,7 +274,7 @@ def render(C, web_board, describe, esc, counts):
 
     <h2>Wenn Sie selbst kein Schach spielen</h2>
     <p>Das ist kein Hindernis. Der Leitfaden erklärt auf einer Seite alle Regeln mit Brettbildern, und jede Aufgabe hat
-    eine ausgeschriebene Lösung. Lesen Sie vor jedem Treffen die Doppelseite (etwa 10 Minuten). Wer die App hat,
+    eine ausgeschriebene Lösung. Lesen Sie vor jedem Treffen die drei Seiten dazu (etwa 10 Minuten). Wer die App hat,
     spielt die acht Lektionen der 1. Klasse einmal selbst durch.</p>
     <p>Kinder, die schon spielen, sind Ihre Helfer: Sie prüfen den Aufbau, erklären ein Spiel oder spielen gegen die
     Leitung.</p>
@@ -306,7 +312,7 @@ def figure(key, web_board, describe, esc, caption=""):
             f'loading="lazy">{cap}</figure>')
 
 
-def meeting(m, web_board, describe, esc):
+def meeting(m, web_board, describe, esc, rr):
     n = m["n"]
     motto = "".join(f"<p>{esc(t)}</p>" for t in m["motto"])
     steps = "".join(f'<tr><td class="n">{esc(t)}</td><td><strong>{esc(phase)}:</strong> {esc(do)}</td>'
@@ -330,6 +336,8 @@ def meeting(m, web_board, describe, esc):
         quiz = ("<h4>Schnell-Quiz</h4><ol>" +
                 "".join(f"<li>{esc(q)} <em>({esc(a)})</em></li>" for q, a in m["quiz"]) + "</ol>")
     timing = "<p>Dieses Treffen hat einen eigenen Ablauf.</p>" if m.get("timing") else ""
+    riddles = "".join(f'<li>{esc(name)} <span class="st" aria-label="{stars} von 3 Sternen">{"★" * stars}</span></li>'
+                      for _, stars, name, _, _ in rr["items"])
     return f"""
     <details class="meeting" id="treffen-{n}">
       <summary><span class="nr">{n}</span><span><span class="t">{esc(m["title"])}</span><br><span class="g">Spiel: {esc(g["name"])} · App: {esc(m["app"])}</span></span></summary>
@@ -345,7 +353,7 @@ def meeting(m, web_board, describe, esc):
         {quiz}
         <div class="pair">
           <div>
-            <h4>{esc(t.get("label", "Ausprobieren"))}</h4>
+            <h4>{esc(t.get("label", "Rätseln: Aufgabe des Tages"))}</h4>
             <div class="with-board"><div class="boards">{task_boards}</div><div><p>{esc(t["question"])}</p>
             <details class="solution"><summary>Lösung zeigen</summary>{sol}<p>{esc(t["solution"])}</p></details></div></div>
           </div>
@@ -355,6 +363,10 @@ def meeting(m, web_board, describe, esc):
             <div><p>{esc(g["setup"])}</p><ul>{rules}</ul><p><strong>Gewonnen hat:</strong> {esc(g["win"])}</p></div></div>
           </div>
         </div>
+        <h4>Rätsel-Runde {n}: {esc(rr["title"])}</h4>
+        <p>Acht Rätsel auf einer Kopiervorlage, die Paare lösen sie im eigenen Tempo. Die Lösungen mit Lösungsbildern
+        stehen im Leitfaden.</p>
+        <ol class="riddles">{riddles}</ol>
         <h4>Typische Fehler</h4>
         <ul>{mistakes}</ul>
         <p><strong>Geschafft, wenn:</strong> {esc(m["done"])}</p>

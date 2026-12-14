@@ -63,7 +63,8 @@ PALETTES = {"book": ((240, 230, 210), (190, 160, 120)),   # wie im Ratgeber
             "sheet": ((255, 255, 255), (214, 206, 190))}  # Rätselblätter: hell genug zum Anmalen
 
 
-def render(fen, square=90, palette="book", dots=(), rings=(), crosses=(), coins=(), stars=()):
+def render(fen, square=90, palette="book", dots=(), rings=(), crosses=(), coins=(), stars=(), quest=(), arrows=(),
+           area=None):
     board = positions.board(fen)
     light, dark = PALETTES[palette]
     img = Image.new("RGB", (8 * square, 8 * square), light)
@@ -94,6 +95,22 @@ def render(fen, square=90, palette="book", dots=(), rings=(), crosses=(), coins=
         x, y = chess.square_file(sq) * square, (7 - chess.square_rank(sq)) * square
         pi = boards.piece_image(piece, square)
         img.paste(pi, (x, y), pi)
+    for name in quest:  # Geheimfigur: Fragezeichen geometrisch gezeichnet (keine Systemschrift im Bild)
+        x, y = box(name)
+        cx, cy, r, w = x + square / 2, y + square / 2, square * 0.38, max(3, square // 22)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255), outline=(40, 40, 40), width=w)
+        hook, hw, top = square * 0.13, max(4, square // 11), cy - square * 0.08
+        draw.arc([cx - hook, top - hook, cx + hook, top + hook], start=180, end=90, fill=(25, 25, 25), width=hw)
+        draw.line([cx, top + hook - hw / 2, cx, cy + square * 0.1], fill=(25, 25, 25), width=hw)
+        d = square * 0.05
+        draw.ellipse([cx - d, cy + square * 0.2 - d, cx + d, cy + square * 0.2 + d], fill=(25, 25, 25))
+    if area:
+        (f0, r0), (f1, r1) = [(chess.square_file(chess.parse_square(n)), chess.square_rank(chess.parse_square(n)))
+                              for n in area]
+        w = max(4, square // 12)
+        draw.rectangle([min(f0, f1) * square + w / 2, (7 - max(r0, r1)) * square + w / 2,
+                        (max(f0, f1) + 1) * square - w / 2, (8 - min(r0, r1)) * square - w / 2],
+                       outline=(30, 110, 60), width=w)
     for name in dots:
         x, y = box(name)
         r = square * 0.16
@@ -107,6 +124,24 @@ def render(fen, square=90, palette="book", dots=(), rings=(), crosses=(), coins=
         m, w = square * 0.3, max(4, square // 14)
         draw.line([x + m, y + m, x + square - m, y + square - m], fill=(190, 40, 40), width=w)
         draw.line([x + square - m, y + m, x + m, y + square - m], fill=(190, 40, 40), width=w)
+    if arrows:
+        import math
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        pen = ImageDraw.Draw(layer)
+        for a, b in arrows:
+            (ax, ay), (bx, by) = [(box(n)[0] + square / 2, box(n)[1] + square / 2) for n in (a, b)]
+            length = math.hypot(bx - ax, by - ay)
+            ux, uy = (bx - ax) / length, (by - ay) / length
+            head, half, shaft = square * 0.4, square * 0.22, square * 0.07
+            bx, by = bx - ux * square * 0.08, by - uy * square * 0.08
+            sx, sy = ax + ux * square * 0.12, ay + uy * square * 0.12
+            ex, ey = bx - ux * head, by - uy * head
+            px, py = -uy, ux
+            pen.polygon([(sx + px * shaft, sy + py * shaft), (ex + px * shaft, ey + py * shaft),
+                         (ex + px * half, ey + py * half), (bx, by), (ex - px * half, ey - py * half),
+                         (ex - px * shaft, ey - py * shaft), (sx - px * shaft, sy - py * shaft)],
+                        fill=(30, 120, 70, 205))
+        img = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
     return img
 
 
@@ -152,10 +187,16 @@ def describe(key):
             text = ", ".join(f"{PLURAL[n] if len(groups[n]) > 1 else n} {' und '.join(groups[n])}"
                              for n in order if n in groups)
             parts.append(f"{label}: {text}.")
-    for name, label in (("coins", "Spielsteine"), ("stars", "Stern"), ("dots", "Zielfelder"),
-                        ("rings", "Schlagen"), ("crosses", "Falle")):
+    for name, label in (("coins", "Spielsteine"), ("stars", "Stern"), ("quest", "Geheimfigur auf"),
+                        ("dots", "Zielfelder"), ("rings", "Schlagen"), ("crosses", "Falle")):
         if marks.get(name):
             parts.append(f"{label}: {', '.join(marks[name])}.")
+    if marks.get("arrows"):
+        parts.append("Pfeile: " + ", ".join(f"{a} nach {b}" for a, b in marks["arrows"]) + ".")
+    if marks.get("area"):
+        parts.append(f"Quadrat von {marks['area'][0]} bis {marks['area'][1]}.")
+    if not parts:
+        parts.append("Leeres Brett.")
     return " ".join(parts)
 
 
@@ -199,6 +240,20 @@ def rule_boards():
     positions.P["regel-bauer"] = ("8/8/1npn4/2P5/8/8/4P3/8", dict(dots=["e3", "e4"], rings=["b6", "d6"]))
     b = positions.board("8/8/1npn4/2P5/8/8/4P3/8")
     assert positions.captures(b, "c5") == ["b6", "d6"] and b.piece_at(chess.parse_square("c6"))
+
+
+def _star_points():
+    import math
+    return " ".join(f"{10 + (9.5 if i % 2 == 0 else 4) * math.sin(math.pi * i / 5):.2f},"
+                    f"{10.5 - (9.5 if i % 2 == 0 else 4) * math.cos(math.pi * i / 5):.2f}" for i in range(10))
+
+
+STAR = (f'<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><polygon points="{_star_points()}" '
+        f'fill="#f2c230" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"/></svg>')
+
+
+def star_icons(n):
+    return f'<span class="stars" title="{n} von 3 Sternen">{STAR * n}</span>'
 
 
 def esc(text):
@@ -278,7 +333,7 @@ def assemble(title, css, pages, label):
 
 
 def routine_bar():
-    widths = {"5": 11, "10": 22, "20": 45}
+    widths = {"5": 11, "10": 22, "8": 18, "17": 38}
     cells = "".join(f'<div class="r{i}" style="width:{widths[m]}%"><b>{m} Min</b>{esc(name)}</div>'
                     for i, (m, name, _) in enumerate(C.ROUTINE))
     return f'<div class="routine">{cells}</div>'
@@ -310,6 +365,15 @@ LEITFADEN_CSS = """
 .idea p { margin-bottom: 0.8mm; }
 .idea h3 { margin-top: 0; }
 .sol h3 { margin-top: 2.5mm; }
+.rrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 4mm; }
+.rrl { display: grid; grid-template-columns: 35mm 1fr; gap: 2.5mm; border: 0.35mm solid #d6c7a6; border-radius: 2.5mm;
+       padding: 2mm 2.5mm; break-inside: avoid; }
+.rrl p { margin: 0 0 0.8mm; font-size: 8.6pt; line-height: 1.28; }
+.rrl p.q { color: #334155; }
+.rrl .t { font-size: 9.5pt; font-weight: 700; display: flex; align-items: center; gap: 1.2mm; margin-bottom: 0.8mm; }
+.stars { display: inline-flex; gap: 0.3mm; }
+.star { width: 3.2mm; height: 3.2mm; }
+.t .stars { vertical-align: -0.4mm; margin-left: 1.2mm; }
 .sol p { margin-bottom: 0.6mm; font-size: 9pt; line-height: 1.3; }
 """
 
@@ -356,9 +420,9 @@ def meeting_pages(m):
     rules = "".join(f"<li>{esc(r)}</li>" for r in g["rules"])
     mistakes = "".join(f"<tr><td>{esc(f)}</td><td>{esc(r)}</td></tr>" for f, r in m["mistakes"])
     task_w = "62mm" if t.get("board2") else "44mm"
-    b = (f'<div class="kicker">Treffen {n} · {esc(m["short"])}</div>'
+    b = (f'<div class="kicker">Treffen {n} · {esc(m["short"])} · Rätsel-Runde {n} mit Lösungen: nächste Seite</div>'
          f'<div class="cols" style="grid-template-columns: 1fr 1fr; margin-top: 1.5mm">'
-         f'<div class="box"><h3>{esc(t.get("label", "Ausprobieren (5 Minuten)"))}</h3><div style="width:{task_w}">{dias}</div>'
+         f'<div class="box"><h3>{esc(t.get("label", "Rätseln: Aufgabe des Tages"))}</h3><div style="width:{task_w}">{dias}</div>'
          f'<p style="margin-top:2mm">{esc(t["question"])}</p>'
          f'<div class="answer">{sol_dia}<p><b>Lösung:</b> {esc(t["solution"])}</p></div></div>'
          f'<div class="box"><h3>Spielen: {esc(g["name"])}</h3><div style="width:44mm">{diagram(g["board"])}</div>'
@@ -373,7 +437,25 @@ def meeting_pages(m):
          f'<h3>Wird es knapp?</h3><p>{esc(m["tight"])} Das Spielen fällt nie weg.</p></div></div>')
     if m.get("timing"):
         a = a.replace("<h3>Ablauf</h3>", "<h3>Ablauf (dieses Treffen hat einen eigenen Ablauf)</h3>", 1)
-    return [page(a, None), page(b, None)]
+    return [page(a, None), page(b, None), raetsel_loesungen(n)]
+
+
+RR_HOW = ("Die Kinder lösen zu zweit, am Brett oder auf dem Blatt, jedes Paar in seinem Tempo. Ein Stern ist leicht, "
+          "zwei sind mittel, drei zum Knobeln. Niemand muss alle schaffen, was offen bleibt, geht mit nach Hause. "
+          "Zum Schluss ein oder zwei Rätsel gemeinsam besprechen. Kurzschrift: T Turm, D Dame, L Läufer, S Springer, "
+          "x schlägt, + Schach, # Matt.")
+
+
+def raetsel_loesungen(n):
+    rr = C.RAETSEL_RUNDEN[n]
+    items = "".join(
+        f'<div class="rrl"><div>{diagram(key + "-l")}</div><div><div class="t"><span>{i}. {esc(name)}'
+        f'{star_icons(stars)}</span></div><p class="q">{esc(text)}</p><p><b>Lösung:</b> {esc(answer)}</p></div></div>'
+        for i, (key, stars, name, text, answer) in enumerate(rr["items"], start=1))
+    body = (f'<div class="head"><div><div class="kicker">Treffen {n} · Kopiervorlage „Rätsel-Runde {n}“</div>'
+            f'<h2>Rätsel-Runde {n}: {esc(rr["title"])}</h2></div><div class="nr">{n}</div></div>'
+            f'<p class="small">{RR_HOW}</p><div class="rrl-grid">{items}</div>')
+    return page(body, None)
 
 
 NOTATION = ("Kurzschrift in Klammern: T = Turm, D = Dame, L = Läufer, S = Springer, x = schlägt, "
@@ -384,10 +466,10 @@ def leitfaden():
     pages = []
     coach = image_uri(ROOT / "assets" / "coach-vogel-freigestellt-preview.webp")
     toc_items = [("Der Kurs auf einer Seite", 2), ("Vorbereitung", 3), ("Schnellstart: alle Regeln", 4),
-                 ("Die App im Treffen", 5)] + [(f"Treffen {m['n']}: {m['short']}", 6 + 2 * i)
+                 ("Die App im Treffen", 5)] + [(f"Treffen {m['n']}: {m['short']}", 6 + 3 * i)
                                                for i, m in enumerate(C.MEETINGS)] + \
-                [("Häufige Situationen", 18), ("Beobachtungsbogen", 19), ("Lösungen der Rätselblätter", 20),
-                 ("Wer Lust hat, macht weiter", 21), ("Gut zu wissen für Schulen", 22)]
+                [("Häufige Situationen", 24), ("Beobachtungsbogen", 25), ("Lösungen der Rätselblätter", 26),
+                 ("Wer Lust hat, macht weiter", 27), ("Gut zu wissen für Schulen", 28)]
     toc = "".join(f"<li>{esc(t)} <span>· Seite {p}</span></li>" for t, p in toc_items)
     pages.append(page(
         f'<div class="kicker">ChessLeo Academy · Leitfaden für die Lehrkraft</div>'
@@ -399,7 +481,8 @@ def leitfaden():
         f'<img src="{coach}" alt="Coach Vogel"></div>'
         f'<h3 style="margin-top:10mm">Inhalt</h3><ol class="toc">{toc}</ol>'
         f'<div class="box tint" style="margin-top:6mm"><h3>Dazu gehören</h3><ul>'
-        f'<li><b>Kopiervorlagen:</b> Schach-Pass, sechs Rätselblätter, fünf Spielkarten, Regelkarte, Urkunde.</li>'
+        f'<li><b>Kopiervorlagen:</b> Schach-Pass, sechs Rätsel-Runden mit je acht Rätseln, sechs Rätselblätter, '
+        f'fünf Spielkarten, Regelkarte, Urkunde.</li>'
         f'<li><b>Elternbrief</b> zum Ausfüllen: Seite 1 vor dem ersten Treffen, Seite 2 nach dem letzten.</li>'
         f'<li><b>Wer möchte:</b> die App ChessLeo Academy auf einem iPad oder Mac am Beamer. Der Kurs funktioniert '
         f'auch ohne App.</li></ul><p class="small">Alles kostenlos auf chessleo.de/schach-ag-grundschule.html</p></div>',
@@ -411,8 +494,10 @@ def leitfaden():
         f'<p><b>Nach sechs Treffen kann jedes Kind</b></p><ul>{goals}</ul>'
         f'<h3>Jedes Treffen läuft gleich ab (45 Minuten)</h3>{routine_bar()}'
         f'<ul>' + "".join(f"<li><b>{esc(name)} ({m} Min):</b> {esc(text)}</li>" for m, name, text in C.ROUTINE) +
-        f'</ul><p>Das <b>Spielen fällt nie weg</b>. Wird es knapp, wird die Aufgabe zur Hausaufgabe. Bei einer '
-        f'Doppelstunde: zwei Treffen hintereinander, dazwischen 5 Minuten Pause. Treffen 6 hat einen eigenen Ablauf.</p>'
+        f'</ul><p>Die <b>Rätsel-Runde</b> hat acht Rätsel von leicht bis knifflig. Niemand muss alle schaffen, aber '
+        f'kein Paar wartet auf die nächste Aufgabe. Das <b>Spielen fällt nie weg</b>. Wird es knapp, geht die '
+        f'Rätsel-Runde mit nach Hause. Bei einer Doppelstunde: zwei Treffen hintereinander, dazwischen 5 Minuten '
+        f'Pause. Treffen 6 hat einen eigenen Ablauf.</p>'
         f'<h3>Die sechs Treffen</h3>{overview_table()}'
         f'<h3>Warum diese Reihenfolge?</h3><p>Erst die Figuren, die gerade und schräg fahren (Turm, Läufer, Dame). Dann '
         f'der König mit Schach, Matt und Patt. Springer und Bauer kommen zum Schluss, weil sie besondere Regeln haben. '
@@ -428,18 +513,19 @@ def leitfaden():
         f'<li>Raum: Tische zu zweit, ein Tisch vorn für das Vorführbrett.</li>'
         f'<li>Ein Schachspiel für je zwei Kinder, dazu ein Vorführbrett oder ein großes Brett.</li>'
         f'<li>Zehn Spielsteine je Brett (Knöpfe, Münzen oder Muggelsteine).</li>'
-        f'<li>Kopien: Schach-Pass und Rätselblatt 1 für jedes Kind, Spielkarten für jedes Brett.</li>'
+        f'<li>Kopien: Schach-Pass, Rätsel-Runde 1 und Rätselblatt 1 für jedes Kind, Spielkarten für jedes '
+        f'Brett.</li>'
         f'<li>Ein Stempel oder Sticker für den Schach-Pass (abhaken geht auch).</li>'
         f'<li>Elternbrief ausgefüllt und verteilt.</li>'
         f'<li>Kinderliste in den Beobachtungsbogen eingetragen.</li>'
         f'<li>Wer mit der App arbeitet: Gerät, Beamer mit Ton, passender Adapter. Die acht Lektionen der 1. Klasse '
         f'einmal selbst durchspielen (zusammen etwa eine Stunde). Das ist zugleich Ihr Schachkurs.</li></ul></div>'
         f'<div><h3>Vor jedem Treffen (10 Minuten)</h3><ul class="check">'
-        f'<li>Die Doppelseite des Treffens lesen.</li>'
+        f'<li>Die drei Seiten des Treffens lesen.</li>'
         f'<li>Merksatz an die Tafel schreiben.</li>'
         f'<li>Je Brett die Figuren und die Spielkarte bereitlegen.</li>'
         f'<li>Die Lektion des Tages in der App öffnen, Ton prüfen.</li>'
-        f'<li>Rätselblätter kopieren.</li></ul>'
+        f'<li>Rätsel-Runde und Rätselblatt kopieren.</li></ul>'
         f'<h3>AG-Regeln (für das erste Treffen)</h3><ul>{rules}</ul>'
         f'<h3>Tipp</h3><p>Legen Sie auf jedes Brett die Spielkarte des Tages. Dann bauen die Kinder selbst auf, und '
         f'Sie müssen keine Stellung auswendig wissen.</p></div></div>'
@@ -618,6 +704,19 @@ KOPIEN_CSS = """
 .sig { margin: 22mm auto 2mm; max-width: 120mm; border-top: 0.35mm solid #222; font-size: 9pt; padding-top: 1mm; }
 .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
 .sigs .sig { margin-top: 26mm; width: 100%; }
+.rr-intro { font-size: 9.5pt; margin: 0 0 2.5mm; display: flex; align-items: center; gap: 1.5mm; flex-wrap: wrap; }
+.rr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 4mm; }
+.rr { display: grid; grid-template-columns: 44mm 1fr; gap: 2.5mm; border: 0.35mm solid #d6c7a6; border-radius: 2.5mm;
+      padding: 2mm 2.5mm; break-inside: avoid; }
+.rr p { font-size: 10pt; line-height: 1.3; margin: 0; }
+.rr .t { font-size: 10.5pt; font-weight: 700; display: flex; align-items: flex-start; gap: 1.5mm; line-height: 1.25;
+         margin-bottom: 1mm; }
+.rr .t .tick { margin-top: 0.2mm; }
+.t .stars { vertical-align: -0.4mm; margin-left: 1.4mm; }
+.tick { display: inline-block; flex: none; width: 3.8mm; height: 3.8mm; border: 0.4mm solid #0f172a;
+        border-radius: 0.7mm; }
+.stars { display: inline-flex; gap: 0.3mm; }
+.star { width: 3.4mm; height: 3.4mm; }
 """
 
 
@@ -663,6 +762,22 @@ def worksheet(n):
     return pages
 
 
+def raetsel_runde(n):
+    rr = C.RAETSEL_RUNDEN[n]
+    coach = image_uri(ROOT / "assets" / "coach-vogel-freigestellt-preview.webp", 240)
+    items = "".join(
+        f'<div class="rr"><div>{diagram(key, "sheet")}</div><div><div class="t"><span class="tick"></span>'
+        f'<span>{i}. {esc(name)}{star_icons(stars)}</span></div><p>{esc(text)}</p></div></div>'
+        for i, (key, stars, name, text, _) in enumerate(rr["items"], start=1))
+    body = (f'<div class="sheet-head"><div><div class="kicker">Schach-AG · Rätsel-Runde {n}</div>'
+            f'<h2>{esc(rr["title"])}</h2><div class="name">Name:<span></span></div>'
+            f'<div class="coachline">{esc(rr["coach"])}</div></div><img src="{coach}" alt="Coach Vogel"></div>'
+            f'<p class="rr-intro">Löst zu zweit, am Brett oder auf dem Blatt. Hakt ab, was ihr geschafft habt. '
+            f'{star_icons(1)} leicht {star_icons(2)} mittel {star_icons(3)} zum Knobeln</p>'
+            f'<div class="rr-grid">{items}</div>')
+    return [page(body, "Schach-AG, Rätsel-Runde")]
+
+
 def game_card(m):
     g = m["game"]
     rules = "".join(f"<li>{esc(r)}</li>" for r in g["rules"])
@@ -690,6 +805,7 @@ def kopiervorlagen():
         f'wenn du es kannst!</div></div><img src="{coach}" alt="Coach Vogel"></div>'
         f'<div class="pass">{"".join(stations)}</div>', "Schach-AG, Schach-Pass"))
     for n in C.WORKSHEETS:
+        pages.extend(raetsel_runde(n))
         pages.extend(worksheet(n))
     cards = [m for m in C.MEETINGS]
     for i in range(0, len(cards), 2):
@@ -733,11 +849,11 @@ def elternbrief():
             f'<h3>Die Termine</h3><div class="dates">{dates}</div>'
             f'<p>Ort: <span class="fill"></span> &nbsp; Uhrzeit: <span class="fill" style="min-width:35mm"></span></p>'
             f'<h3>So läuft ein Treffen</h3>'
-            f'<p>Erst lernen die Kinder etwas Neues, oft mit einer kurzen Lektion am großen Bildschirm. Danach spielen '
-            f'sie zu zweit am Brett, die meiste Zeit mit kleinen Spielen, in denen nur die neuen Figuren mitmachen.</p>'
+            f'<p>Erst lernen die Kinder etwas Neues, oft mit einer kurzen Lektion am großen Bildschirm. Dann lösen sie '
+            f'zu zweit Rätsel und spielen am Brett, meist kleine Spiele, in denen nur die neuen Figuren mitmachen.</p>'
             f'<h3>Üben zu Hause (etwa 10 Minuten in der Woche)</h3><ul>'
-            f'<li><b>Rätselblatt:</b> Nach jedem Treffen bringt Ihr Kind ein Blatt mit. Es freut sich, wenn Sie '
-            f'mitraten.</li>'
+            f'<li><b>Rätselblatt:</b> Nach jedem Treffen bringt Ihr Kind ein Blatt mit, oft auch offene Rätsel aus '
+            f'dem Treffen. Es freut sich, wenn Sie mitraten.</li>'
             f'<li><b>Mitspielen:</b> Haben Sie ein Schachbrett? Lassen Sie sich das Spiel der Woche erklären und spielen '
             f'Sie eine Runde mit. Sie müssen dafür kein Schach können.</li>'
             f'<li><b>Wer möchte, mit einer App:</b> In der AG nutzen wir ChessLeo Academy (iPhone, iPad, Mac). Coach '
@@ -830,7 +946,7 @@ def main():
     rule_boards()
 
     page_counts = {"leitfaden": len(leitfaden()), "kopiervorlagen": len(kopiervorlagen())}
-    assert page_counts["leitfaden"] == 22, "Inhaltsverzeichnis des Leitfadens anpassen"
+    assert page_counts["leitfaden"] == 28, "Inhaltsverzeichnis des Leitfadens anpassen"
     page_html = page_template.render(C, web_board, describe, esc, page_counts)
     texts = [("Seite", page_html)]
     docs = []

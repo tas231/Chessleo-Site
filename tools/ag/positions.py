@@ -5,7 +5,8 @@ Alle Stellungen sind eigene. Die Stellungen aus dem alten Kurs (Nov. 2026) wurde
 („am besten“, „gewinnt die Dame“) prüft zusätzlich Stockfish, wenn er installiert ist.
 
 Feld-Markierungen für boards: dots = Zielfelder (grün), rings = Schlagfelder (rot), crosses = verboten,
-coins = Spielsteine, stars = Sterne.
+coins = Spielsteine, stars = Sterne, quest = Fragezeichen (Geheimfigur), arrows = Pfeile (von, nach),
+area = Rahmen um ein Rechteck (Ecke, Ecke).
 """
 import shutil
 import subprocess
@@ -117,9 +118,7 @@ P = {
     # Treffen 4 – Springer
     "t4-aufgabe": ("8/8/2np4/3qbr2/3N4/8/8/8", {}),
     "t4-aufgabe-loesung": ("8/8/2np4/3qbr2/3N4/8/8/8", dict(rings=["c6", "f5"], crosses=["d5", "e5", "d6"])),
-    "t4-sterne-1": ("8/8/8/8/8/8/8/6N1", dict(stars=["e2"])),
-    "t4-sterne-2": ("8/8/8/8/8/8/8/1N6", dict(stars=["e4"])),
-    "t4-sterne-3": ("8/8/8/8/8/8/8/N7", dict(stars=["b2"])),
+    "t4-weg": ("8/3N4/8/1r4b1/8/8/8/8", dict(stars=["a6"])),
     "t4-mitte": ("8/8/8/8/4N3/8/8/8", {}),
     "t4-ecke": ("8/8/8/8/8/8/8/7N", {}),
     # Treffen 5 – Bauer und Grundstellung
@@ -269,10 +268,9 @@ def check(problems=None, use_stockfish=True):
     b = board(P["t4-aufgabe"][0])
     expect(captures(b, "d4") == ["c6", "f5"], f"t4 Springer schlägt {captures(b, 'd4')}")
     expect(defenders(b, "f5") == [] and defenders(b, "c6") == ["d5"], "t4 Turm frei, Springer von der Dame gedeckt")
-    for key, goal, n in (("t4-sterne-1", "e2", 1), ("t4-sterne-2", "e4", 2), ("t4-sterne-3", "b2", 4)):
-        start = next(chess.square_name(s) for s, p in board(P[key][0]).piece_map().items())
-        d = knight_distance(start, goal)
-        expect(d == n, f"{key}: {start}->{goal} = {d}, erwartet {n}")
+    b = board(P["t4-weg"][0])
+    length, routes = safe_routes(b, "d7", "a6")
+    expect((length, routes) == (4, [["d7", "f8", "e6", "c7", "a6"]]), f"t4 Schleichweg: {length} {routes}")
     expect(len(board(P["t4-mitte"][0]).attacks(chess.parse_square("e4"))) == 8, "t4 Mitte 8")
     expect(len(board(P["t4-ecke"][0]).attacks(chess.parse_square("h1"))) == 2, "t4 Ecke 2")
 
@@ -365,6 +363,8 @@ def check(problems=None, use_stockfish=True):
     b = board(P["idee-gabel"][0])
     expect(b.is_valid() and "Ne7+" in [b.san(m) for m in b.legal_moves], "Idee Gabel")
 
+    check_raetsel(expect, use_stockfish)
+
     if use_stockfish and shutil.which("stockfish"):
         for key, want in (("idee-retter", "Bxe8"), ("idee-gabel", "Ne7+")):
             best, score = stockfish_best(P[key][0])
@@ -423,6 +423,532 @@ def mate_in_three_staircase(b):
                 if "Rb8#" not in [b3.san(m) for m in b3.legal_moves]:
                     return False
     return True
+
+
+# --- Rätsel-Runden (14.12.2026): acht Rätsel je Treffen, ★ bis ★★★ -----------------------------------------------
+# rrN-i = Rätsel i der Runde N (Kopiervorlage), rrN-i-l = Lösungsbild (Leitfaden). Texte: content.RAETSEL_RUNDEN.
+# Ohne Zugrecht = Bild ohne Könige; Schwarz zieht dann nicht (Wege, Rettung, Sammeln).
+
+EMPTY = "8/8/8/8/8/8/8/8"
+RR = {
+    # 1: Turm und Läufer
+    "rr1-1": ("8/3p2n1/8/8/8/8/8/8", dict(quest=["d4"])),
+    "rr1-1-l": ("8/3p2n1/8/8/3B4/8/8/8", dict(arrows=[("d4", "g7")], rings=["g7"])),
+    "rr1-2": ("8/8/8/8/8/8/8/2B5", dict(coins=["e4", "c6", "g2", "f4", "b6", "h6"])),
+    "rr1-2-l": ("8/8/8/8/8/8/8/2B5", dict(coins=["e4", "c6", "g2", "f4", "b6", "h6"], crosses=["e4", "c6", "g2"])),
+    "rr1-3": ("3R4/8/8/2b2n2/8/8/8/8", {}),
+    "rr1-3-l": ("3R4/8/8/2b2n2/8/8/8/8", dict(arrows=[("d8", "d5")], rings=["c5", "f5"])),
+    "rr1-4": ("2b5/8/2B5/5r2/8/3r4/8/8", {}),
+    "rr1-4-l": ("2b5/8/2B5/5r2/8/3r4/8/8", dict(arrows=[("c6", "e4")], rings=["f5", "d3"], crosses=["d7"])),
+    "rr1-5": ("8/8/8/2b5/5R2/8/2b5/8", dict(stars=["a2"])),
+    "rr1-5-l": ("8/8/8/2b5/5R2/8/2b5/8", dict(stars=["a2"], arrows=[("f4", "f1"), ("f1", "a1"), ("a1", "a2")],
+                                             crosses=["f2", "a4"])),
+    "rr1-6": ("8/8/2r5/B5b1/8/8/8/r7", {}),
+    "rr1-6-l": ("8/8/2r5/B5b1/8/8/8/r7", dict(arrows=[("a5", "b4")], crosses=["b6", "c7", "d8", "c3", "d2", "e1"])),
+    "rr1-7": ("3b4/5R2/8/8/r7/2B5/8/8", dict(coins=["b4", "e5", "f6", "g6", "b7", "c7"])),
+    "rr1-7-l": ("3b4/5R2/8/8/r7/2B5/8/8", dict(coins=["b4", "e5", "f6", "g6", "b7", "c7"], arrows=[("c3", "e5")],
+                                              crosses=["b4", "f6", "c7"])),
+    "rr1-8": (EMPTY, {}),
+    "rr1-8-l": ("1BBBBBB1/8/8/8/8/8/8/BBBBBBBB", {}),
+    # 2: Dame und Figurenwerte
+    "rr2-1": ("4r3/1n6/8/8/8/8/8/8", dict(quest=["e4"])),
+    "rr2-1-l": ("4r3/1n6/8/8/4Q3/8/8/8", dict(rings=["b7", "e8"])),
+    "rr2-2": ("8/8/8/2r5/8/5B2/8/8", {}),
+    "rr2-2-l": ("8/8/8/2r5/8/5B2/8/8", {}),
+    "rr2-3": ("5b2/8/8/8/5b2/8/6Q1/1r6", {}),
+    "rr2-3-l": ("5b2/8/8/8/5b2/8/6Q1/1r6", dict(arrows=[("g2", "e4")], rings=["f4", "b1"], crosses=["f1"])),
+    "rr2-4": ("3Qr3/1r1b4/8/8/3b4/8/8/8", {}),
+    "rr2-4-l": ("3Qr3/1r1b4/8/8/3b4/8/8/8", dict(arrows=[("d8", "h4")], rings=["d4"], crosses=["e8", "d7"])),
+    "rr2-5": ("8/7Q/8/4r3/8/2r5/b7/6b1", dict(stars=["a1"])),
+    "rr2-5-l": ("8/7Q/8/4r3/8/2r5/b7/6b1", dict(stars=["a1"], arrows=[("h7", "b7"), ("b7", "b2"), ("b2", "a1")])),
+    "rr2-6": ("Q7/5b2/8/3r4/8/8/6B1/8", {}),
+    "rr2-6-l": ("Q7/5b2/8/3r4/8/8/6B1/8", dict(arrows=[("g2", "d5")], rings=["d5"])),
+    "rr2-7": ("8/1b1r4/2r5/6Q1/8/5b2/8/8", {}),
+    "rr2-7-l": ("8/1b1r4/2r5/6Q1/8/5b2/8/8", dict(arrows=[("g5", "f5")], rings=["d7", "f3"])),
+    "rr2-8": ("8/8/8/8/8/8/8/3Q4", {}),
+    "rr2-8-l": ("5Q2/2Q5/6Q1/1Q6/7Q/4Q3/Q7/3Q4", {}),
+    # 3: König, Schach, Matt und Patt
+    "rr3-1": ("k1K5/7R/8/8/4Br2/8/8/8 b - - 0 1", {}),
+    "rr3-1-l": ("k1K5/7R/8/8/4Br2/8/8/8 b - - 0 1", dict(arrows=[("f4", "e4")])),
+    "rr3-2": ("5k2/7R/8/8/8/8/8/2RK4 w - - 0 1", {}),
+    "rr3-2-l": ("5k2/7R/8/8/8/8/8/2RK4 w - - 0 1", dict(arrows=[("c1", "c8")])),
+    "rr3-3": ("4k3/8/6b1/4K3/8/3r4/8/8 w - - 0 1", {}),
+    "rr3-3-l": ("4k3/8/6b1/4K3/8/3r4/8/8 w - - 0 1", dict(dots=["e6", "f6", "f4"],
+                                                         crosses=["d6", "d5", "d4", "e4", "f5"])),
+    "rr3-4": ("8/k7/B5Q1/8/3R4/8/6K1/8 w - - 0 1", {}),
+    "rr3-4-l": ("8/k7/B5Q1/8/3R4/8/6K1/8 w - - 0 1", dict(arrows=[("g6", "h7"), ("g6", "g7"), ("g6", "f7"),
+                                                                 ("g6", "b6"), ("d4", "d7")])),
+    "rr3-5": ("6k1/8/7K/8/8/8/8/Q7 w - - 0 1", dict(dots=["g7", "f6"])),
+    "rr3-5-l": ("6k1/8/7K/8/8/8/8/Q7 w - - 0 1", dict(dots=["g7"], crosses=["f6"])),
+    "rr3-6": ("7k/2K5/8/3Q4/8/6R1/8/8 w - - 0 1", {}),
+    "rr3-6-l": ("7k/2K5/8/3Q4/8/6R1/8/8 w - - 0 1", dict(arrows=[("d5", "g8"), ("d5", "h5"), ("d5", "h1")])),
+    "rr3-7": ("3K4/8/8/8/8/6k1/4Q3/2r5 w - - 0 1", {}),
+    "rr3-7-l": ("3K4/8/8/8/8/6k1/4Q3/2r5 w - - 0 1", dict(arrows=[("e2", "e3")], rings=["c1"])),
+    "rr3-8": (EMPTY, {}),
+    "rr3-8-l": ("8/K1K1K1K1/8/K1K1K1K1/8/K1K1K1K1/8/K1K1K1K1", {}),
+    # 4: Springer
+    "rr4-1": ("8/3b4/4q3/1r6/8/8/8/8", dict(quest=["d4"])),
+    "rr4-1-l": ("8/3b4/4q3/1r6/3N4/8/8/8", dict(rings=["b5", "e6"])),
+    "rr4-2": ("1q6/N7/8/7K/3k4/8/2b5/8 w - - 0 1", {}),
+    "rr4-2-l": ("1q6/N7/8/7K/3k4/8/2b5/8 w - - 0 1", dict(arrows=[("a7", "c6")], rings=["d4", "b8"])),
+    "rr4-3": ("3b4/8/2r5/3N4/3r4/8/8/8", {}),
+    "rr4-3-l": ("3b4/8/2r5/3N4/3r4/8/8/8", dict(arrows=[("d5", "e3")],
+                                               crosses=["b4", "b6", "c3", "c7", "e7", "f6", "f4"])),
+    "rr4-4": ("3n4/8/8/5B2/2R5/8/8/8", {}),
+    "rr4-4-l": ("3n4/8/8/5B2/2R5/8/8/8", dict(arrows=[("c4", "c7")], crosses=["b7", "c6", "e6", "f7"])),
+    "rr4-5": ("8/8/8/8/8/8/8/1N6", dict(stars=["d5", "g5"])),
+    "rr4-5-l": ("8/8/8/8/8/8/8/1N6", dict(stars=["d5", "g5"], arrows=[("b1", "d2"), ("d2", "f3"), ("f3", "g5")])),
+    "rr4-6": ("8/1N6/8/r7/K7/2q5/1k6/8 w - - 0 1", {}),
+    "rr4-6-l": ("8/1N6/8/r7/K7/2q5/1k6/8 w - - 0 1", dict(arrows=[("b7", "a5")])),
+    "rr4-7": ("5Brk/6pp/8/4N3/8/8/8/2K5 w - - 0 1", {}),
+    "rr4-7-l": ("5Brk/6pp/8/4N3/8/8/8/2K5 w - - 0 1", dict(arrows=[("e5", "f7")])),
+    "rr4-8": (EMPTY, {}),
+    "rr4-8-l": ("N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N", {}),
+    # 5: Bauer
+    "rr5-1": ("1k6/8/2n1r3/8/3P4/5K2/8/8 w - - 0 1", {}),
+    "rr5-1-l": ("1k6/8/2n1r3/8/3P4/5K2/8/8 w - - 0 1", dict(arrows=[("d4", "d5")], rings=["c6", "e6"])),
+    "rr5-2": ("1k6/3P4/1K6/p7/8/8/8/8 w - - 0 1", {}),
+    "rr5-2-l": ("1k6/3P4/1K6/p7/8/8/8/8 w - - 0 1", dict(arrows=[("d7", "d8")])),
+    "rr5-3": ("8/8/1K6/3b4/2p3pn/1P1P2P1/7k/8 w - - 0 1", {}),
+    "rr5-3-l": ("8/8/1K6/3b4/2p3pn/1P1P2P1/7k/8 w - - 0 1", dict(arrows=[("g3", "h4")], crosses=["c4"])),
+    "rr5-4": ("5R2/2k5/2P5/2KP4/8/8/3p2p1/8 w - - 0 1", {}),
+    "rr5-4-l": ("5R2/2k5/2P5/2KP4/8/8/3p2p1/8 w - - 0 1", dict(arrows=[("d5", "d6")])),
+    "rr5-5": ("8/8/8/7k/2P5/8/8/K7 w - - 0 1", {}),
+    "rr5-5-l": ("8/8/8/7k/2P5/8/8/K7 w - - 0 1", dict(area=("c4", "g8"), arrows=[("c4", "c8")])),
+    "rr5-6": ("8/p7/P5p1/1P4p1/6P1/4p3/3P4/8", {}),
+    "rr5-6-l": ("8/p7/P5p1/1P4p1/6P1/4p3/3P4/8", dict(arrows=[("d2", "e3")])),
+    "rr5-7": ("6br/5Ppk/7p/8/8/8/8/4K3 w - - 0 1", {}),
+    "rr5-7-l": ("6br/5Ppk/7p/8/8/8/8/4K3 w - - 0 1", dict(arrows=[("f7", "f8")])),
+    "rr5-8": ("8/ppp5/8/PPP5/8/8/8/8", {}),
+    "rr5-8-l": ("8/ppp5/8/PPP5/8/8/8/8", dict(arrows=[("b5", "b6")])),
+    # 6: Rochade und ganze Partie
+    "rr6-1": ("4k3/8/8/2b5/8/8/PPPP2PP/R3K2R w KQ - 0 1", {}),
+    "rr6-1-l": ("4k3/8/8/2b5/8/8/PPPP2PP/R3K2R w KQ - 0 1", dict(arrows=[("e1", "c1")], crosses=["g1"])),
+    "rr6-2": ("1r2k3/8/8/8/8/8/P1PP1PPP/R3K2R w KQ - 0 1", {}),
+    "rr6-2-l": ("1r2k3/8/8/8/8/8/P1PP1PPP/R3K2R w KQ - 0 1", dict(arrows=[("e1", "c1"), ("e1", "g1")])),
+    "rr6-3": ("r2qk1nr/ppp2ppp/2np4/2b1p3/2B1P1b1/3P1N1P/PPP2PP1/RNBQK2R w KQkq - 1 6", {}),
+    "rr6-3-l": ("r2qk1nr/ppp2ppp/2np4/2b1p3/2B1P1b1/3P1N1P/PPP2PP1/RNBQK2R w KQkq - 1 6", dict(arrows=[("h3", "g4")])),
+    "rr6-4": ("rnb3k1/ppp2ppp/8/8/3q4/2N5/PPPQ1PPP/2B1R1K1 w - - 0 1", {}),
+    "rr6-4-l": ("rnb3k1/ppp2ppp/8/8/3q4/2N5/PPPQ1PPP/2B1R1K1 w - - 0 1", dict(arrows=[("e1", "e8")])),
+    "rr6-5": ("rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4", {}),
+    "rr6-5-l": ("rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4",
+                dict(rings=["f2"], dots=["e2", "f3", "g3"])),
+    "rr6-6": ("rnb1kb1r/pp1pqppp/5n2/1Np1p3/4P3/5N2/PPPPBPPP/R1BQ1RK1 w kq - 0 1", {}),
+    "rr6-6-l": ("rnb1kb1r/pp1pqppp/5n2/1Np1p3/4P3/5N2/PPPPBPPP/R1BQ1RK1 w kq - 0 1",
+                dict(arrows=[("b5", "c7")], rings=["e8", "a8"])),
+    "rr6-7": ("8/8/8/8/7B/2N2k1P/3P4/4K2R w K - 0 1", {}),
+    "rr6-7-l": ("8/8/8/8/7B/2N2k1P/3P4/5RK1 b - - 0 1", dict(arrows=[("f1", "f3")])),  # nach 0-0: Schach
+    "rr6-8": (chess.STARTING_BOARD_FEN, {}),
+    "rr6-8-l": ("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3", dict(arrows=[("d8", "h4")])),
+}
+P.update(RR)
+
+STEPS = {chess.ROOK: [(1, 0), (-1, 0), (0, 1), (0, -1)], chess.BISHOP: [(1, 1), (1, -1), (-1, 1), (-1, -1)]}
+STEPS[chess.QUEEN] = STEPS[chess.ROOK] + STEPS[chess.BISHOP]
+JUMPS = {chess.KNIGHT: [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)],
+         chess.KING: [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]}
+
+
+def sq_targets(sq, piece_type, occupied):
+    """Squares a piece attacks; rays stop at the first occupied square (included). Coins count as occupied."""
+    f, r = chess.square_file(sq), chess.square_rank(sq)
+    out = []
+    if piece_type in JUMPS:
+        return [chess.square(f + df, r + dr) for df, dr in JUMPS[piece_type] if 0 <= f + df < 8 and 0 <= r + dr < 8]
+    for df, dr in STEPS[piece_type]:
+        x, y = f + df, r + dr
+        while 0 <= x < 8 and 0 <= y < 8:
+            t = chess.square(x, y)
+            out.append(t)
+            if t in occupied:
+                break
+            x, y = x + df, y + dr
+    return out
+
+
+def hit(b, color, target, coins=()):
+    """Is `target` attacked by `color` (coins block like pieces)?"""
+    occ = set(b.piece_map()) | {chess.parse_square(c) for c in coins}
+    for sq, p in b.piece_map().items():
+        if p.color != color:
+            continue
+        if p.piece_type == chess.PAWN:
+            if target in chess.SquareSet(chess.BB_PAWN_ATTACKS[color][sq]):
+                return True
+        elif target in sq_targets(sq, p.piece_type, occ):
+            return True
+    return False
+
+
+def landings(b, start, coins=()):
+    """(square, safe, attacked enemy squares) for every landing of the piece on `start` (captures and coins
+    included). Safe = no enemy piece attacks it afterwards."""
+    frm = chess.parse_square(start)
+    piece = b.piece_at(frm)
+    occ = set(b.piece_map()) | {chess.parse_square(c) for c in coins}
+    out = []
+    for t in sq_targets(frm, piece.piece_type, occ):
+        if b.piece_at(t) and b.color_at(t) == piece.color:
+            continue
+        b2 = b.copy()
+        b2.remove_piece_at(frm)
+        b2.set_piece_at(t, piece)
+        left = [c for c in coins if chess.parse_square(c) != t]
+        occ2 = set(b2.piece_map()) | {chess.parse_square(c) for c in left}
+        enemies = names(x for x in sq_targets(t, piece.piece_type, occ2) if b2.color_at(x) == (not piece.color))
+        out.append((chess.square_name(t), not hit(b2, not piece.color, t, left), enemies))
+    return out
+
+
+def safe_routes(b, start, goal):
+    """Fewest moves from start to goal landing only on empty, unattacked squares (Schwarz zieht nicht), and every
+    route of that length."""
+    piece = b.piece_at(chess.parse_square(start))
+    base = b.copy()
+    base.remove_piece_at(chess.parse_square(start))
+    frontier = [[start]]
+    for length in range(1, 8):
+        nxt = []
+        for route in frontier:
+            here = chess.parse_square(route[-1])
+            occ = set(base.piece_map())
+            for t in sq_targets(here, piece.piece_type, occ):
+                name = chess.square_name(t)
+                if base.piece_at(t) or name in route:
+                    continue
+                probe = base.copy()
+                probe.set_piece_at(t, piece)
+                if hit(probe, not piece.color, t):
+                    continue
+                nxt.append(route + [name])
+        done = sorted(r for r in nxt if r[-1] == goal)
+        if done:
+            return length, done
+        frontier = nxt
+    return None, []
+
+
+def route_ok(b, route):
+    piece = b.piece_at(chess.parse_square(route[0]))
+    base = b.copy()
+    base.remove_piece_at(chess.parse_square(route[0]))
+    for a, c in zip(route, route[1:]):
+        if chess.parse_square(c) not in sq_targets(chess.parse_square(a), piece.piece_type, set(base.piece_map())):
+            return False
+        probe = base.copy()
+        probe.set_piece_at(chess.parse_square(c), piece)
+        if base.piece_at(chess.parse_square(c)) or hit(probe, not piece.color, chess.parse_square(c)):
+            return False
+    return True
+
+
+def peaceful(fen):
+    """No piece attacks another (Knobelstern: Türme, Läufer, Damen, Könige, Springer)."""
+    b = board(fen)
+    occ = set(b.piece_map())
+    return all(not set(sq_targets(sq, p.piece_type, occ)) & occ for sq, p in b.piece_map().items())
+
+
+def checks_of(b):
+    return sorted(b.san(m) for m in b.legal_moves if b.gives_check(m))
+
+
+def mates_of(b):
+    return sorted(b.san(m) for m in mates_in_one(b))
+
+
+# Bauern-Krieg: nur Bauern, kein Schlagen im Vorbeigehen. Gewonnen: Bauer auf der letzten Reihe, alle gegnerischen
+# Bauern geschlagen, oder der Gegner ist am Zug und kann nicht ziehen („Blockiert verliert“, HARD RULE).
+def pawn_war_moves(state, white_to_move):
+    w, bl = state
+    me, opp = (w, bl) if white_to_move else (bl, w)
+    d, start = (1, 1) if white_to_move else (-1, 6)
+    occ = w | bl
+    out = []
+    for f, r in me:
+        if (f, r + d) not in occ:
+            out.append(((f, r), (f, r + d)))
+            if r == start and (f, r + 2 * d) not in occ:
+                out.append(((f, r), (f, r + 2 * d)))
+        for df in (-1, 1):
+            if (f + df, r + d) in opp:
+                out.append(((f, r), (f + df, r + d)))
+    return out
+
+
+def pawn_war_apply(state, white_to_move, move):
+    w, bl = set(state[0]), set(state[1])
+    me, opp = (w, bl) if white_to_move else (bl, w)
+    me.discard(move[0])
+    me.add(move[1])
+    opp.discard(move[1])
+    return frozenset(w), frozenset(bl)
+
+
+_pawn_memo = {}
+
+
+def pawn_war_wins(state, white_to_move):
+    key = (state, white_to_move)
+    if key not in _pawn_memo:
+        _pawn_memo[key] = any(_pawn_war_winning(state, white_to_move, m)
+                              for m in pawn_war_moves(state, white_to_move))
+    return _pawn_memo[key]
+
+
+def _pawn_war_winning(state, white_to_move, move):
+    new = pawn_war_apply(state, white_to_move, move)
+    if move[1][1] == (7 if white_to_move else 0) or not new[1 if white_to_move else 0]:
+        return True
+    return not pawn_war_wins(new, not white_to_move)
+
+
+def pawn_war(fen):
+    """Winning moves for White (square names) and Black's number of replies after each."""
+    b = board(fen)
+    sq = lambda s: (chess.square_file(s), chess.square_rank(s))
+    state = (frozenset(sq(s) for s in b.pieces(chess.PAWN, chess.WHITE)),
+             frozenset(sq(s) for s in b.pieces(chess.PAWN, chess.BLACK)))
+    name = lambda t: chr(97 + t[0]) + str(t[1] + 1)
+    wins = [m for m in pawn_war_moves(state, True) if _pawn_war_winning(state, True, m)]
+    return [(name(a), name(c), len(pawn_war_moves(pawn_war_apply(state, True, (a, c)), False))) for a, c in wins]
+
+
+def pawn_runs_through(fen):
+    """Weiß zieht nur den Bauern: wird er eine Dame, bevor der schwarze König ihn schlägt?"""
+    memo = {}
+
+    def white(b):
+        key = b.fen()
+        if key in memo:
+            return memo[key]
+        memo[key] = False
+        result = False
+        if b.turn == chess.WHITE:
+            for m in b.legal_moves:
+                if b.piece_type_at(m.from_square) != chess.PAWN or (m.promotion and m.promotion != chess.QUEEN):
+                    continue
+                b.push(m)
+                if m.promotion:
+                    ok = not b.is_attacked_by(chess.BLACK, m.to_square) or b.is_attacked_by(chess.WHITE, m.to_square)
+                else:
+                    ok = white(b)
+                b.pop()
+                if ok:
+                    result = True
+                    break
+        else:
+            if b.pieces(chess.PAWN, chess.WHITE):
+                result = True
+                for m in b.legal_moves:
+                    b.push(m)
+                    ok = white(b)
+                    b.pop()
+                    if not ok:
+                        result = False
+                        break
+        memo[key] = result
+        return result
+
+    return white(board(fen))
+
+
+def check_raetsel(expect, use_stockfish=True):
+    sq = chess.parse_square
+    B = lambda key: board(P[key][0])
+    marks = lambda key: P[key][1]
+
+    def only_type(square, hits, misses):
+        out = []
+        for t in (chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.KING):
+            seen = sq_targets(sq(square), t, set())
+            if all(sq(h) in seen for h in hits) and not any(sq(m) in seen for m in misses):
+                out.append(t)
+        return out
+
+    # Geheimfiguren
+    expect(only_type("d4", ["g7"], ["d7"]) == [chess.BISHOP] and only_type("d4", ["d7"], ["g7"]) == [chess.ROOK],
+           "rr1-1 Geheimfigur")
+    expect(only_type("e4", ["b7", "e8"], []) == [chess.QUEEN], "rr2-1 Geheimfigur")
+    expect(only_type("d4", ["b5", "e6"], ["d7"]) == [chess.KNIGHT], "rr4-1 Geheimfigur")
+    expect(B("rr4-1-l").piece_at(sq("d4")).piece_type == chess.KNIGHT, "rr4-1 Lösungsbild")
+
+    # 1: Turm und Läufer
+    coins = marks("rr1-2")["coins"]
+    light = [c for c in coins if chess.BB_SQUARES[sq(c)] & chess.BB_LIGHT_SQUARES]
+    expect(sorted(light) == sorted(marks("rr1-2-l")["crosses"]) and len(light) == 3, f"rr1-2 helle Münzen {light}")
+    expect(chess.BB_SQUARES[sq("c1")] & chess.BB_DARK_SQUARES, "rr1-2 Läufer auf Dunkel")
+    two = [(t, safe) for t, safe, en in landings(B("rr1-3"), "d8") if len(en) >= 2]
+    expect(two == [("d5", True)], f"rr1-3 Turm-Doppelangriff {two}")
+    two = sorted((t, safe) for t, safe, en in landings(B("rr1-4"), "c6") if len(en) >= 2)
+    expect([t for t, safe in two if safe] == ["e4"] and ("d7", False) in two, f"rr1-4 Läufer {two}")
+    b = B("rr1-5")
+    length, routes = safe_routes(b, "f4", "a2")
+    expect(length == 3 and ["f4", "f1", "a1", "a2"] in routes and ["f4", "f6", "a6", "a2"] in routes,
+           f"rr1-5 Schleichweg {length}")
+    expect(hit(b, chess.BLACK, sq("f2")) and hit(b, chess.BLACK, sq("a4")), "rr1-5 Fallen f2 und a4")
+    b = B("rr1-6")
+    land = landings(b, "a5")
+    expect(hit(b, chess.BLACK, sq("a5")) and [t for t, safe, _ in land if safe] == ["b4"] and len(land) == 7,
+           f"rr1-6 Rettung {land}")
+    expect(sorted(t for t, safe, _ in land if not safe) == sorted(marks("rr1-6-l")["crosses"]), "rr1-6 Kreuze")
+    b, coins = B("rr1-7"), marks("rr1-7")["coins"]
+    grabs = [(t, safe) for start in ("c3", "f7") for t, safe, _ in landings(b, start, coins) if t in coins]
+    expect(sorted(grabs) == [("b4", False), ("c7", False), ("e5", True), ("f6", False)], f"rr1-7 Steine {grabs}")
+    expect(peaceful("1BBBBBB1/8/8/8/8/8/8/BBBBBBBB") and peaceful("7R/6R1/5R2/4R3/3R4/2R5/1R6/R7"), "rr1-8")
+
+    # 2: Dame
+    b = B("rr2-2")
+    expect((17 - material(b, chess.BLACK), 17 - material(b, chess.WHITE)) == (12, 14), "rr2-2 Punkte")
+    two = sorted((t, safe) for t, safe, en in landings(B("rr2-3"), "g2") if len(en) >= 2)
+    expect([t for t, safe in two if safe] == ["e4"] and ("f1", False) in two, f"rr2-3 Dame {two}")
+    b = B("rr2-4")
+    land = landings(b, "d8")
+    safe = [t for t, s, _ in land if s]
+
+    def free_prey(t, enemies):
+        b2 = board_with_piece(b, "d8", sq(t))
+        return [x for x in enemies if not b2.attackers(chess.BLACK, sq(x))]
+    expect(hit(b, chess.BLACK, sq("d8")) and len(safe) == 3 and
+           [t for t, s, en in land if s and free_prey(t, en)] == ["h4"], f"rr2-4 Rettung {safe}")
+    expect(("e8", False) in [(t, s) for t, s, _ in land] and ("d7", False) in [(t, s) for t, s, _ in land],
+           "rr2-4 Fallen")
+    b = B("rr2-5")
+    length, routes = safe_routes(b, "h7", "a1")
+    expect(length == 3 and ["h7", "b7", "b2", "a1"] in routes and ["h7", "d7", "d1", "a1"] in routes,
+           f"rr2-5 Schleichweg {length} {len(routes)}")
+    b = B("rr2-6")
+    expect(names(b.attackers(chess.WHITE, sq("d5"))) == ["a8", "g2"] and defenders(b, "d5") == ["f7"],
+           "rr2-6 Tausch")
+    b = B("rr2-7")
+    two = [(t, s, en) for t, s, en in landings(b, "g5") if len(en) >= 2]
+
+    def all_free(t, en):
+        b2 = board_with_piece(b, "g5", sq(t))
+        return all(not b2.attackers(chess.BLACK, sq(x)) for x in en)
+    expect([t for t, s, en in two if s and all_free(t, en)] == ["f5"], f"rr2-7 {two}")
+    expect(any(t == "b5" and s and not all_free(t, en) for t, s, en in two), "rr2-7 b5: zwei beschützte Figuren")
+    expect(peaceful(P["rr2-8-l"][0]) and len(board(P["rr2-8-l"][0]).pieces(chess.QUEEN, chess.WHITE)) == 8 and
+           board(P["rr2-8-l"][0]).piece_at(sq("d1")), "rr2-8 acht Damen")
+
+    # 3: König
+    b = B("rr3-1")
+    expect(b.is_check() and [b.san(m) for m in b.legal_moves] == ["Rxe4"], "rr3-1 Notausgang")
+    expect(mates_of(B("rr3-2")) == ["Rc8#"], f"rr3-2 {mates_of(B('rr3-2'))}")
+    b = B("rr3-3")
+    kings = names(m.to_square for m in b.legal_moves if m.from_square == sq("e5"))
+    expect(kings == ["e6", "f4", "f6"], f"rr3-3 Königsfelder {kings}")
+    expect(sorted(marks("rr3-3-l")["crosses"]) == sorted(names(t for t in b.attacks(sq("e5")) if b.is_attacked_by(chess.BLACK, t))),
+           "rr3-3 Kreuze")
+    expect(checks_of(B("rr3-4")) == sorted(["Qh7+", "Qg7+", "Qf7+", "Qb6+", "Rd7+"]), f"rr3-4 {checks_of(B('rr3-4'))}")
+    b = B("rr3-5")
+    b1, b2 = b.copy(), b.copy()
+    b1.push_san("Qg7#")
+    b2.push_san("Qf6")
+    expect(b1.is_checkmate() and b2.is_stalemate(), "rr3-5 Matt und Patt")
+    expect(mates_of(B("rr3-6")) == sorted(["Qg8#", "Qh5#", "Qh1#"]), f"rr3-6 {mates_of(B('rr3-6'))}")
+    b = B("rr3-7")
+    b.push_san("Qe3+")
+    expect(b.is_check() and sq("c1") in b.attacks(sq("e3")), "rr3-7 Schach und Angriff")
+    expect(peaceful(P["rr3-8-l"][0]) and len(board(P["rr3-8-l"][0]).piece_map()) == 16, "rr3-8 16 Könige")
+
+    # 4: Springer
+    b = B("rr4-2")
+    expect(checks_of(b) == ["Nb5+", "Nc6+"], f"rr4-2 Schachs {checks_of(b)}")
+    land = {t: (s, en) for t, s, en in landings(b, "a7")}
+    expect(land["c6"][0] and "b8" in land["c6"][1] and "b8" not in land["b5"][1], "rr4-2 Gabel")
+    b = B("rr4-3")
+    land = landings(b, "d5")
+    expect(hit(b, chess.BLACK, sq("d5")) and [t for t, s, _ in land if s] == ["e3"] and len(land) == 8,
+           f"rr4-3 {land}")
+    b = B("rr4-4")
+    flights = sq_targets(sq("d8"), chess.KNIGHT, set())
+    cages = [t for t, s, _ in landings(b, "c4")
+             if s and all(hit(board_with_piece(b, "c4", sq(t)), chess.WHITE, f) for f in flights)]
+    expect(cages == ["c7"], f"rr4-4 Käfig {cages}")
+    expect(sorted(marks("rr4-4-l")["crosses"]) == names(sq_targets(sq("d8"), chess.KNIGHT, set())), "rr4-4 Kreuze")
+    walks = {sq("b1")}
+    for _ in range(3):
+        walks = {t for w in walks for t in sq_targets(w, chess.KNIGHT, set())}
+    expect(sq("g5") in walks and sq("d5") not in walks and knight_distance("b1", "d5") == 2, "rr4-5 Farbwechsel")
+    expect(route_ok(B("rr4-5"), ["b1", "d2", "f3", "g5"]), "rr4-5 Weg")
+    b = B("rr4-6")
+    expect(b.is_check() and [b.san(m) for m in b.legal_moves] == ["Nxa5"], "rr4-6 Notausgang")
+    b = B("rr4-7")
+    expect(mates_of(b) == ["Nf7#"] and {"Bxg7+", "Ng6+"} <= set(checks_of(b)), f"rr4-7 {mates_of(b)}")
+    expect(peaceful(P["rr4-8-l"][0]) and len(board(P["rr4-8-l"][0]).piece_map()) == 32 and
+           all(chess.BB_SQUARES[s] & chess.BB_LIGHT_SQUARES for s in board(P["rr4-8-l"][0]).piece_map()),
+           "rr4-8 32 Springer")
+
+    # 5: Bauer
+    b = B("rr5-1")
+    forks = []
+    for m in b.legal_moves:
+        if b.piece_type_at(m.from_square) == chess.PAWN:
+            b2 = b.copy()
+            b2.push(m)
+            hits = [t for t in b2.attacks(m.to_square) if b2.color_at(t) == chess.BLACK]
+            if len(hits) >= 2:
+                forks.append((b.san(m), b2.is_attacked_by(chess.BLACK, m.to_square)))
+    expect(forks == [("d5", False)], f"rr5-1 Bauerngabel {forks}")
+    expect(mates_of(B("rr5-2")) == ["d8=Q#", "d8=R#"], f"rr5-2 {mates_of(B('rr5-2'))}")
+    b = B("rr5-3")
+    caps = {}
+    for m in b.legal_moves:
+        if b.piece_type_at(m.from_square) == chess.PAWN and b.is_capture(m):
+            b2 = b.copy()
+            b2.push(m)
+            caps[b.san(m)] = not b2.is_attacked_by(chess.BLACK, m.to_square)
+    expect(caps == {"bxc4": False, "dxc4": False, "gxh4": True}, f"rr5-3 {caps}")
+    expect(mates_of(B("rr5-4")) == ["d6#"], f"rr5-4 {mates_of(B('rr5-4'))}")
+    expect(pawn_runs_through(P["rr5-5"][0]) and not pawn_runs_through("8/8/8/6k1/2P5/8/8/K7 w - - 0 1"),
+           "rr5-5 Wettlauf: h5 zu spät, g5 holt ihn")
+    expect(pawn_war(P["rr5-6"][0]) == [("d2", "e3", 0)], f"rr5-6 Bauern-Krieg {pawn_war(P['rr5-6'][0])}")
+    expect(mates_of(B("rr5-7")) == ["f8=N#"], f"rr5-7 {mates_of(B('rr5-7'))}")
+    expect([w[:2] for w in pawn_war(P["rr5-8"][0])] == [("b5", "b6")], f"rr5-8 {pawn_war(P['rr5-8'][0])}")
+
+    # 6: Rochade und ganze Partie
+    castles = lambda b: sorted(b.san(m) for m in b.legal_moves if b.is_castling(m))
+    b = B("rr6-1")
+    expect(castles(b) == ["O-O-O"] and b.is_attacked_by(chess.BLACK, sq("g1")), "rr6-1 Rochade")
+    b = B("rr6-2")
+    expect(castles(b) == ["O-O", "O-O-O"] and b.is_attacked_by(chess.BLACK, sq("b1")), "rr6-2 Rochade")
+    expect(mates_of(B("rr6-4")) == ["Re8#"], f"rr6-4 {mates_of(B('rr6-4'))}")
+    b = B("rr6-5")
+    probe = b.copy()
+    probe.push(chess.Move.null())
+    expect(mates_of(probe) == ["Qxf2#"], "rr6-5 Drohung Dxf2#")
+    for defence in ("Qe2", "Qf3", "g3"):
+        probe = b.copy()
+        probe.push_san(defence)
+        expect(not mates_in_one(probe), f"rr6-5 nach {defence} trotzdem Matt")
+    b = B("rr6-6")
+    expect(sorted(m for m in checks_of(b) if m.startswith("N")) == ["Nc7+", "Nd6+"], f"rr6-6 {checks_of(b)}")
+    expect(mates_of(B("rr6-7")) == ["O-O#"], f"rr6-7 {mates_of(B('rr6-7'))}")
+    after = B("rr6-7")
+    after.push_san("O-O#")
+    expect(after.board_fen() == B("rr6-7-l").board_fen(), "rr6-7 Lösungsbild = Stellung nach der Rochade")
+    for line in (["f3", "e5", "g4", "Qh4#"], ["f4", "e6", "g4", "Qh4#"], ["f3", "e6", "g4", "Qh4#"]):
+        g = chess.Board()
+        for move in line:
+            g.push_san(move)
+        expect(g.is_checkmate(), f"rr6-8 {line}")
+    g = chess.Board()
+    for move in ["f3", "e5", "g4", "Qh4#"]:
+        g.push_san(move)
+    expect(g.board_fen() == board(P["rr6-8-l"][0]).board_fen(), "rr6-8 Lösungsbild")
+
+    for key in RR:
+        if " " in P[key][0] and len(board(P[key][0]).pieces(chess.KING, chess.WHITE)) == 1:
+            expect(board(P[key][0]).is_valid(), f"{key}: ungültige Stellung")
+
+    if use_stockfish and shutil.which("stockfish"):
+        for key, want in (("rr3-7", "Qe3+"), ("rr4-2", "Nc6+"), ("rr6-3", "hxg4"), ("rr6-4", "Re8#"),
+                          ("rr6-6", "Nc7+")):
+            best, score = stockfish_best(P[key][0])
+            expect(best == want, f"{key}: Stockfish spielt {best} ({score}), erwartet {want}")
+        best, _ = stockfish_best(P["rr6-5"][0])
+        expect(best in ("Qe2", "Qf3", "g3"), f"rr6-5: Stockfish spielt {best}")
 
 
 if __name__ == "__main__":

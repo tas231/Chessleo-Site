@@ -17,10 +17,10 @@ GOALS = [
 ]
 
 ROUTINE = [
-    ("5", "Ankommen", "Bretter hinlegen, Frage vom letzten Mal, Schach-Pass ansehen."),
+    ("5", "Ankommen", "Bretter hinlegen, Frage vom letzten Mal, Schach-Pass ansehen. Wer früh da ist, rätselt weiter."),
     ("10", "Neues", "App-Lektion am Beamer (höchstens 7 Minuten), dann kurz am Brett. Merksatz an die Tafel."),
-    ("5", "Ausprobieren", "Eine Aufgabe zu zweit am Brett, gleich besprechen."),
-    ("20", "Spielen", "Das Minispiel des Tages. Sie gehen herum und schauen auf „Geschafft, wenn“."),
+    ("8", "Rätseln", "Die Aufgabe des Tages gemeinsam, dann die Rätsel-Runde: acht Rätsel, jedes Paar in seinem Tempo."),
+    ("17", "Spielen", "Das Minispiel des Tages, Runden zu 7 Minuten. Sie gehen herum und schauen auf „Geschafft, wenn“."),
     ("5", "Abschluss", "Merksatz wiederholen, Rätselblatt mitgeben, aufräumen."),
 ]
 
@@ -57,7 +57,7 @@ MEETINGS = [
         motto=["Rechts unten ist ein helles Feld.", "Der Turm fährt gerade, der Läufer fährt schräg. Keiner springt."],
         material="ein weißer und ein schwarzer Turm, ein weißer und ein schwarzer Läufer, zehn Spielsteine "
                  "(Knöpfe, Münzen oder Muggelsteine)",
-        copies="Schach-Pass und Rätselblatt 1 für jedes Kind, Spielkarte „Sammel-Duell“ für jedes Brett",
+        copies="Schach-Pass, Rätsel-Runde 1 und Rätselblatt 1 für jedes Kind, Spielkarte „Sammel-Duell“ für jedes Brett",
         app="„1. Das Schachbrett & Grundregeln“, „2. Der Turm“ und „3. Der Läufer“",
         app_plan="Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte "
                  "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 und 2. Läufer: Schritt 1, dann die Schritte 2 und 3 "
@@ -76,13 +76,13 @@ MEETINGS = [
              "alle Felder? Merksatz an die Tafel.",
              "„Fahrt mit dem Finger Feld für Feld. Steht etwas im Weg, ist dort Schluss. Steht dort ein Gegner, "
              "darf man ihn schlagen.“"),
-            ("15–20", "Ausprobieren",
-             "Bild A (Turm-Felder, Rätselblatt 1): zu zweit am Brett nachstellen oder auf dem Blatt anmalen. Bild B "
-             "(Läufer-Felder) bauen Sie am Vorführbrett auf: Die Paare stellen es nach und legen auf jedes Feld, "
-             "das der Läufer erreicht, einen Spielstein. Beide gemeinsam auflösen.",
+            ("15–23", "Rätseln",
+             "Bild A (Turm-Felder) zu zweit am Brett nachstellen oder auf dem Blatt anmalen. Bild B (Läufer-Felder) "
+             "am Vorführbrett: Die Paare legen auf jedes Feld, das der Läufer erreicht, einen Spielstein. Gemeinsam "
+             "auflösen. Dann Rätsel-Runde 1 zu zweit, jedes Paar in seinem Tempo.",
              "„Welche Felder erreicht der Turm? Und der Läufer: Welche Farbe haben alle seine Felder?“"),
-            ("20–40", "Spielen",
-             "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Sind alle Steine weg oder 8 Minuten um: zählen, dann Farben tauschen. "
+            ("23–40", "Spielen",
+             "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Sind alle Steine weg oder 7 Minuten um: zählen, dann Farben tauschen. "
              "Herumgehen und auf Springen über Figuren achten.",
              "„Wer auf einem Stein landet, nimmt ihn. Wer am Ende mehr Steine hat, gewinnt.“"),
             ("40–45", "Abschluss",
@@ -104,7 +104,7 @@ MEETINGS = [
             rules=["Weiß beginnt, dann wird abgewechselt. Jeder Zug ist ein Zug mit dem Turm oder mit dem Läufer.",
                    "Steine sind wie Figuren: Man fährt nicht über sie hinweg. Wer auf einem Stein landet, nimmt ihn.",
                    "Die Figur des anderen Kindes darf man schlagen. Sie ist dann für diese Runde vom Brett.",
-                   "Sind alle Steine weg oder sind 8 Minuten um, wird gezählt. Dann Farben tauschen."],
+                   "Sind alle Steine weg oder sind 7 Minuten um, wird gezählt. Dann Farben tauschen."],
             win="Wer mehr Steine hat.",
         ),
         mistakes=[
@@ -117,13 +117,12 @@ MEETINGS = [
             ("Ein Kind schlägt eine eigene Figur.",
              "Eigene Figuren sind Freunde. Freunde schlägt man nicht."),
         ],
-        fast="Ein Kind legt einen Stein, das andere sagt, in wie vielen Zügen der Turm ihn erreicht. Dann der Läufer: "
-             "Geht es überhaupt? (Nur, wenn der Stein auf der Farbe des Läufers liegt.)",
+        fast="Die Rätsel-Runde 1 bis zum Knobelstern. Dann einen eigenen Schleichweg für das Nachbarpaar erfinden.",
         stuck="Mit nur einer Figur spielen: erst nur Türme, in der zweiten Runde nur Läufer.",
         done="Das Kind legt das Brett richtig hin und zieht Turm und Läufer, ohne zu springen.",
         home_app="Lektion 2 „Der Turm“ oder 3 „Der Läufer“, dazu ein Spiel aus der Arena: Turm-Münzrausch oder "
                  "Läufer-Labyrinth. Wer die App neu hat, beginnt mit dem Prolog „Start hier: Was ist Schach?“",
-        home_paper="Rätselblatt 1",
+        home_paper="Rätselblatt 1 und offene Rätsel",
         tight="Brett-Lektion nur Schritt 4, ohne Sternenjagd. Bild B gemeinsam am Vorführbrett.",
     ),
     dict(
@@ -135,7 +134,7 @@ MEETINGS = [
              "Schlagen: „Kann mich jemand zurückschlagen?“",
         motto=["Die Dame kann alles, was Turm und Läufer können.", "Vor dem Schlagen schauen: Wer schlägt zurück?"],
         material="Turm, Läufer und Dame für jede Seite",
-        copies="Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett",
+        copies="Rätsel-Runde 2 und Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett",
         app="„4. Die Dame“",
         app_plan="Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 3 bis 4 Minuten.",
         steps=[
@@ -147,12 +146,12 @@ MEETINGS = [
              "App am Beamer (Plan oben). Am Brett die Werte als Treppe aufstellen: Bauer, Springer und Läufer, Turm, "
              "Dame. Werte an die Tafel.",
              "„Die Dame ist 9 Punkte wert, fast so viel wie zwei Türme. Darum passen wir gut auf sie auf.“"),
-            ("15–20", "Ausprobieren",
+            ("15–23", "Rätseln",
              "Aufgabe aus Rätselblatt 2 (Welche Beute ist frei?) am Brett nachstellen. Auflösen und den Merksatz "
-             "sprechen.",
+             "sprechen. Dann Rätsel-Runde 2 zu zweit.",
              "„Die Dame kann zwei Figuren schlagen. Bei welcher schlägt niemand zurück?“"),
-            ("20–40", "Spielen",
-             "Beutejagd erklären (Spielkarte). Nach 8 Minuten zählen, dann Farben tauschen. Beim Herumgehen fragen: "
+            ("23–40", "Spielen",
+             "Beutejagd erklären (Spielkarte). Nach 7 Minuten zählen, dann Farben tauschen. Beim Herumgehen fragen: "
              "„Kann dich jemand zurückschlagen?“",
              "„Geschlagene Figuren legt ihr neben das Brett. Am Ende zählt ihr die Punkte.“"),
             ("40–45", "Abschluss",
@@ -170,7 +169,7 @@ MEETINGS = [
             setup="Jede Seite hat Turm, Läufer und Dame wie auf dem Bild.",
             rules=["Weiß beginnt, dann wird abgewechselt. Schlagen ist erlaubt.",
                    "Geschlagene Figuren kommen neben das Brett.",
-                   "Nach 8 Minuten oder wenn eine Seite keine Figur mehr hat, wird gezählt: Turm 5, Läufer 3, "
+                   "Nach 7 Minuten oder wenn eine Seite keine Figur mehr hat, wird gezählt: Turm 5, Läufer 3, "
                    "Dame 9.",
                    "Dann Farben tauschen."],
             win="Wer mehr Punkte geschlagen hat.",
@@ -183,12 +182,12 @@ MEETINGS = [
             ("Die Werte werden verwechselt.",
              "Werte stehen auf der Spielkarte. Die Treppe aus Figuren stehen lassen."),
         ],
-        fast="Rätselblatt 2, Aufgabe 2 (drei Ziele, nur eine freie Beute).",
+        fast="Die Rätsel-Runde 2 bis zum Knobelstern (acht Damen). Oder Rätselblatt 2, Aufgabe 2.",
         stuck="Beutejagd zuerst nur mit Turm und Läufer, die Dame kommt in der zweiten Runde dazu.",
         done="Das Kind zieht die Dame richtig und fragt vor dem Schlagen, ob jemand zurückschlagen kann.",
         home_app="Lektion 4 „Die Dame“, Arena: Figuren-Jagd",
-        home_paper="Rätselblatt 2",
-        tight="Aus der App nur die Schritte 1 und 2. Die Aufgabe wird Hausaufgabe.",
+        home_paper="Rätselblatt 2 und offene Rätsel",
+        tight="Aus der App nur die Schritte 1 und 2. Die Rätsel-Runde wird Hausaufgabe.",
     ),
     dict(
         n=3,
@@ -201,7 +200,7 @@ MEETINGS = [
         motto=["Opa Theos drei Notausgänge: Weglaufen, Blockieren, Schlagen.",
                "Matt: Schach und kein Ausweg. Patt: kein Schach und kein Zug."],
         material="weißer König, weiße Dame, zwei weiße Türme, schwarzer König, ein Zettel für die Strichliste",
-        copies="Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
+        copies="Rätsel-Runde 3 und Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
         app="„5. Der König“",
         app_plan="Schritte 1 bis 3: die Gangart, die goldene Regel und Opa Theos drei Notausgänge. In Schritt 3 kommt "
                  "ein Kind nach vorn und rettet den König. Etwa 3 bis 4 Minuten. Matt und Patt zeigen Sie danach am Brett.",
@@ -215,11 +214,11 @@ MEETINGS = [
              "das Spiel vorbei.",
              "„Steht der König im Schach? Kann er weglaufen? Kann jemand blockieren? Kann jemand den Angreifer "
              "schlagen? Dreimal nein heißt Matt.“"),
-            ("15–20", "Ausprobieren",
+            ("15–23", "Rätseln",
              "Rätselblatt 3, Aufgabe 1: Matt oder Patt? Die Kinder zeigen mit dem Daumen: hoch für Matt, zur Seite "
-             "für Patt. Wer fertig ist, macht Aufgabe 2 (dort gibt es auch „nur Schach“).",
+             "für Patt. Dann Rätsel-Runde 3 zu zweit.",
              "„Steht er im Schach? Das ist immer die erste Frage.“"),
-            ("20–40", "Spielen",
+            ("23–40", "Spielen",
              "Königsjagd erklären (Spielkarte). Ein Kind zählt die Züge von Weiß mit Strichen. Nach jeder Runde "
              "tauschen.",
              "„Weiß hat 15 Züge, um matt zu setzen. Aber Vorsicht: Patt ist ein Sieg für Schwarz!“"),
@@ -254,14 +253,14 @@ MEETINGS = [
             ("Ein Schach wird übersehen.",
              "In der AG darf man „Schach“ sagen. Das hilft beiden."),
         ],
-        fast="Am Brett: Weißer König f7, weiße Dame g5, schwarzer König h8, Weiß am Zug. Es gibt fünf Züge, die matt "
+        fast="Die Rätsel-Runde 3 bis zum Knobelstern. Oder am Brett: Weißer König f7, weiße Dame g5, schwarzer König h8, Weiß am Zug. Es gibt fünf Züge, die matt "
              "setzen, und zwei, die Patt machen. Wer findet sie? (Lösung im Leitfaden bei den Lösungen.)",
         stuck="Königsjagd mit mehr Zügen (20 statt 15) oder gemeinsam mit einem Helferkind.",
         done="Das Kind zeigt bei einem Schach einen Ausweg und erklärt Matt und Patt mit eigenen Worten. Nicht jedes "
              "Kind schafft das schon, in Treffen 4 kommt Matt noch einmal.",
         home_app="Lektion 5 „Der König“ ganz, dazu Arena: Matt-Detektiv oder Patt-Falle",
-        home_paper="Rätselblatt 3",
-        tight="Ausprobieren nur mit Bild A und B. Königsjagd nur eine Runde je Farbe.",
+        home_paper="Rätselblatt 3 und offene Rätsel",
+        tight="Rätseln nur mit Bild A und B, die Rätsel-Runde geht mit nach Hause. Königsjagd nur eine Runde je Farbe.",
     ),
     dict(
         n=4,
@@ -272,7 +271,7 @@ MEETINGS = [
              "landet nie auf einem Nachbarfeld. Matt wird ein zweites Mal geübt.",
         motto=["Der Springer hüpft im L, über alle hinweg.", "Er landet immer auf der anderen Farbe."],
         material="ein weißer und ein schwarzer Springer, zehn Spielsteine",
-        copies="Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett",
+        copies="Rätsel-Runde 4 und Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett",
         app="„6. Der Springer“",
         app_plan="Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 3 Minuten.",
         steps=[
@@ -284,11 +283,12 @@ MEETINGS = [
              "App am Beamer (Plan oben). Am Brett einen Springer in die Mitte stellen und die acht Felder mit "
              "Steinen markieren lassen. Dann in die Ecke: nur zwei Felder.",
              "„Zwei gerade, eins zur Seite. Schaut auf die Farbe: Von Hell springt er immer auf Dunkel.“"),
-            ("15–20", "Ausprobieren",
-             "Rätselblatt 4, Aufgabe 1: Was kann der Springer schlagen? Am Brett nachstellen.",
+            ("15–23", "Rätseln",
+             "Rätselblatt 4, Aufgabe 1: Was kann der Springer schlagen? Am Brett nachstellen. Dann Rätsel-Runde 4 zu "
+             "zweit.",
              "„Die Dame steht direkt neben dem Springer. Kann er sie schlagen?“"),
-            ("20–40", "Spielen",
-             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel, je höchstens 8 Minuten. Gut zu wissen: Beide Springer "
+            ("23–40", "Spielen",
+             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel, je höchstens 7 Minuten. Gut zu wissen: Beide Springer "
              "starten auf hellen Feldern. Darum kann nur Schwarz den weißen Springer schlagen, Weiß nie. Mit dem "
              "Farbwechsel ist jedes Kind einmal Jäger. Schnelle Paare spielen danach Königsjagd.",
              "„Sammelt die Steine. Schwarz darf Jagd auf den weißen Springer machen. Weiß, pass auf, wohin der "
@@ -310,7 +310,7 @@ MEETINGS = [
             rules=["Weiß beginnt, dann wird abgewechselt.",
                    "Der Springer springt über Steine hinweg. Wer auf einem Stein landet, nimmt ihn.",
                    "Wer den anderen Springer schlägt, gewinnt sofort. Das kann nur Schwarz. Knobelt: Warum?",
-                   "Sind alle Steine weg oder sind 8 Minuten um, wird gezählt. Dann Farben tauschen."],
+                   "Sind alle Steine weg oder sind 7 Minuten um, wird gezählt. Dann Farben tauschen."],
             win="Wer den anderen Springer schlägt, sonst wer mehr Steine hat.",
         ),
         mistakes=[
@@ -323,11 +323,11 @@ MEETINGS = [
         ],
         fast="Knobelfrage: Warum kann Weiß beim Springer-Sammeln den schwarzen Springer nie schlagen? (Ist Weiß am "
              "Zug, stehen beide Springer auf derselben Farbe. Der weiße Springer landet aber immer auf der anderen.) "
-             "Oder Rätselblatt 4, Aufgabe 3 (Springer-Sterne).",
+             "Oder die Rätsel-Runde 4 bis zum Knobelstern.",
         stuck="Springer-Sammeln ohne den zweiten Springer: Wer sammelt alle Steine in den wenigsten Zügen?",
         done="Das Kind zeigt alle acht Felder, die ein Springer in der Brettmitte erreicht.",
         home_app="Lektion 6 „Der Springer“, Arena: Springer-Parcours",
-        home_paper="Rätselblatt 4",
+        home_paper="Rätselblatt 4 und offene Rätsel",
         tight="Wiederholung nur mit einer Frage. Springer-Sammeln nur eine Runde je Farbe.",
     ),
     dict(
@@ -339,7 +339,7 @@ MEETINGS = [
              "nie zurück. Auf der letzten Reihe wird er umgewandelt. Die Kinder stellen alle Figuren allein auf.",
         motto=["Der Bauer geht geradeaus und schlägt schräg.", "Die Dame steht auf ihrer Farbe."],
         material="ein ganzes Schachspiel",
-        copies="Rätselblatt 5 für jedes Kind, Spielkarte „Bauern-Krieg“ für jedes Brett",
+        copies="Rätsel-Runde 5 und Rätselblatt 5 für jedes Kind, Spielkarte „Bauern-Krieg“ für jedes Brett",
         app="„7. Der Bauer“",
         app_plan="Schritte 1 bis 5. Hier ist jeder Schritt eine kleine Aufgabe mit einem Zug: Fünf Kinder kommen "
                  "nacheinander nach vorn. Schritt 4 zeigt das Schlagen im Vorbeigehen, einen seltenen Sondertrick: "
@@ -354,11 +354,12 @@ MEETINGS = [
              "App am Beamer (Plan oben). Dann am Brett die Grundstellung vormachen: Türme in die Ecken, daneben die "
              "Springer, dann die Läufer. Die Dame auf ihre Farbe, der König daneben. Davor acht Bauern.",
              "„Die weiße Dame steht auf Hell, die schwarze auf Dunkel. Jede Dame steht auf ihrer Farbe.“"),
-            ("15–20", "Ausprobieren",
-             "Rätselblatt 5, Aufgabe 1: Was darf der Bauer schlagen? Am Brett nachstellen.",
+            ("15–23", "Rätseln",
+             "Rätselblatt 5, Aufgabe 1: Was darf der Bauer schlagen? Am Brett nachstellen. Dann Rätsel-Runde 5 zu "
+             "zweit.",
              "„Der Bauer zieht geradeaus. Aber schlagen? Nur schräg nach vorn.“"),
-            ("20–40", "Spielen",
-             "Bauern-Krieg erklären (Spielkarte), 15 Minuten. Danach Aufbau-Wettlauf: Jedes Paar baut alle "
+            ("23–40", "Spielen",
+             "Bauern-Krieg erklären (Spielkarte), 12 Minuten. Danach Aufbau-Wettlauf: Jedes Paar baut alle "
              "Figuren auf, das Nachbarpaar prüft.",
              "„Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Und wer nicht mehr ziehen kann, "
              "verliert.“"),
@@ -392,13 +393,14 @@ MEETINGS = [
             ("Beim Aufbau stehen Dame und König vertauscht.",
              "„Die Dame steht auf ihrer Farbe.“"),
         ],
-        fast="Aufbau gegen die Uhr: Wer baut in einer Minute fehlerfrei auf? Oder Rätselblatt 5, Aufgabe 3 "
-             "(Suchbild).",
+        fast="Der Knobelstern der Rätsel-Runde 5 (Durchbruch). Oder Aufbau gegen die Uhr: Wer baut in einer Minute "
+             "fehlerfrei auf?",
         stuck="Bauern-Krieg mit vier Bauern je Seite (zum Beispiel nur auf den vier mittleren Linien).",
         done="Das Kind baut allein richtig auf und zieht und schlägt mit dem Bauern richtig.",
         home_app="Lektion 7 „Der Bauer“ ganz, dazu Arena: Bauer zur Krone oder Der Bauern-Krieg",
-        home_paper="Rätselblatt 5, Bauern-Krieg zu Hause spielen",
-        tight="Aufbau-Wettlauf fällt weg, die Grundstellung kommt in Treffen 6 noch einmal.",
+        home_paper="Rätselblatt 5, offene Rätsel, Bauern-Krieg zu Hause spielen",
+        tight="Aufbau-Wettlauf fällt weg, die Grundstellung kommt in Treffen 6 noch einmal. Die Rätsel-Runde geht mit "
+              "nach Hause.",
     ),
     dict(
         n=6,
@@ -410,7 +412,7 @@ MEETINGS = [
         motto=["Rochade: Der König zieht zwei Felder zum Turm, der Turm springt über ihn.",
                "Berührt – geführt."],
         material="ein ganzes Schachspiel",
-        copies="Rätselblatt 6 und Elternbrief, Seite 2 („Wer Lust hat, macht weiter“) für jedes Kind, Regelkarte für "
+        copies="Rätsel-Runde 6, Rätselblatt 6 und Elternbrief, Seite 2 („Wer Lust hat, macht weiter“) für jedes Kind, Regelkarte für "
                "jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen)",
         app="„8. Die Rochade“",
         app_plan="Bis einschließlich Rochade-Quiz: die Burg, „Ab in die Burg!“ (drei Kinder rochieren nacheinander), "
@@ -447,7 +449,7 @@ MEETINGS = [
              "nimmt ihn zurück und zieht neu.“"),
             ("16–38", "Spielen",
              "Ganze Partie. Nach 10 Minuten „Hände weg vom Brett!“ und zwei Fragen. Danach weiterspielen. Bei "
-             "Minute 38 offene Partien zählen.",
+             "Minute 38 offene Partien zählen. Wer früh fertig ist, nimmt sich die Rätsel-Runde 6.",
              "„Wer hat schon rochiert? Steht gerade ein König im Schach?“"),
             ("38–45", "Abschluss", "Schach-Pass ansehen, Urkunden überreichen, Elternbrief Seite 2 mitgeben.",
              "„Ihr kennt jetzt alle Regeln. Wer Lust hat, macht weiter!“"),
@@ -476,12 +478,12 @@ MEETINGS = [
             ("Die Partie endet in Streit.",
              "Hand heben lassen, Stellung gemeinsam ansehen, unmöglichen Zug zurücknehmen."),
         ],
-        fast="Zweite Partie mit vertauschten Farben, oder das Rätselheft „Matt in 1“.",
+        fast="Zweite Partie mit vertauschten Farben, oder die Rätsel-Runde 6.",
         stuck="Ein Helferkind setzt sich dazu und fragt vor jedem Zug: „Steht etwas ungeschützt?“",
         done="Das Kind baut allein auf und spielt eine Partie zu Ende oder bis zum Zählen.",
         home_app="Lektion 8 „Die Rochade“ ganz (mit „Welche Seite ist frei?“), dazu Räuberschach in der Arena oder "
                  "Freies Spiel gegen Leo",
-        home_paper="Rätselblatt 6",
+        home_paper="Rätselblatt 6 und die Rätsel-Runde 6",
         tight="Das Quiz fällt weg, die Rochade-Aufgabe wird Hausaufgabe (Rätselblatt 6, Aufgabe 1). Die Partie hat "
              "Vorrang.",
     ),
@@ -565,10 +567,10 @@ WORKSHEETS = {
                                        "stärker?",
                  boards=["t4-mitte", "t4-ecke"], labels=["Mitte", "Ecke"], half=True, line=True,
                  answer="In der Mitte acht Felder, in der Ecke nur zwei. In der Mitte ist er stärker."),
-            dict(where="zuhause", text="Wie viele Sprünge braucht der Springer bis zum Stern? Bild C ist ein "
-                                       "Knobelstern!",
-                 boards=["t4-sterne-1", "t4-sterne-2", "t4-sterne-3"], labels=["A", "B", "C"], line=True,
-                 answer="A: ein Sprung. B: zwei Sprünge. C: vier Sprünge, obwohl der Stern direkt daneben liegt."),
+            dict(where="zuhause", text="Schleichweg: Der Springer will zum Stern. Er darf nur auf Felder springen, "
+                                       "die Turm und Läufer nicht angreifen. Schwarz zieht nicht. Male den Weg ein.",
+                 boards=["t4-weg"],
+                 answer="Vier Sprünge: d7–f8–e6–c7–a6. Es ist der einzige sichere Weg mit so wenigen Sprüngen."),
             dict(where="zuhause", text="Wer bin ich?\n„Ich springe im L, ob Figur oder nicht,\nund wer mir im Weg "
                                        "steht, der stört mich nicht.“",
                  line=True, answer="Der Springer."),
@@ -616,6 +618,242 @@ WORKSHEETS = {
     ),
 }
 
+# --- Rätsel-Runden (Kopiervorlagen, 14.12.2026) ------------------------------------------------------------------
+# Acht Rätsel je Treffen, ★ bis ★★★, die Kinder lösen zu zweit im eigenen Tempo. Was offen bleibt, geht mit nach
+# Hause. Ab Treffen 3 kommen frühere Themen in neuer Form wieder. Jedes Rätsel: (Brett, Sterne, Rätselart, Frage an
+# das Kind, Lösung für die Lehrkraft). Lösungsbild = Brett + "-l". Alle Lösungen prüft positions.check_raetsel().
+
+RAETSEL_RUNDEN = {
+    1: dict(
+        title="Turm und Läufer",
+        coach="Coach Vogel sagt: Erst schauen, dann ziehen!",
+        items=[
+            ("rr1-1", 1, "Geheimfigur",
+             "Unter dem Fragezeichen steht ein weißer Turm oder ein weißer Läufer. Er kann den Springer schlagen, "
+             "aber nicht den Bauern. Wer ist es?",
+             "Der Läufer: Er fährt schräg zum Springer. Ein Turm könnte den Bauern schlagen, nicht den Springer."),
+            ("rr1-2", 1, "Nie erreichbar",
+             "Der Läufer sammelt Münzen. Welche Münzen bekommt er nie, egal wie oft er zieht? Streiche sie durch.",
+             "Die drei Münzen auf hellen Feldern (e4, c6, g2). Der Läufer steht auf Dunkel und bleibt auf Dunkel."),
+            ("rr1-3", 1, "Zwei auf einen Streich",
+             "Mit welchem Zug greift der Turm zwei Figuren auf einmal an? Male den Zug als Pfeil ein.",
+             "Td5: Der Turm greift Läufer und Springer an. Schwarz kann nur eine der beiden retten."),
+            ("rr1-4", 2, "Zwei auf einen Streich",
+             "Der Läufer will zwei Figuren auf einmal angreifen, und zwar auf einem Feld, auf dem ihn keiner "
+             "schlagen kann. Wohin zieht er?",
+             "Le4: Er greift beide Türme an. Ld7 greift auch zwei Figuren an, dort schlägt ihn aber der schwarze "
+             "Läufer."),
+            ("rr1-5", 2, "Schleichweg",
+             "Der Turm will zum Stern. Er darf nur auf Felder ziehen, die kein Läufer angreift. Schwarz zieht nicht. "
+             "Wie schafft er es in drei Zügen?",
+             "Zwei Wege: f4–f1–a1–a2 oder f4–f6–a6–a2. Die kurzen Wege über f2 und a4 sind Fallen, dort schlägt ein "
+             "Läufer."),
+            ("rr1-6", 2, "Rettung",
+             "Der schwarze Turm greift den weißen Läufer an. Auf welches Feld kann der Läufer flüchten, ohne "
+             "geschlagen zu werden?",
+             "Nur nach b4. Auf den sechs anderen Feldern (b6, c7, d8, c3, d2, e1) schlägt ihn ein Turm oder der "
+             "Läufer."),
+            ("rr1-7", 3, "Sammel-Duell",
+             "Weiß ist am Zug. Welchen Stein holt Weiß so, dass Schwarz die Figur danach nicht schlagen kann? Steine "
+             "halten auf wie Figuren.",
+             "Le5. Holt der Läufer den Stein b4, schlägt ihn der Turm. Holt der Turm f6 oder c7, schlägt ihn der "
+             "Läufer."),
+            ("rr1-8", 3, "Knobelstern",
+             "Stelle acht Türme auf das Brett, sodass keiner einen anderen angreift. Und wie viele Läufer schaffst "
+             "du? Coach Vogel schafft 14.",
+             "Türme: in jeder Reihe und jeder Linie genau einer, zum Beispiel auf der langen Schräge von a1 nach h8. "
+             "Läufer: zum Beispiel acht auf der untersten Reihe und sechs auf der obersten, ohne die Ecken."),
+        ],
+    ),
+    2: dict(
+        title="Die Dame und die Figurenwerte",
+        coach="Coach Vogel fragt: Wer schlägt zurück?",
+        items=[
+            ("rr2-1", 1, "Geheimfigur",
+             "Unter dem Fragezeichen steht eine weiße Figur. Sie kann den Springer und den Turm schlagen. Welche "
+             "Figur ist es?",
+             "Die Dame: Den Turm erreicht sie gerade, den Springer schräg. Turm oder Läufer schaffen nur einen."),
+            ("rr2-2", 1, "Punkte zählen",
+             "Die Beutejagd ist aus. Jede Seite hatte am Anfang Turm, Läufer und Dame. Wie viele Punkte hat jede "
+             "Seite geschlagen? Wer gewinnt?",
+             "Weiß hat Dame und Läufer geschlagen: 9 + 3 = 12. Schwarz hat Dame und Turm geschlagen: 9 + 5 = 14. "
+             "Schwarz gewinnt."),
+            ("rr2-3", 2, "Zwei auf einen Streich",
+             "Die Dame will zwei Figuren auf einmal angreifen, auf einem Feld, auf dem sie sicher ist. Wohin zieht "
+             "sie?",
+             "De4: Sie greift den Läufer f4 und den Turm an. Df1 greift auch beide an, dort schlägt aber der Turm."),
+            ("rr2-4", 2, "Rettung mit Angriff",
+             "Der Turm greift die Dame an. Rette sie so, dass sie sicher steht und dazu eine freie Beute angreift.",
+             "Dh4: Dort ist sie sicher und greift den Läufer d4 an, den niemand beschützt. Dxe8 und Dxd7 sind "
+             "Fallen, beide Figuren sind beschützt."),
+            ("rr2-5", 2, "Schleichweg",
+             "Die Dame will zum Stern. Sie darf nur auf Felder ziehen, die Schwarz nicht angreift. Schwarz zieht "
+             "nicht. Wie schafft sie es in drei Zügen?",
+             "Zwei Wege: h7–b7–b2–a1 oder h7–d7–d1–a1. Jeder Weg mit zwei Zügen landet auf einem Feld, das Schwarz "
+             "angreift."),
+            ("rr2-6", 2, "Lohnt es sich?",
+             "Weiß will den Turm schlagen, aber ihn beschützt der Läufer. Mit welcher Figur schlägst du zuerst? "
+             "Rechne die Punkte aus.",
+             "Zuerst der Läufer: Lxd5 Lxd5 Dxd5. Weiß bekommt 5 + 3 = 8 Punkte und gibt 3. Schlägt zuerst die Dame, "
+             "geht sie verloren: 8 Punkte für 9."),
+            ("rr2-7", 3, "Doppelangriff",
+             "Die Dame kann auf mehreren Feldern zwei Figuren angreifen. Nur auf einem Feld steht sie sicher und "
+             "greift zwei ungeschützte Figuren an. Wo?",
+             "Df5: Sie greift den Turm d7 und den Läufer f3 an, beide ungeschützt. Auf b5 greift sie zwei beschützte "
+             "Figuren an, auf d5, f6 und g4 wird sie geschlagen."),
+            ("rr2-8", 3, "Knobelstern",
+             "Eine Dame steht schon. Stelle sieben weitere dazu, sodass keine Dame eine andere angreift. Tipp: In "
+             "jeder Reihe steht genau eine.",
+             "Eine Lösung: a2, b5, c7, d1, e3, f8, g6, h4. Es gibt noch weitere."),
+        ],
+    ),
+    3: dict(
+        title="Schach, Matt und Patt",
+        coach="Opa Theo fragt: Steht der König im Schach?",
+        items=[
+            ("rr3-1", 1, "Notausgang",
+             "Schwarz ist am Zug und steht im Schach. Nur ein Zug rettet den König. Welcher?",
+             "Txe4: Der Turm schlägt den Angreifer. Weglaufen geht nicht (a7 und b7 greift der Turm h7 an, b8 der "
+             "weiße König), blockieren auch nicht."),
+            ("rr3-2", 1, "Matt in 1",
+             "Weiß ist am Zug und setzt in einem Zug matt. Male den Zug als Pfeil ein.",
+             "Tc8#: Der Turm h7 sperrt die Reihe vor dem König, der Turm c8 gibt Schach."),
+            ("rr3-3", 1, "Königsweg",
+             "Weiß ist am Zug. Auf welche Felder darf der weiße König ziehen? Mach einen Punkt.",
+             "Auf e6, f6 und f4. Die Felder links greift der Turm an, e4 und f5 der Läufer."),
+            ("rr3-4", 2, "Schach-Sammler",
+             "Weiß ist am Zug. Wie viele verschiedene Züge geben Schach? Finde alle!",
+             "Fünf: Dh7+, Dg7+, Df7+, Db6+ und Td7+. Ta4 ist kein Schach, der eigene Läufer steht dazwischen."),
+            ("rr3-5", 2, "Patt-Falle",
+             "Die weiße Dame zieht auf eines der beiden Punktfelder. Welcher Zug setzt matt, welcher macht Patt?",
+             "Dg7 ist Matt, der weiße König beschützt die Dame. Df6 ist Patt: kein Schach, aber der schwarze König "
+             "hat kein freies Feld."),
+            ("rr3-6", 2, "Matt-Sammler",
+             "Weiß ist am Zug. Drei Züge setzen sofort matt. Findest du alle drei?",
+             "Dg8#, Dh5# und Dh1#. Auf g8 beschützt der Turm die Dame."),
+            ("rr3-7", 3, "Schach mit Folgen",
+             "Weiß ist am Zug. Finde ein Schach, das zugleich den schwarzen Turm angreift.",
+             "De3+: Schach und Angriff auf den Turm. Der König muss weg, dann schlägt die Dame den Turm."),
+            ("rr3-8", 3, "Knobelstern",
+             "Wie viele Könige passen auf das Brett, ohne dass zwei nebeneinander stehen, auch nicht schräg? Coach "
+             "Vogel schafft 16.",
+             "16: auf jedem zweiten Feld jeder zweiten Reihe, zum Beispiel auf den Linien a, c, e und g in den "
+             "Reihen 1, 3, 5 und 7."),
+        ],
+    ),
+    4: dict(
+        title="Der Springer",
+        coach="Coach Vogel sagt: Zwei gerade, eins zur Seite!",
+        items=[
+            ("rr4-1", 1, "Geheimfigur",
+             "Unter dem Fragezeichen steht eine weiße Figur. Sie greift Turm und Dame an, aber nicht den Läufer. "
+             "Welche Figur ist es?",
+             "Der Springer. Eine Dame oder ein Turm würde von dort den Läufer angreifen, ein Läufer keinen der drei."),
+            ("rr4-2", 1, "Gabel",
+             "Weiß ist am Zug. Welcher Springersprung gibt Schach und greift zugleich die Dame an?",
+             "Sc6+: Der König muss weg, dann schlägt der Springer die Dame. Sb5+ ist auch Schach, greift die Dame "
+             "aber nicht an."),
+            ("rr4-3", 2, "Rettung",
+             "Der schwarze Turm greift den Springer an. Wohin springt er, ohne geschlagen zu werden?",
+             "Nur nach e3. Die sieben anderen Felder greifen die Türme oder der Läufer an."),
+            ("rr4-4", 2, "Käfig",
+             "Mit welchem Turmzug nimmst du dem schwarzen Springer alle seine Felder weg?",
+             "Tc7: Jetzt greift Weiß alle vier Felder an, auf die der Springer springen kann. b7, c6 und f7 der "
+             "Turm, e6 der Läufer."),
+            ("rr4-5", 2, "Farbwechsel",
+             "Lina sagt: „Mein Springer kommt in genau drei Sprüngen zu jedem der beiden Sterne.“ Stimmt das?",
+             "Nein, nur zum Stern auf dem dunklen Feld, zum Beispiel b1–d2–f3–g5. Der Springer wechselt bei jedem "
+             "Sprung die Farbe: Nach drei Sprüngen steht er immer auf Dunkel."),
+            ("rr4-6", 2, "Notausgang",
+             "Der weiße König steht im Schach. Nur ein Zug rettet ihn. Welcher?",
+             "Sxa5: Der Springer schlägt den Angreifer. Weglaufen geht nicht, und der König darf den Turm nicht "
+             "schlagen, denn die Dame beschützt ihn."),
+            ("rr4-7", 3, "Eingesperrt",
+             "Weiß setzt in einem Zug matt. Vorsicht: Zwei andere Schachgebote sind kein Matt!",
+             "Sf7#: Der schwarze König ist von seinen eigenen Figuren eingesperrt. Lxg7+ und Sg6+ sind nur Schach."),
+            ("rr4-8", 3, "Knobelstern",
+             "Wie viele Springer passen auf das Brett, ohne dass einer einen anderen angreift? Tipp: Denk an die "
+             "Farben.",
+             "32: alle auf die hellen Felder (oder alle auf die dunklen). Ein Springer landet immer auf der anderen "
+             "Farbe, also greift keiner einen anderen an."),
+        ],
+    ),
+    5: dict(
+        title="Der Bauer",
+        coach="Coach Vogel sagt: Geradeaus ziehen, schräg schlagen!",
+        items=[
+            ("rr5-1", 1, "Bauerngabel",
+             "Mit welchem Bauernzug greift Weiß zwei Figuren auf einmal an?",
+             "d5: Der Bauer greift Springer und Turm an, und niemand kann ihn schlagen."),
+            ("rr5-2", 1, "Umwandlung",
+             "Der Bauer wird umgewandelt. In welche zwei Figuren kann er sich verwandeln, damit es sofort Matt ist?",
+             "In eine Dame oder einen Turm (d8=D# oder d8=T#). Die Felder vor dem schwarzen König beschützt der "
+             "weiße König."),
+            ("rr5-3", 2, "Sicher schlagen",
+             "Drei weiße Bauern können etwas schlagen. Welcher Schlag ist sicher und lohnt sich am meisten?",
+             "gxh4: Der Bauer schlägt den Springer, und niemand schlägt zurück. Schlägt ein Bauer auf c4, nimmt ihn "
+             "der Läufer."),
+            ("rr5-4", 2, "Bauer setzt matt",
+             "Weiß ist am Zug. Ein Bauer setzt matt. Welcher, und wohin zieht er?",
+             "d6#: Der Bauer gibt Schach. Alle Felder des Königs sind angegriffen, und den Bauern beschützt der "
+             "weiße König."),
+            ("rr5-5", 2, "Wettlauf",
+             "Weiß ist am Zug, nur der Bauer läuft. Holt ihn der schwarze König ein, bevor er eine Dame wird?",
+             "Nein: c5, c6, c7, c8, der König ist einen Schritt zu spät. Trick: ein Quadrat vom Bauern bis zur "
+             "letzten Reihe malen (c4 bis g8). Steht der König darin, holt er den Bauern."),
+            ("rr5-6", 2, "Bauern-Krieg",
+             "Bauern-Krieg, Weiß ist am Zug. Mit welchem Zug gewinnt Weiß sofort?",
+             "dxe3: Danach kann Schwarz keinen Bauern mehr ziehen. Wer nicht ziehen kann, verliert."),
+            ("rr5-7", 3, "Überraschung",
+             "Weiß setzt mit dem Bauern in einem Zug matt. Überlege gut, was aus ihm wird!",
+             "f8=S#: Der Bauer wird ein Springer und gibt Schach, der König ist von eigenen Figuren eingesperrt. "
+             "Eine Dame auf f8 gäbe nicht einmal Schach."),
+            ("rr5-8", 3, "Knobelstern",
+             "Bauern-Krieg, Weiß ist am Zug. Mit einem Zug kommt Weiß sicher durch, egal was Schwarz tut. Welcher?",
+             "b6! Nach axb6 folgt c6, und nach bxc6 läuft der a-Bauer durch. Nach cxb6 folgt a6, und nach bxa6 "
+             "läuft der c-Bauer durch."),
+        ],
+    ),
+    6: dict(
+        title="Rochade und ganze Partie",
+        coach="Opa Theo sagt: Vor jedem Zug drei Fragen: Schach? Schlagen? Was droht?",
+        items=[
+            ("rr6-1", 1, "Rochade",
+             "Weiß ist am Zug. Darf Weiß kurz rochieren? Und lang?",
+             "Lang ja. Kurz nein: Der König würde auf g1 landen, und dieses Feld greift der Läufer an."),
+            ("rr6-2", 2, "Rochade",
+             "Der schwarze Turm greift das Feld neben dem linken weißen Turm an. Darf Weiß trotzdem lang rochieren?",
+             "Ja, beide Rochaden gehen. Über b1 springt nur der Turm. Der König zieht über d1 nach c1, und diese "
+             "Felder greift niemand an."),
+            ("rr6-3", 1, "Drei Fragen",
+             "Schwarz hat gerade den Läufer gezogen. Weiß ist am Zug. Stell dir die drei Fragen. Was spielst du?",
+             "hxg4: Der Bauer schlägt den Läufer, und niemand schlägt zurück. Lxf7+ ist zwar Schach, aber der König "
+             "schlägt den Läufer."),
+            ("rr6-4", 2, "Drei Fragen",
+             "Weiß ist am Zug. Die Dame könnte die schwarze Dame schlagen. Gibt es etwas noch Besseres?",
+             "Te8#: Der Turm setzt matt, die eigenen Bauern sperren den König ein. Erst nach Schach fragen, dann "
+             "nach Schlagen!"),
+            ("rr6-5", 2, "Drei Fragen",
+             "Weiß ist am Zug. Was droht Schwarz? Wie verteidigst du dich?",
+             "Schwarz droht Dxf2 matt, der Läufer c5 hilft dabei. Gut sind De2 oder Df3 (sie beschützen f2) oder "
+             "g3, das zugleich die Dame angreift."),
+            ("rr6-6", 2, "Drei Fragen",
+             "Weiß ist am Zug. Zwei Springerzüge geben Schach. Welcher gewinnt etwas?",
+             "Sc7+: Schach und Angriff auf den Turm a8 (Gabel). Der König muss weg, dann schlägt der Springer den "
+             "Turm. Sd6+ schlägt die Dame."),
+            ("rr6-7", 3, "Matt mit Rochade",
+             "Weiß setzt in einem Zug matt, mit einem ganz besonderen Zug. Mit welchem?",
+             "Kurze Rochade (das Lösungsbild zeigt die Stellung danach): Der Turm landet auf f1 und gibt Schach. "
+             "Alle Felder rund um den König sind angegriffen."),
+            ("rr6-8", 3, "Knobelstern",
+             "Die kürzeste Partie: Schwarz setzt schon im zweiten Zug matt, weil Weiß zweimal schlecht zieht. Wie "
+             "geht das?",
+             "1. f3 e5 2. g4 Dh4#. Die weißen Bauern haben den Weg zum König frei gemacht. Es klappt auch mit f4 "
+             "statt f3 oder e6 statt e5."),
+        ],
+    ),
+}
+
 PASS_STATIONS = [
     (1, "rook", "Brett, Turm, Läufer", ["Ich lege das Brett richtig hin.", "Turm und Läufer ziehen bei mir richtig."]),
     (2, "queen", "Dame", ["Ich kenne die Werte der Figuren.", "Ich schaue vor dem Schlagen, wer zurückschlägt."]),
@@ -635,7 +873,7 @@ SITUATIONS = [
      "gibt es, sobald es nachgeholt ist."),
     ("Einige Kinder spielen schon gut.",
      "Machen Sie sie zu Helfern: Sie prüfen den Aufbau, erklären einem anderen Kind ein Minispiel oder spielen gegen "
-     "die Leitung. Sie bekommen die „Für Schnelle“-Aufgaben."),
+     "die Leitung. Sie bekommen die „Für Schnelle“-Aufgaben und die Knobelsterne der Rätsel-Runden."),
     ("Die Zahl der Kinder ist ungerade.",
      "Ein Dreierteam: Zwei spielen, das dritte Kind ist Schiedsrichter und zählt. Nach jeder Runde wird getauscht."),
     ("Zwei Kinder streiten über einen Zug.",
