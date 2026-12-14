@@ -423,6 +423,7 @@ def leitfaden():
         f'<li>Ein Schachspiel für je zwei Kinder, dazu ein Vorführbrett oder ein großes Brett.</li>'
         f'<li>Zehn Spielsteine je Brett (Knöpfe, Münzen oder Muggelsteine).</li>'
         f'<li>Kopien: Schach-Pass und Rätselblatt 1 für jedes Kind, Spielkarten für jedes Brett.</li>'
+        f'<li>Ein Stempel oder Sticker für den Schach-Pass (abhaken geht auch).</li>'
         f'<li>Elternbrief ausgefüllt und verteilt.</li>'
         f'<li>Kinderliste in den Beobachtungsbogen eingetragen.</li>'
         f'<li>Wer mit der App arbeitet: Gerät, Beamer mit Ton, passender Adapter. Die acht Lektionen der 1. Klasse '
@@ -470,7 +471,7 @@ def leitfaden():
         f'Dame.</p>'
         f'<p class="small"><b>Wenn ein Kind fragt:</b> Zieht ein Bauer zwei Felder und landet neben einem gegnerischen '
         f'Bauern, darf dieser ihn im nächsten Zug schräg schlagen, als wäre er nur ein Feld gezogen (Schlagen im '
-        f'Vorbeigehen). Im Grundkurs muss das niemand können.</p></div></div>', None))
+        f'Vorbeigehen). Im Grundkurs muss das niemand können, im Bauern-Krieg lassen wir es weg.</p></div></div>', None))
 
     app_rows = "".join(f"<tr><td><b>{m['n']}</b></td><td>{esc(m['app'])}</td><td>{esc(m['app_plan'])}</td></tr>"
                        for m in C.MEETINGS)

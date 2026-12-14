@@ -78,7 +78,7 @@ MEETINGS = [
              "Dann gemeinsam auflösen.",
              "„Welche Felder erreicht der Turm? Was kann er schlagen?“"),
             ("20–40", "Spielen",
-             "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Nach etwa 8 Minuten Farben tauschen. "
+             "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Sind alle Steine weg oder 8 Minuten um: zählen, dann Farben tauschen. "
              "Herumgehen und auf Springen über Figuren achten.",
              "„Wer auf einem Stein landet, nimmt ihn. Wer am Ende mehr Steine hat, gewinnt.“"),
             ("40–45", "Abschluss",
@@ -99,7 +99,7 @@ MEETINGS = [
             rules=["Weiß beginnt, dann wird abgewechselt. Jeder Zug ist ein Zug mit dem Turm oder mit dem Läufer.",
                    "Steine sind wie Figuren: Man fährt nicht über sie hinweg. Wer auf einem Stein landet, nimmt ihn.",
                    "Die Figur des anderen Kindes darf man schlagen. Sie ist dann für diese Runde vom Brett.",
-                   "Sind alle Steine weg, wird gezählt. Dann Farben tauschen."],
+                   "Sind alle Steine weg oder sind 8 Minuten um, wird gezählt. Dann Farben tauschen."],
             win="Wer mehr Steine hat.",
         ),
         mistakes=[
@@ -141,7 +141,7 @@ MEETINGS = [
             ("5–15", "Neues",
              "App am Beamer (Plan oben). Am Brett die Werte als Treppe aufstellen: Bauer, Springer und Läufer, Turm, "
              "Dame. Werte an die Tafel.",
-             "„Die Dame ist 9 Punkte wert, so viel wie fast zwei Türme. Darum passen wir gut auf sie auf.“"),
+             "„Die Dame ist 9 Punkte wert, fast so viel wie zwei Türme. Darum passen wir gut auf sie auf.“"),
             ("15–20", "Ausprobieren",
              "Aufgabe aus Rätselblatt 2 (Welche Beute ist frei?) am Brett nachstellen. Auflösen und den Merksatz "
              "sprechen.",
@@ -283,7 +283,7 @@ MEETINGS = [
              "Rätselblatt 4, Aufgabe 1: Was kann der Springer schlagen? Am Brett nachstellen.",
              "„Die Dame steht direkt neben dem Springer. Kann er sie schlagen?“"),
             ("20–40", "Spielen",
-             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel. Gut zu wissen: Beide Springer "
+             "Springer-Sammeln erklären (Spielkarte). Zwei Runden mit Farbwechsel, je höchstens 8 Minuten. Gut zu wissen: Beide Springer "
              "starten auf hellen Feldern. Darum kann nur Schwarz den weißen Springer schlagen, Weiß nie. Mit dem "
              "Farbwechsel ist jedes Kind einmal Jäger. Schnelle Paare spielen danach Königsjagd.",
              "„Sammelt die Steine. Schwarz darf Jagd auf den weißen Springer machen. Weiß, pass auf, wohin der "
@@ -305,7 +305,7 @@ MEETINGS = [
             rules=["Weiß beginnt, dann wird abgewechselt.",
                    "Der Springer springt über Steine hinweg. Wer auf einem Stein landet, nimmt ihn.",
                    "Wer den anderen Springer schlägt, gewinnt sofort. Das kann nur Schwarz. Knobelt: Warum?",
-                   "Sind alle Steine weg, wird gezählt. Dann Farben tauschen."],
+                   "Sind alle Steine weg oder sind 8 Minuten um, wird gezählt. Dann Farben tauschen."],
             win="Wer den anderen Springer schlägt, sonst wer mehr Steine hat.",
         ),
         mistakes=[
@@ -370,7 +370,8 @@ MEETINGS = [
         game=dict(
             name="Bauern-Krieg", board="spiel-bauern-krieg",
             setup="Nur die 16 Bauern stehen auf ihren Startfeldern.",
-            rules=["Weiß beginnt, dann wird abgewechselt. Die Bauern ziehen und schlagen wie immer.",
+            rules=["Weiß beginnt, dann wird abgewechselt. Die Bauern ziehen und schlagen wie immer. Schlagen im "
+                   "Vorbeigehen lassen wir hier weg.",
                    "Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt.",
                    "Wer alle Bauern des anderen schlägt, gewinnt auch.",
                    "Wer am Zug ist und nicht ziehen kann, verliert."],
@@ -620,6 +621,13 @@ PASS_STATIONS = [
 ]
 
 SITUATIONS = [
+    ("Die Kinder lesen noch nicht sicher (Klasse 1).",
+     "Lesen Sie die Spielkarte und die Aufgaben auf dem Rätselblatt laut vor, eine Regel nach der anderen. Kinder, "
+     "die schon lesen, lesen ihrem Partner vor. In der App spricht Coach Vogel die Erklärungen."),
+    ("Ein Kind hat ein Treffen verpasst.",
+     "Geben Sie ihm das Rätselblatt mit. Zu Hause holt es die Lektion in der App oder das Rätselblatt nach. Beim "
+     "nächsten Treffen zeigt ihm ein Helferkind beim Ankommen am Brett, was neu war. Den Stempel im Schach-Pass "
+     "gibt es, sobald es nachgeholt ist."),
     ("Einige Kinder spielen schon gut.",
      "Machen Sie sie zu Helfern: Sie prüfen den Aufbau, erklären einem anderen Kind ein Minispiel oder spielen gegen "
      "die Leitung. Sie bekommen die „Für Schnelle“-Aufgaben."),
