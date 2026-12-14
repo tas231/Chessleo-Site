@@ -61,8 +61,8 @@ MEETINGS = [
         app="„1. Das Schachbrett & Grundregeln“, „2. Der Turm“ und „3. Der Läufer“",
         app_plan="Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte "
                  "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 bis 3. Läufer: nur Schritt 1. Zusammen etwa "
-                 "2½ Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“ (knapp 3 Minuten): "
-                 "als Einstieg zeigen oder „Überspringen“ tippen.",
+                 "4 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“: Tippen Sie auf "
+                 "„Überspringen“, sonst wird die Zeit knapp. Die Kinder sehen ihn zu Hause.",
         steps=[
             ("0–5", "Ankommen",
              "Begrüßen, die drei AG-Regeln an die Tafel. Fragen, wer schon eine Schachfigur kennt. Kinder, die schon "
@@ -132,7 +132,7 @@ MEETINGS = [
         material="Turm, Läufer und Dame für jede Seite",
         copies="Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett",
         app="„4. Die Dame“",
-        app_plan="Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 2 Minuten.",
+        app_plan="Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 3 bis 4 Minuten.",
         steps=[
             ("0–5", "Ankommen",
              "Bretter hinlegen. Rätselblatt 1 kurz auflösen, Schach-Pass abhaken. Wiederholen mit den Armen: Alle "
@@ -199,7 +199,7 @@ MEETINGS = [
         copies="Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
         app="„5. Der König“",
         app_plan="Schritte 1 bis 3: die Gangart, die goldene Regel und Opa Theos drei Notausgänge. In Schritt 3 kommt "
-                 "ein Kind nach vorn und rettet den König. Etwa 2 Minuten. Matt und Patt zeigen Sie danach am Brett.",
+                 "ein Kind nach vorn und rettet den König. Etwa 3 bis 4 Minuten. Matt und Patt zeigen Sie danach am Brett.",
         steps=[
             ("0–5", "Ankommen",
              "Rätselblatt 2 auflösen, Schach-Pass abhaken. Frage: Was ist die Dame wert? Und wer schlägt zurück?",
@@ -269,7 +269,7 @@ MEETINGS = [
         material="ein weißer und ein schwarzer Springer, zehn Spielsteine",
         copies="Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett",
         app="„6. Der Springer“",
-        app_plan="Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 1½ Minuten.",
+        app_plan="Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 3 Minuten.",
         steps=[
             ("0–5", "Ankommen",
              "Rätselblatt 3 auflösen, Schach-Pass abhaken. Wiederholen: die Bilder D und E aus Rätselblatt 3 am "
@@ -339,7 +339,7 @@ MEETINGS = [
         app_plan="Schritte 1 bis 5. Hier ist jeder Schritt eine kleine Aufgabe mit einem Zug: Fünf Kinder kommen "
                  "nacheinander nach vorn. Schritt 4 zeigt das Schlagen im Vorbeigehen, einen seltenen Sondertrick: "
                  "Das Kind tippt den Schlag, den Coach Vogel zeigt. Üben müssen Sie ihn im Grundkurs nicht. Etwa "
-                 "5 Minuten.",
+                 "6 bis 7 Minuten.",
         steps=[
             ("0–5", "Ankommen",
              "Rätselblatt 4 auflösen, Schach-Pass abhaken. Frage: Wie springt der Springer? Zwei Kinder zeigen es am "
@@ -408,15 +408,15 @@ MEETINGS = [
                "jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen)",
         app="„8. Die Rochade“",
         app_plan="Bis einschließlich Rochade-Quiz: die Burg, „Ab in die Burg!“ (drei Kinder rochieren nacheinander), "
-                 "die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 5 bis 6 Minuten. Das "
+                 "die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 6 bis 7 Minuten. Das "
                  "letzte Minispiel „Welche Seite ist frei?“ ist für zu Hause.",
         timing=[
             ("3", "Schnell-Quiz: fünf Fragen aus den Treffen 1 bis 5, die Kinder antworten mit Daumen oder im Chor."),
-            ("6", "App „8. Die Rochade“ am Beamer, bis einschließlich Rochade-Quiz."),
+            ("7", "App „8. Die Rochade“ am Beamer, bis einschließlich Rochade-Quiz."),
             ("3", "Rochade-Aufgabe am Vorführbrett (unten)."),
             ("3", "Regelkarte vorlesen: Hand geben, Weiß beginnt, berührt – geführt, ein unmöglicher Zug wird "
                   "zurückgenommen, bei Streit Hand heben."),
-            ("23", "Ganze Partie. Nach 10 Minuten kurz anhalten: Wer hat schon rochiert? Steht jemand im Schach? "
+            ("22", "Ganze Partie. Nach 10 Minuten kurz anhalten: Wer hat schon rochiert? Steht jemand im Schach? "
                    "Am Ende werden offene Partien gezählt (Figurenwerte)."),
             ("7", "Schach-Pass ansehen, Urkunden überreichen, Elternbrief Seite 2 („Wer Lust hat, macht weiter“) "
                   "mitgeben."),
@@ -431,15 +431,15 @@ MEETINGS = [
         steps=[
             ("0–3", "Schnell-Quiz", "Fünf Fragen (unten), die Kinder antworten im Chor oder mit dem Daumen.",
              "„Daumen hoch, wenn ihr es wisst!“"),
-            ("3–9", "Neues", "App „8. Die Rochade“ am Beamer bis einschließlich Rochade-Quiz (Plan oben). Bei „Ab in die Burg!“ kommen drei Kinder nach vorn, beim Quiz antworten alle laut mit Ja oder Nein.",
+            ("3–10", "Neues", "App „8. Die Rochade“ am Beamer bis einschließlich Rochade-Quiz (Plan oben). Bei „Ab in die Burg!“ kommen drei Kinder nach vorn, beim Quiz antworten alle laut mit Ja oder Nein.",
              "„Der König zieht zwei Felder zum Turm, und der Turm springt über ihn.“"),
-            ("9–12", "Ausprobieren", "Die Rochade-Aufgabe (unten) am Vorführbrett aufbauen. Die Kinder zeigen mit "
+            ("10–13", "Ausprobieren", "Die Rochade-Aufgabe (unten) am Vorführbrett aufbauen. Die Kinder zeigen mit "
              "dem Daumen: Darf Weiß kurz rochieren? Und lang?",
              "„Schaut auf das Feld, über das der König laufen muss. Greift es jemand an?“"),
-            ("12–15", "Regeln", "Regelkarte vorlesen, eine Karte je Brett.",
+            ("13–16", "Regeln", "Regelkarte vorlesen, eine Karte je Brett.",
              "„Berührt – geführt: Wer eine eigene Figur anfasst, zieht mit ihr. Wer einen unmöglichen Zug macht, "
              "nimmt ihn zurück und zieht neu.“"),
-            ("15–38", "Spielen",
+            ("16–38", "Spielen",
              "Ganze Partie. Nach 10 Minuten „Hände weg vom Brett!“ und zwei Fragen. Danach weiterspielen. Bei "
              "Minute 38 offene Partien zählen.",
              "„Wer hat schon rochiert? Steht gerade ein König im Schach?“"),
