@@ -61,7 +61,8 @@ MEETINGS = [
         app="„1. Das Schachbrett & Grundregeln“, „2. Der Turm“ und „3. Der Läufer“",
         app_plan="Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte "
                  "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 bis 3. Läufer: nur Schritt 1. Zusammen etwa "
-                 "4 Minuten.",
+                 "2½ Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“ (knapp 3 Minuten): "
+                 "als Einstieg zeigen oder „Überspringen“ tippen.",
         steps=[
             ("0–5", "Ankommen",
              "Begrüßen, die drei AG-Regeln an die Tafel. Fragen, wer schon eine Schachfigur kennt. Kinder, die schon "
@@ -131,7 +132,7 @@ MEETINGS = [
         material="Turm, Läufer und Dame für jede Seite",
         copies="Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett",
         app="„4. Die Dame“",
-        app_plan="Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 3 Minuten.",
+        app_plan="Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 2 Minuten.",
         steps=[
             ("0–5", "Ankommen",
              "Bretter hinlegen. Rätselblatt 1 kurz auflösen, Schach-Pass abhaken. Wiederholen mit den Armen: Alle "
@@ -198,7 +199,7 @@ MEETINGS = [
         copies="Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
         app="„5. Der König“",
         app_plan="Schritte 1 bis 3: die Gangart, die goldene Regel und Opa Theos drei Notausgänge. In Schritt 3 kommt "
-                 "ein Kind nach vorn und rettet den König. Etwa 3 Minuten. Matt und Patt zeigen Sie danach am Brett.",
+                 "ein Kind nach vorn und rettet den König. Etwa 2 Minuten. Matt und Patt zeigen Sie danach am Brett.",
         steps=[
             ("0–5", "Ankommen",
              "Rätselblatt 2 auflösen, Schach-Pass abhaken. Frage: Was ist die Dame wert? Und wer schlägt zurück?",
@@ -268,7 +269,7 @@ MEETINGS = [
         material="ein weißer und ein schwarzer Springer, zehn Spielsteine",
         copies="Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett",
         app="„6. Der Springer“",
-        app_plan="Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 3 Minuten.",
+        app_plan="Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 1½ Minuten.",
         steps=[
             ("0–5", "Ankommen",
              "Rätselblatt 3 auflösen, Schach-Pass abhaken. Wiederholen: die Bilder D und E aus Rätselblatt 3 am "
@@ -407,7 +408,7 @@ MEETINGS = [
                "jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen)",
         app="„8. Die Rochade“",
         app_plan="Bis einschließlich Rochade-Quiz: die Burg, „Ab in die Burg!“ (drei Kinder rochieren nacheinander), "
-                 "die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 6 Minuten. Das "
+                 "die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 5 bis 6 Minuten. Das "
                  "letzte Minispiel „Welche Seite ist frei?“ ist für zu Hause.",
         timing=[
             ("3", "Schnell-Quiz: fünf Fragen aus den Treffen 1 bis 5, die Kinder antworten mit Daumen oder im Chor."),

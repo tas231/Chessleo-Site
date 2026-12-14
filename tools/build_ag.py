@@ -484,6 +484,9 @@ def leitfaden():
         f'in beliebiger Reihenfolge.</li>'
         f'<li><b>„Weiter“</b> beendet den Satz von Coach Vogel und geht zum nächsten Schritt. Bei Minispielen geht '
         f'„Weiter“ erst, wenn die Aufgabe gelöst ist.</li>'
+        f'<li>Auf einem neuen Gerät startet beim Öffnen der Schach-Grundschule zuerst der <b>Prolog „Was ist '
+        f'Schach?“</b> (knapp 3 Minuten). Er passt gut an den Anfang von Treffen 1. „Überspringen“ beendet ihn, '
+        f'dann kommt er nicht wieder.</li>'
         f'<li>Erscheint vor einer Lektion ein <b>Aufwärm-Quiz</b>, lösen Sie es gemeinsam oder tippen auf '
         f'„Überspringen“.</li>'
         f'<li>Halten Sie an, wann Sie wollen. Fragen Sie: „Was hat Coach Vogel gerade gesagt?“</li>'
@@ -498,7 +501,7 @@ def leitfaden():
         f'nicht, der Schach-Pass ersetzt das.</li><li>„Geteiltes iPad“ mit wechselnder Anmeldung ist nicht geeignet.'
         f'</li></ul></div></div>'
         f'<h3>Was Sie in welchem Treffen zeigen</h3><table><tr><th>Nr.</th><th>Lektion</th><th>Im Treffen</th></tr>'
-        f'{app_rows}</table><p class="small">Die Zeiten sind geschätzt. Spielen Sie die Lektion einmal vorher durch.</p>',
+        f'{app_rows}</table><p class="small">Die Zeiten sind gemessen: einmal ganz durchgespielt, ohne lange Pausen. Kinder, die nach vorn kommen, brauchen etwas länger, und je nach Stimme auf dem Gerät kann es etwas mehr oder weniger sein. Spielen Sie die Lektion einmal vorher durch.</p>',
         None))
 
     for m in C.MEETINGS:
