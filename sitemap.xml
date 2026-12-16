@@ -91,21 +91,75 @@
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/chess-rules-for-kids.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/good-chess-app-for-kids.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachraetsel-kinder.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachraetsel-kinder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/chess-puzzles-for-kids.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachraetsel-kinder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachfiguren-poster.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachfiguren-poster.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
+  </url>
+  <url>
+    <loc>https://chessleo.de/en/guide/chess-pieces-poster.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachfiguren-poster.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/schach-ag-grundschule.html</loc>

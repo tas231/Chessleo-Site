@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- One address for the site: www.chessleo.de goes to chessleo.de -->
+  <script>
+    if (location.hostname === 'www.chessleo.de') {
+      location.replace('https://chessleo.de' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <!-- English, hand-written, adapted from the German page /ratgeber/schachregeln-einfach-erklaert.html (not word for word). PDFs and pictures come from tools/build_ratgeber.py. Plan: docs/RATGEBER_PLAN.md in the app repository. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Rules Explained Simply – for Kids and Parents – ChessLeo</title>
+  <meta name="description" content="The chess rules explained simply: setup, how the pieces move, check, checkmate and stalemate, castling, promotion and en passant – with pictures, tips for the first games and a poster to print.">
+  <link rel="canonical" href="https://chessleo.de/en/guide/chess-rules-for-kids.html">
+  <link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html">
+  <link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-rules-for-kids.html">
+  <link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-rules-for-kids.html">
+  <meta name="apple-itunes-app" content="app-id=6814943166, affiliate-data=ct=guide&amp;pt=129481811">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="ChessLeo Academy">
+  <meta property="og:url" content="https://chessleo.de/en/guide/chess-rules-for-kids.html">
+  <meta property="og:title" content="Chess Rules Explained Simply – for Kids and Parents">
+  <meta property="og:description" content="All the rules on one page, with pictures and a poster to print.">
+  <meta property="og:image" content="https://chessleo.de/assets/ratgeber/poster-en-vorschau.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/jpeg" href="/assets/logo-modern.jpg?v=1.6.0" sizes="512x512">
+  <link rel="apple-touch-icon" href="/assets/logo-modern.jpg?v=1.6.0" sizes="512x512">
+  <link href="/assets/fonts/fonts.css?v=20261107" rel="stylesheet">
+  <link href="/ratgeber/ratgeber.css?v=20261208b" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/en/">ChessLeo Academy</a>
+      <a href="/en/guide/">Guide</a>
+      <a href="/en/#curriculum">Chess School</a>
+      <a href="/en/#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="/en/guide/">Guide</a> › Chess rules explained simply</p>
+    <h1>Chess Rules Explained Simply – for Kids and Parents</h1>
+    <p class="lead">Your child wants to play chess, and you no longer remember all the rules? Everything important is on this page, with pictures. How the pieces move is also available as a <a href="/en/guide/chess-pieces-poster.html">poster to print</a>.</p>
+
+    <h2>The goal: checkmate</h2>
+    <p>Two players, White and Black, take turns. Whoever attacks the other king so that it can no longer be saved gives <strong>checkmate</strong> and wins. The king is never captured: the game ends as soon as it is checkmated.</p>
+
+    <h2>The board and the setup</h2>
+    <div class="board-side">
+      <div>
+        <p>The board has 64 squares, light and dark in turn. The columns are called <strong>files</strong> and are marked a to h, the rows are called <strong>ranks</strong> and are numbered 1 to 8. So every square has a name, for example e4.</p>
+        <ul>
+          <li>There is a <strong>light square</strong> in the bottom right corner.</li>
+          <li>The rooks go in the corners, the knights next to them, then the bishops.</li>
+          <li>The queen goes <strong>on her own color</strong>: the white queen on the light square d1, the black queen on the dark square d8. The king goes next to her on e1 and e8.</li>
+          <li>The eight pawns stand in front of them.</li>
+          <li><strong>White moves first.</strong></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/aufstellung.webp" width="560" height="560" alt="Starting position: White at the bottom, Black at the top, a light square in the bottom right corner" loading="lazy">
+        <figcaption>The starting position</figcaption>
+      </figure>
+    </div>
+
+    <h2>How the pieces move</h2>
+    <ul>
+      <li><strong>King:</strong> one square in any direction. It may never move to a square that is attacked.</li>
+      <li><strong>Queen:</strong> as far as she likes, straight and diagonally. She is the strongest piece.</li>
+      <li><strong>Rook:</strong> as far as it likes, straight forward, backward and sideways.</li>
+      <li><strong>Bishop:</strong> as far as it likes, but only diagonally. That is why it always stays on squares of its own color.</li>
+      <li><strong>Knight:</strong> in an “L”: two squares straight and one to the side, or one square straight and two to the side, in any direction. It is the only piece that may jump over others.</li>
+      <li><strong>Pawn:</strong> one square straight forward, two on its very first move. It never moves backward.</li>
+    </ul>
+    <p>The queen, rook and bishop may not jump over pieces. All the pictures are on the <a href="/en/guide/chess-pieces-poster.html">poster “How the Chess Pieces Move”</a>.</p>
+
+    <h2>Capturing</h2>
+    <p>When a piece moves to a square with an enemy piece on it, that piece is captured and taken off the board. You can’t capture your own pieces. Every piece captures the way it moves. Only the <strong>pawn</strong> is different: it moves straight ahead but captures one square diagonally forward. If a piece stands right in front of it, it is blocked.</p>
+
+    <h2>Check and checkmate</h2>
+    <div class="board-side">
+      <div>
+        <p>When the king is attacked, it is in <strong>check</strong>. It must be saved at once, and there are exactly three ways:</p>
+        <ol>
+          <li>The king moves to a safe square.</li>
+          <li>A piece steps in between the king and the attacker.</li>
+          <li>The attacker is captured.</li>
+        </ol>
+        <p>If none of the three works, it is <strong>checkmate</strong>, and the game is over. You may never make a move that leaves your own king in check.</p>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/regeln-matt.webp" width="560" height="560" alt="Checkmate: the white rook on a8 checks the black king on e8, the white king on e6 guards d7, e7 and f7" loading="lazy">
+        <figcaption>Checkmate: the rook attacks, the white king guards the squares in front.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Stalemate and draws</h2>
+    <div class="board-side">
+      <div>
+        <p><strong>Stalemate</strong> means: the player to move is not in check but has no legal move. Then the game is a draw, even if the other player has many more pieces. So when you are winning, make sure the king still has a move.</p>
+        <p>A game is also drawn when both players agree, or when neither side can checkmate any more, for example king against king. A player may claim a draw when</p>
+        <ul>
+          <li>the same position appears for the third time with the same player to move, or</li>
+          <li>no pawn has moved and nothing has been captured for 50 moves.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="/assets/ratgeber/regeln-patt.webp" width="560" height="560" alt="Stalemate: Black to move, the black king on h8 is not in check, but every square around it is guarded" loading="lazy">
+        <figcaption>Stalemate: Black is to move, is not in check and cannot move.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Three special rules</h2>
+    <h3>Castling</h3>
+    <p>King and rook move in one single move: the king goes two squares toward the rook, and the rook jumps over it to the square next to it. This works on the short side (rook on h1) and on the long side (rook on a1). Castling is only allowed if</p>
+    <ul>
+      <li>neither the king nor that rook has moved before,</li>
+      <li>all squares between them are empty,</li>
+      <li>the king is not in check, does not cross an attacked square and does not land on one.</li>
+    </ul>
+    <div class="board-row">
+      <figure>
+        <img src="/assets/ratgeber/regeln-rochade-vorher.webp" width="560" height="560" alt="Before short castling: white king on e1, rook on h1, a dot on g1" loading="lazy">
+        <figcaption>Before: the king is going to g1.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/ratgeber/regeln-rochade-nachher.webp" width="560" height="560" alt="After short castling: white king on g1, rook on f1" loading="lazy">
+        <figcaption>After: king on g1, rook on f1.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Promotion</h3>
+    <p>When a pawn reaches the last rank on the other side, it immediately becomes a queen, rook, bishop or knight of the same color. Most players choose a queen, even if the first queen is still on the board.</p>
+
+    <h3>En passant</h3>
+    <div class="board-side">
+      <p>If a pawn moves two squares forward from its starting square and lands right next to an enemy pawn, that pawn may capture it as if it had moved only one square. This is only possible on the very next move. “En passant” is French for “in passing”.</p>
+      <figure>
+        <img src="/assets/ratgeber/regeln-en-passant.webp" width="560" height="560" alt="En passant: the black pawn on d5 has just come from d7, the white pawn on e5 can move to d6 and capture d5" loading="lazy">
+        <figcaption>Black has just played d7–d5. White may capture the pawn on d5 and lands on d6.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Touch-move</h2>
+    <p>At clubs and tournaments, the rule is: if you deliberately touch one of your own pieces, you must move it if you can. If you touch an enemy piece, you must capture it if you can. At home you can be more relaxed about this, especially in the first games.</p>
+
+    <h2>Tips for the first chess evening</h2>
+    <ul>
+      <li><strong>Start with only a few pieces:</strong> for example, only pawns. Whoever gets a pawn to the last rank first wins; whoever can’t move any more loses. Then add one piece after another.</li>
+      <li><strong>Ask before every move:</strong> “What is the threat?” Is the other player attacking something? Is a piece left unprotected?</li>
+      <li><strong>Play short games and give praise:</strong> two short games are better than one long one. A good move deserves praise, even if the game is lost.</li>
+      <li><strong>Practice checkmate:</strong> the <a href="/en/guide/chess-puzzles-for-kids.html">booklet with 24 × Mate in 1</a> shows the most important checkmate patterns, with solutions.</li>
+      <li><strong>The right time:</strong> what works well at which age is in <a href="/en/guide/what-age-can-kids-learn-chess.html">What Age Can Kids Learn Chess?</a></li>
+    </ul>
+
+    <div class="box">
+      <h2>To print</h2>
+      <p><a href="/downloads/chessleo-chess-pieces-poster-en-a4.pdf" download>Poster “How the Chess Pieces Move” (PDF, A4)</a> · <a href="/downloads/chessleo-chess-pieces-poster-en-a3.pdf" download>A3</a><br>
+      <a href="/downloads/chessleo-chess-puzzles-mate-in-1.pdf" download>Puzzle booklet: 24 × Mate in 1 with solutions (PDF, A4)</a></p>
+      <p>Both are free and may be shared in families, schools and clubs.</p>
+    </div>
+
+    <div class="box">
+      <h2>Learn chess with Coach Bird</h2>
+      <p>In the ChessLeo Academy app, Coach Bird guides children step by step through the game of chess, with lessons, mini-games and puzzles. For iPhone, iPad and Mac, as a one-time purchase with no ads.</p>
+      <p><a class="button" href="https://apps.apple.com/us/app/apple-store/id6814943166?pt=129481811&amp;ct=guide&amp;mt=8" target="_blank" rel="noopener noreferrer">ChessLeo on the App Store</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/en/">Home</a>
+      <a href="/en/guide/">Guide</a>
+      <a href="/en/#privacy">Privacy Policy</a>
+      <a href="/impressum.html">Legal Notice</a>
+      <a href="/en/press.html">Press</a>
+      <a href="/ratgeber/schachregeln-einfach-erklaert.html" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </footer>
+</body>
+</html>

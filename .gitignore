@@ -12,3 +12,6 @@ CLAUDE.md
 # Build output of tools/build_ratgeber.py
 _build/
 __pycache__/
+
+# Build fonts for the Chinese PDFs (Noto Sans SC/TC, OFL, 30 MB): kept locally, licence texts are in git
+tools/fonts/*.ttf

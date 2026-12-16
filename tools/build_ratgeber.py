@@ -5,9 +5,12 @@
 
 Schreibt
   downloads/chessleo-schachraetsel-matt-in-1.pdf     Rätselheft: 24 × Matt in 1 mit Lösungen (P1/P2)
+  downloads/chessleo-chess-puzzles-mate-in-1.pdf     dasselbe Heft auf Englisch
   downloads/chessleo-schachfiguren-poster-a4.pdf     Poster „So ziehen die Schachfiguren“ (P4)
   downloads/chessleo-schachfiguren-poster-a3.pdf
+  downloads/chessleo-chess-pieces-poster-<lang>-a4.pdf / -a3.pdf   das Poster in en, es, fr, tr, zh, zh-hant
   assets/ratgeber/*.webp                             Brett- und Vorschaubilder für die Webseiten
+Texte aller Sprachen: tools/ratgeber/texts.py (Figurennamen und Begriffe wie in der App).
 Zwischendateien liegen in _build/ (nicht im Git).
 
 --season winter (Standard bis zum Ende der Weihnachtsferien) gibt dem Heft das Winter-Deckblatt,
@@ -15,13 +18,16 @@ Zwischendateien liegen in _build/ (nicht im Git).
 
 Braucht python-chess und Pillow (venv der App), Google Chrome und swift (macOS). Jedes Rätsel wird vor dem
 Bauen geprüft: gültige Stellung, genau ein Mattzug (tools/ratgeber/puzzles.py).
-Bilder: nur der eigene Figurensatz „Klassisch“ (piece_classic_*) und Coach Vogel. Schrift: nur Outfit (OFL).
+Bilder: nur der eigene Figurensatz „Klassisch“ (piece_classic_*) und Coach Vogel. Schrift: Outfit (OFL), für Chinesisch
+Noto Sans SC/TC (OFL) aus tools/fonts/ – die TTF-Dateien liegen nicht im Git (30 MB), Quelle in tools/fonts/README.md.
+Nach dem Bau prüft das Skript, dass jedes PDF nur diese Schriften enthält (keine Systemschrift wie PingFang).
 """
 import argparse
 import base64
 import functools
 import html
 import http.server
+import re
 import subprocess
 import sys
 import threading
@@ -34,17 +40,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "ratgeber"))
 import boards  # noqa: E402
 from puzzles import PUZZLES, check_puzzles  # noqa: E402
+from texts import BOOKLET, FOOTER, POSTER, POSTER_ORDER  # noqa: E402
 
 BUILD = ROOT / "_build" / "ratgeber"
 DOWNLOADS = ROOT / "downloads"
 WEB_ASSETS = ROOT / "assets" / "ratgeber"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SITE = "https://chessleo.de"
-URL_RAETSEL = f"{SITE}/ratgeber/schachraetsel-kinder.html"
-URL_POSTER = f"{SITE}/ratgeber/schachfiguren-poster.html"
-LICENCE = "Kostenlos für Familie, Schule und Verein. Weitergeben erlaubt. Verkaufen nicht erlaubt, auch nicht in "\
-          "geänderter Form."
-STAND = "Stand: Dezember 2026"
+FONTS = ROOT / "tools" / "fonts"
+CJK_FONTS = {"SC": "NotoSansSC-wght.ttf", "TC": "NotoSansTC-wght.ttf"}
+ALLOWED_FONTS = ("Outfit", "NotoSansSC", "NotoSansTC")  # what a PDF may embed
+LICENCE = FOOTER["de"]["licence"]  # also used by tools/build_ag.py
+STAND = FOOTER["de"]["stand"]
 
 
 def german(san):
@@ -121,15 +128,29 @@ h1, h2, h3, p { margin: 0; }
 """
 
 
-def footer(qr, label, page, pages):
+def footer(qr, label, page, pages, lang="de"):
+    f = FOOTER[lang]
     return (f'<div class="footer">{qr}<div><div class="site">chessleo.de</div>'
-            f'<div class="small">{label} von ChessLeo Academy · {LICENCE} · {STAND}</div></div>'
-            f'<div class="pageno">Seite {page} von {pages}</div></div>')
+            f'<div class="small">{f["by"].format(label=label)} · {f["licence"]} · {f["stand"]}</div></div>'
+            f'<div class="pageno">{f["page"].format(page=page, pages=pages)}</div></div>')
 
 
-def document(title, css, pages_html):
-    return (f'<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>{html.escape(title)}</title>'
-            f'<link href="/assets/fonts/fonts.css" rel="stylesheet"><style>{BASE_CSS}{css}</style></head>'
+def cjk_css(script):
+    """Chinese glyphs from Noto Sans SC/TC (OFL); Latin letters and digits stay in Outfit."""
+    path = FONTS / CJK_FONTS[script]
+    if not path.exists():
+        sys.exit(f"{path.relative_to(ROOT)} fehlt – Quelle und Lizenz: tools/fonts/README.md")
+    family = f"Noto Sans {script}"
+    return (f"@font-face {{ font-family: '{family}'; font-weight: 100 900; "
+            f"src: url('/tools/fonts/{CJK_FONTS[script]}') format('truetype'); }}\n"
+            f"body {{ font-family: 'Outfit', '{family}', sans-serif; }}\n"
+            f".brand {{ letter-spacing: 0.02em; }}\n")
+
+
+def document(title, css, pages_html, html_lang="de", cjk=None):
+    extra = cjk_css(cjk) if cjk else ""
+    return (f'<!DOCTYPE html><html lang="{html_lang}"><head><meta charset="UTF-8"><title>{html.escape(title)}</title>'
+            f'<link href="/assets/fonts/fonts.css" rel="stylesheet"><style>{BASE_CSS}{css}{extra}</style></head>'
             f'<body>{"".join(pages_html)}</body></html>')
 
 
@@ -176,104 +197,103 @@ BOOKLET_CSS = """
 """
 
 
-def booklet(season):
+def booklet(season, lang="de"):
     BUILD.mkdir(parents=True, exist_ok=True)
-    qr = qr_svg(URL_RAETSEL)
-    label = "Rätselheft"
+    t = BOOKLET[lang]
+    qr = qr_svg(t["qr"])
+    label = t["label"]
     pages_total = 6
     winter = season == "winter"
     deco = SNOWFLAKE if winter else STAR
-    title = "Schachrätsel für die Winterferien" if winter else "Schachrätsel für Kinder"
+    title = t["title_winter"] if winter else t["title_year"]
     tracker = "".join(f"<div>{deco}{n}</div>" for n in range(1, 25))
+    white = f'<span class="turn"><i class="white"></i>{t["white"]}</span>'
+    black = f'<span class="turn"><i class="black"></i>{t["black"]}</span>'
+    how = "\n      ".join(f"<li>{line.format(white=white, black=black)}</li>" for line in t["how"])
+    letters = "".join(f"<span><b>{a}</b>{b}</span>" for a, b in t["letters"])
     cover = f"""
 <section class="page cover">
-  <div class="brand">ChessLeo Academy · Rätselheft zum Ausdrucken</div>
+  <div class="brand">{t["brand"]}</div>
   <div class="top">
     <div>
       <h1>{title}</h1>
-      <p class="sub">24 × Matt in 1 – mit Lösungen</p>
-      <p class="bubble">Findest du den einen Zug, der den König mattsetzt? Ich bin Coach Vogel und drücke dir die Daumen!</p>
+      <p class="sub">{t["sub"]}</p>
+      <p class="bubble">{t["bubble"]}</p>
     </div>
-    <img class="coach" src="{data_uri(ROOT / 'assets' / 'coach-vogel-freigestellt.png')}" alt="Coach Vogel">
+    <img class="coach" src="{data_uri(ROOT / 'assets' / 'coach-vogel-freigestellt.png')}" alt="{t["coach_alt"]}">
   </div>
   <div class="box">
-    <h2>So geht’s</h2>
+    <h2>{t["how_head"]}</h2>
     <ol>
-      <li>Schau zuerst, wer am Zug ist: <span class="turn"><i class="white"></i>Weiß</span> oder <span class="turn"><i class="black"></i>Schwarz</span>.</li>
-      <li>Suche den Zug, der mattsetzt: Der König steht im Schach und kann sich nicht mehr retten.</li>
-      <li>Male einen Pfeil auf das Brett oder schreibe den Zug auf die Linie.</li>
-      <li>Stufe 1 ist leicht, Stufe 2 ist knifflig. Die Lösungen stehen auf der letzten Seite.</li>
+      {how}
     </ol>
   </div>
   <div class="box">
-    <h2>So schreibt man einen Zug</h2>
-    <p>Zuerst der Buchstabe der Figur, dann das Feld, auf das sie zieht. Beim Bauern steht nur das Feld.</p>
-    <div class="letters">
-      <span><b>K</b>König</span><span><b>D</b>Dame</span><span><b>T</b>Turm</span>
-      <span><b>L</b>Läufer</span><span><b>S</b>Springer</span><span><b>x</b>schlägt</span>
-    </div>
-    <p style="margin-top:1.5mm">Beispiel: <b>Td8</b> heißt „Turm zieht nach d8“. Ein <b>#</b> hinter dem Zug heißt Matt.</p>
+    <h2>{t["write_head"]}</h2>
+    <p>{t["write"]}</p>
+    <div class="letters">{letters}</div>
+    <p style="margin-top:1.5mm">{t["example"]}</p>
   </div>
   <div class="box">
-    <h2>Coach Vogels Trick</h2>
-    <p>Ein König im Schach hat drei Rettungen: <b>wegziehen</b>, <b>eine Figur dazwischenstellen</b> oder
-    <b>den Angreifer schlagen</b>. Prüfe bei deinem Zug alle drei. Klappt keine davon, ist es Matt!</p>
+    <h2>{t["trick_head"]}</h2>
+    <p>{t["trick"]}</p>
   </div>
   <div class="box">
-    <h2>Mein Rätselplan</h2>
-    <p>Male für jedes gelöste Rätsel {'eine Schneeflocke' if winter else 'einen Stern'} an.</p>
+    <h2>{t["plan_head"]}</h2>
+    <p>{t["plan_winter"] if winter else t["plan_year"]}</p>
     <div class="tracker">{tracker}</div>
   </div>
-  {footer(qr, label, 1, pages_total)}
+  {footer(qr, label, 1, pages_total, lang)}
 </section>"""
     pages = [cover]
-    for level, (heading, hint) in ((1, ("Stufe 1 – leicht", "Turm, Dame und ihre Helfer")),
-                                   (2, ("Stufe 2 – knifflig", "Springer, Läufer, Bauern und Tricks"))):
+    for level, (heading, hint) in enumerate(t["levels"], 1):
         items = [(n, p) for n, p in enumerate(PUZZLES, 1) if p["level"] == level]
         for half in (items[:6], items[6:]):
             cells = []
             for number, puzzle in half:
                 board = chess.Board(puzzle["fen"])
                 src = save_board(f"raetsel-{number:02d}", puzzle["fen"], web=False)
-                white = board.turn == chess.WHITE
-                turn = (f'<span class="turn"><i class="{"white" if white else "black"}"></i>'
-                        f'{"Weiß" if white else "Schwarz"} am Zug</span>')
-                cells.append(f'<div class="puzzle"><div class="p-head"><span class="num">Aufgabe {number}</span>{turn}</div>'
-                             f'{diagram(src, f"Aufgabe {number}")}'
-                             f'<div class="answer">Dein Zug:<span></span></div></div>')
+                white_to_move = board.turn == chess.WHITE
+                turn = (f'<span class="turn"><i class="{"white" if white_to_move else "black"}"></i>'
+                        f'{t["to_move_white"] if white_to_move else t["to_move_black"]}</span>')
+                name = t["puzzle"].format(n=number)
+                cells.append(f'<div class="puzzle"><div class="p-head"><span class="num">{name}</span>{turn}</div>'
+                             f'{diagram(src, name)}'
+                             f'<div class="answer">{t["your_move"]}<span></span></div></div>')
             page_no = len(pages) + 1
             pages.append(f"""
 <section class="page">
-  <div class="level-head"><h2>{heading}</h2><p>{hint} · Finde das Matt in einem Zug.</p></div>
+  <div class="level-head"><h2>{heading}</h2><p>{hint} · {t["find"]}</p></div>
   <div class="grid">{''.join(cells)}</div>
-  {footer(qr, label, page_no, pages_total)}
+  {footer(qr, label, page_no, pages_total, lang)}
 </section>""")
     solutions = []
+    queen, rook = ("D", "T") if lang == "de" else ("Q", "R")
     for number, puzzle in enumerate(PUZZLES, 1):
         board = chess.Board(puzzle["fen"])
-        move = german(puzzle["move"])
+        move = german(puzzle["move"]) if lang == "de" else puzzle["move"]
         if "=" in puzzle["move"]:
-            move += " (oder " + move.replace("=D", "=T") + ")"
-        side = "" if board.turn == chess.WHITE else " (Schwarz)"
+            move += f" ({t['promotion_or']} " + move.replace(f"={queen}", f"={rook}") + ")"
+        side = "" if board.turn == chess.WHITE else t["black_side"]
+        name = puzzle["name"] if lang == "de" else puzzle["name_en"]
+        text = puzzle["text"] if lang == "de" else puzzle["text_en"]
         solutions.append(f'<div class="solution"><div class="s-head"><b>{number}.</b> <b class="move">{move}</b>{side} – '
-                         f'<b>{html.escape(puzzle["name"])}</b></div>{html.escape(puzzle["text"])}</div>')
+                         f'<b>{html.escape(name)}</b></div>{html.escape(text)}</div>')
     pages.append(f"""
 <section class="page">
-  <div class="level-head"><h2>Lösungen</h2><p>Erst selbst probieren, dann nachschauen!</p></div>
+  <div class="level-head"><h2>{t["solutions"]}</h2><p>{t["solutions_hint"]}</p></div>
   <div class="solutions">{''.join(solutions)}</div>
   <div class="more">
     <div>
-      <h3>Weiter üben mit Coach Vogel</h3>
-      <p>Das Poster „So ziehen die Schachfiguren“ und die Schachregeln einfach erklärt gibt es kostenlos auf
-      <b>chessleo.de</b>. In der App ChessLeo Academy lernen Kinder mit Coach Vogel Schritt für Schritt Schach, vom
-      ersten Zug bis zum Matt – für iPhone, iPad und Mac, als Einmalkauf ohne Werbung.</p>
+      <h3>{t["more_head"]}</h3>
+      <p>{t["more"]}</p>
     </div>
   </div>
-  {footer(qr, label, len(pages) + 1, pages_total)}
+  {footer(qr, label, len(pages) + 1, pages_total, lang)}
 </section>""")
     assert len(pages) == pages_total, len(pages)
-    path = BUILD / "raetselheft.html"
-    path.write_text(document(f"{title} – ChessLeo", BOOKLET_CSS, pages), encoding="utf-8")
+    path = BUILD / ("raetselheft.html" if lang == "de" else f"raetselheft-{lang}.html")
+    path.write_text(document(f"{title} – ChessLeo", BOOKLET_CSS, pages, t["html_lang"]), encoding="utf-8")
     return path
 
 
@@ -303,17 +323,8 @@ POSTER_CSS = """
 .rules b { color: #8a5a00; }
 """
 
-POSTER_PIECES = [
-    ("König", "K", "unersetzlich", chess.KING, "e4",
-     "Zieht ein Feld in jede Richtung. Er darf nie auf ein Feld, das angegriffen ist."),
-    ("Dame", "D", "9", chess.QUEEN, "d4", "Zieht so weit sie will: gerade und schräg."),
-    ("Turm", "T", "5", chess.ROOK, "d4", "Zieht so weit er will: gerade nach vorn, nach hinten und zur Seite."),
-    ("Läufer", "L", "3", chess.BISHOP, "c4", "Zieht so weit er will, aber nur schräg. Er bleibt immer auf seiner Feldfarbe."),
-    ("Springer", "S", "3", chess.KNIGHT, "d4",
-     "Springt im „L“: zwei Felder gerade und eins zur Seite oder eins gerade und zwei zur Seite. Er darf über andere Figuren springen."),
-    ("Bauer", "–", "1", chess.PAWN, None,
-     "Zieht ein Feld vorwärts, beim ersten Zug auch zwei. Er schlägt schräg nach vorn. Steht eine Figur direkt vor ihm, ist er blockiert."),
-]
+PIECE_TYPES = {"king": chess.KING, "queen": chess.QUEEN, "rook": chess.ROOK, "bishop": chess.BISHOP,
+               "knight": chess.KNIGHT, "pawn": chess.PAWN}
 
 
 def piece_board(piece_type, square):
@@ -333,58 +344,61 @@ def piece_board(piece_type, square):
     return board.board_fen(), dict(dots=dots)
 
 
-def poster(size):
+def poster(size, lang="de"):
     BUILD.mkdir(parents=True, exist_ok=True)
-    qr = qr_svg(URL_POSTER)
+    t = POSTER[lang]
+    qr = qr_svg(t["qr"])
     panels = []
-    for name, letter, value, piece_type, square, rule in POSTER_PIECES:
+    for i, (kind, square, value) in enumerate(POSTER_ORDER):
+        piece_type = PIECE_TYPES[kind]
+        name, letter, rule = t["names"][i], t["letters"][i], t["rules"][i]
         fen, marks = piece_board(piece_type, square)
-        src = save_board(f"figur-{chess.piece_name(piece_type)}", fen, **marks)
+        src = save_board(f"figur-{chess.piece_name(piece_type)}", fen, web=False, **marks)
         icon = boards.piece_image(chess.Piece(piece_type, chess.WHITE), 256)
         icon.save(BUILD / f"icon-{chess.piece_name(piece_type)}.png")
         icon.resize((96, 96), Image.LANCZOS).save(WEB_ASSETS / f"icon-{chess.piece_name(piece_type)}.webp", quality=90)
-        letter_text = "Buchstabe: <b>keiner</b>" if letter == "–" else f"Buchstabe: <b>{letter}</b>"
+        meta = (f'{t["letter"]}<b>{t["none"] if letter is None else letter}</b><br>'
+                f'{t["value"]}<b>{t["king_value"] if value is None else value}</b>')
         panels.append(f'<div class="piece"><div class="name"><img src="{data_uri(BUILD / f"icon-{chess.piece_name(piece_type)}.png")}" alt="">'
-                      f'<div><h2>{name}</h2><div class="meta">{letter_text}<br>Wert: <b>{value}</b></div></div></div>'
+                      f'<div><h2>{name}</h2><div class="meta">{meta}</div></div></div>'
                       f'{diagram(src, name)}<p class="rule">{rule}</p></div>')
     start = save_board("aufstellung", chess.STARTING_BOARD_FEN)
     page = f"""
 <section class="page poster">
-  <div class="brand">ChessLeo Academy · Poster zum Aufhängen</div>
-  <h1>So ziehen die Schachfiguren</h1>
-  <div class="legend"><span><i class="dot"></i>hierhin kann die Figur ziehen</span>
-    <span><i class="ring"></i>hier kann sie schlagen</span>
-    <span>Alle Figuren schlagen so, wie sie ziehen – nur der Bauer nicht.</span></div>
+  <div class="brand">{t["brand"]}</div>
+  <h1>{t["title"]}</h1>
+  <div class="legend"><span><i class="dot"></i>{t["legend_move"]}</span>
+    <span><i class="ring"></i>{t["legend_capture"]}</span>
+    <span>{t["legend_note"]}</span></div>
   <div class="pieces">{''.join(panels)}</div>
   <div class="bottom">
     <div>
-      <h3>Die Aufstellung</h3>
-      {diagram(start, "Grundstellung")}
+      <h3>{t["setup"]}</h3>
+      {diagram(start, t["setup_alt"])}
     </div>
     <div class="rules">
-      <h3>Aufstellen und los</h3>
-      <p>Rechts unten liegt ein helles Feld. Die Dame steht auf ihrer Farbe: die weiße auf d1 (hell), die schwarze
-      auf d8 (dunkel). Weiß beginnt, dann wird abwechselnd gezogen.</p>
-      <h3 style="margin-top:2.5mm">Schach, Matt und Patt</h3>
-      <p><b>Schach:</b> Der König wird angegriffen. Er muss sofort gerettet werden: wegziehen, dazwischenziehen oder den Angreifer schlagen.</p>
-      <p><b>Matt:</b> Der König steht im Schach und kann nicht gerettet werden. Wer mattsetzt, gewinnt die Partie.</p>
-      <p><b>Patt:</b> Wer am Zug ist, steht nicht im Schach, hat aber keinen erlaubten Zug. Die Partie endet unentschieden.</p>
+      <h3>{t["start"]}</h3>
+      <p>{t["start_text"]}</p>
+      <h3 style="margin-top:2.5mm">{t["check_head"]}</h3>
+      <p>{t["check"]}</p>
+      <p>{t["mate"]}</p>
+      <p>{t["stalemate"]}</p>
     </div>
     <div class="rules">
-      <h3>Drei Sonderregeln</h3>
-      <p><b>Rochade:</b> König und Turm ziehen in einem Zug: Der König geht zwei Felder zum Turm, der Turm springt über ihn auf das Feld daneben.
-      Nur erlaubt, wenn beide noch nicht gezogen haben und alles dazwischen frei ist. Der König darf dabei nicht im Schach stehen, über kein angegriffenes Feld ziehen und auf keinem landen.</p>
-      <p><b>Umwandlung:</b> Erreicht ein Bauer die letzte Reihe, wird er sofort zu Dame, Turm, Läufer oder Springer – meistens zur Dame.</p>
-      <p><b>En passant:</b> Zieht ein Bauer zwei Felder vor und landet direkt neben einem gegnerischen Bauern, darf dieser ihn im nächsten Zug schräg schlagen, als wäre er nur ein Feld gezogen.</p>
+      <h3>{t["special_head"]}</h3>
+      <p>{t["castling"]}</p>
+      <p>{t["promotion"]}</p>
+      <p>{t["en_passant"]}</p>
     </div>
   </div>
-  {footer(qr, "Poster", 1, 1)}
+  {footer(qr, t["label"], 1, 1, lang)}
 </section>"""
     css = POSTER_CSS
     if size == "A3":  # same layout, scaled up 1.414 onto an A3 sheet
         css += "@page { size: A3; margin: 0; } .page { zoom: 1.41421; }"
-    path = BUILD / f"poster-{size.lower()}.html"
-    path.write_text(document("So ziehen die Schachfiguren – ChessLeo", css, [page]), encoding="utf-8")
+    suffix = "" if lang == "de" else f"-{lang}"
+    path = BUILD / f"poster{suffix}-{size.lower()}.html"
+    path.write_text(document(t["doc_title"], css, [page], t["html_lang"], t.get("cjk")), encoding="utf-8")
     return path
 
 
@@ -451,11 +465,45 @@ def previews(pdf, prefix, pages, width=900):
             img.save(WEB_ASSETS / f"{prefix}-vorschau.jpg", quality=84, optimize=True)
 
 
+def overflowing(server, page):
+    """Content that runs into the footer (the page cuts it off silently): returns the overlap in px, or 0."""
+    script = ("<script>window.addEventListener('load',function(){document.fonts.ready.then(function(){"
+              "var worst=0;document.querySelectorAll('.page').forEach(function(p){var f=p.querySelector('.footer');"
+              "if(!f)return;var limit=f.getBoundingClientRect().top;"
+              "p.querySelectorAll('h1,h2,h3,p,li,img,.diagram,.puzzle,.solution,.more,.tracker').forEach(function(e){"
+              "var d=e.getBoundingClientRect().bottom-limit;if(d>worst)worst=d;});});"
+              "document.body.setAttribute('data-overlap',Math.ceil(worst));});});</script>")
+    probe = page.with_name(page.stem + "-probe.html")
+    probe.write_text(page.read_text(encoding="utf-8").replace("</body>", script + "</body>"), encoding="utf-8")
+    url = f"http://127.0.0.1:{server.server_address[1]}/{probe.relative_to(ROOT).as_posix()}"
+    profile = ROOT / "_build" / "chrome-profile"
+    run = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+                          f"--user-data-dir={profile}", "--virtual-time-budget=8000", "--dump-dom", url],
+                         capture_output=True, text=True, timeout=180, check=True)
+    found = re.search(r'data-overlap="(-?\d+)"', run.stdout)
+    if not found:
+        sys.exit(f"{page.name}: Messung lief nicht")
+    return max(0, int(found.group(1)))
+
+
+def pdf_fonts(pdfs):
+    """{pdf: font names without the subset prefix} (ABCDEF+Outfit-Thin → Outfit-Thin), read by pdf_fonts.swift."""
+    run = subprocess.run(["swift", str(ROOT / "tools" / "ratgeber" / "pdf_fonts.swift"), *map(str, pdfs)],
+                         check=True, capture_output=True, text=True)
+    found = {Path(p): set() for p in pdfs}
+    for line in run.stdout.splitlines():
+        path, name = line.split("\t", 1)
+        found[Path(path)].add(name.split("+", 1)[-1])
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", choices=["winter", "none"], default="winter")
     parser.add_argument("--images-only", action="store_true",
                         help="only the article pictures; leaves the PDFs untouched (Chrome stamps a new date into them)")
+    parser.add_argument("--lang", action="append", choices=sorted(POSTER),
+                        help="only these languages (repeatable); default: all")
     args = parser.parse_args()
     if args.images_only:
         BUILD.mkdir(parents=True, exist_ok=True)
@@ -465,20 +513,42 @@ def main():
     problems = check_puzzles()
     if problems:
         sys.exit("Rätsel fehlerhaft:\n" + "\n".join(problems))
+    langs = args.lang or list(POSTER)
     for folder in (BUILD, DOWNLOADS, WEB_ASSETS):
         folder.mkdir(parents=True, exist_ok=True)
     server = serve()
+    built, errors = [], []
     try:
-        heft = DOWNLOADS / "chessleo-schachraetsel-matt-in-1.pdf"
-        print_pdf(server, booklet(args.season), heft)
-        previews(heft, "raetselheft", [1, 2, 6])
-        for size in ("A4", "A3"):
-            out = DOWNLOADS / f"chessleo-schachfiguren-poster-{size.lower()}.pdf"
-            print_pdf(server, poster(size), out)
-        previews(DOWNLOADS / "chessleo-schachfiguren-poster-a4.pdf", "poster", [1])
+        for lang in [x for x in BOOKLET if x in langs]:
+            page = booklet(args.season, lang)
+            overlap = overflowing(server, page)
+            if overlap:
+                errors.append(f"Rätselheft {lang}: {overlap} px laufen in die Fußzeile")
+            out = DOWNLOADS / BOOKLET[lang]["pdf"]
+            print_pdf(server, page, out)
+            previews(out, BOOKLET[lang]["preview"], [1, 2, 6])
+            built.append(out)
+        for lang in langs:
+            for size in ("A4", "A3"):
+                page = poster(size, lang)
+                if size == "A4":
+                    overlap = overflowing(server, page)
+                    if overlap:
+                        errors.append(f"Poster {lang}: {overlap} px laufen in die Fußzeile")
+                out = DOWNLOADS / POSTER[lang]["pdf"].format(size=size.lower())
+                print_pdf(server, page, out)
+                built.append(out)
+            if lang in ("de", "en"):
+                previews(DOWNLOADS / POSTER[lang]["pdf"].format(size="a4"), "poster" if lang == "de" else "poster-en", [1])
         article_boards()
     finally:
         server.shutdown()
+    for pdf, names in pdf_fonts(built).items():
+        bad = sorted(f for f in names if not f.startswith(ALLOWED_FONTS))
+        if bad or not names:
+            errors.append(f"{pdf.name}: fremde oder keine Schrift {bad}")
+    if errors:
+        sys.exit("\n".join(errors))
 
 
 if __name__ == "__main__":
