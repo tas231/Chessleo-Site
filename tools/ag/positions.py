@@ -130,7 +130,7 @@ P = {
     # Treffen 6 – Rochade und erste Partie
     "t6-aufgabe": ("4k3/8/8/1b6/8/8/PPP2PPP/R3K2R w KQ - 0 1", {}),
     "t6-schach": ("4k3/8/8/8/1b6/8/PPP2PPP/R3K2R w KQ - 0 1", {}),
-    "t6-springer": ("4k3/8/8/8/8/8/PPPPPPPP/R3K1NR w KQ - 0 1", {}),
+    "t6-springer": ("4k3/8/8/8/4P3/3P4/PPP2PPP/R3K1NR w KQ - 0 1", {}),
     "t6-zaehlen": ("6k1/5pp1/8/3n4/8/2B5/5PPP/3R2K1", {}),
     # Minispiel-Karten
     "spiel-sammel-duell": ("5b1r/8/8/8/8/8/8/R1B5", {}),
@@ -307,6 +307,8 @@ def check(problems=None, use_stockfish=True):
     b = board(P["t6-springer"][0])
     sans = [b.san(m) for m in b.legal_moves]
     expect("O-O" not in sans and "O-O-O" in sans, "t6 Springer g1: kurz nein, lang ja")
+    # Tester 16.12.2026: Dame und Läufer sind weg, also müssen d- und e-Bauer gezogen haben.
+    expect(not b.piece_at(chess.D2) and not b.piece_at(chess.E2), "t6 Springer: d- und e-Bauer gezogen")
     b = board(P["t6-zaehlen"][0])
     white = material(b, chess.WHITE)
     black = material(b, chess.BLACK)
@@ -475,9 +477,9 @@ RR = {
     "rr3-3": ("4k3/8/6b1/4K3/8/3r4/8/8 w - - 0 1", {}),
     "rr3-3-l": ("4k3/8/6b1/4K3/8/3r4/8/8 w - - 0 1", dict(dots=["e6", "f6", "f4"],
                                                          crosses=["d6", "d5", "d4", "e4", "f5"])),
-    "rr3-4": ("8/k7/B5Q1/8/3R4/8/6K1/8 w - - 0 1", {}),
-    "rr3-4-l": ("8/k7/B5Q1/8/3R4/8/6K1/8 w - - 0 1", dict(arrows=[("g6", "h7"), ("g6", "g7"), ("g6", "f7"),
-                                                                 ("g6", "b6"), ("d4", "d7")])),
+    "rr3-4": ("8/k3B3/8/6Q1/3R4/8/6K1/8 w - - 0 1", {}),
+    "rr3-4-l": ("8/k3B3/8/6Q1/3R4/8/6K1/8 w - - 0 1", dict(arrows=[("e7", "c5"), ("g5", "c5"), ("g5", "a5"),
+                                                                 ("d4", "d7"), ("d4", "a4")])),
     "rr3-5": ("6k1/8/7K/8/8/8/8/Q7 w - - 0 1", dict(dots=["g7", "f6"])),
     "rr3-5-l": ("6k1/8/7K/8/8/8/8/Q7 w - - 0 1", dict(dots=["g7"], crosses=["f6"])),
     "rr3-6": ("7k/2K5/8/3Q4/8/6R1/8/8 w - - 0 1", {}),
@@ -840,7 +842,17 @@ def check_raetsel(expect, use_stockfish=True):
     expect(kings == ["e6", "f4", "f6"], f"rr3-3 Königsfelder {kings}")
     expect(sorted(marks("rr3-3-l")["crosses"]) == sorted(names(t for t in b.attacks(sq("e5")) if b.is_attacked_by(chess.BLACK, t))),
            "rr3-3 Kreuze")
-    expect(checks_of(B("rr3-4")) == sorted(["Qh7+", "Qg7+", "Qf7+", "Qb6+", "Rd7+"]), f"rr3-4 {checks_of(B('rr3-4'))}")
+    expect(checks_of(B("rr3-4")) == sorted(["Bc5+", "Qc5+", "Qa5+", "Rd7+", "Ra4+"]), f"rr3-4 {checks_of(B('rr3-4'))}")
+    b = B("rr3-4")
+    # Tester 16.12.2026: kein Schach darf eine Figur verschenken, sonst zweifeln die Kinder, ob es zählt.
+    for m in [m for m in b.legal_moves if b.gives_check(m)]:
+        b2 = b.copy()
+        b2.push(m)
+        expect(not any(b2.is_capture(r) for r in b2.legal_moves), f"rr3-4 {b.san(m)} verschenkt eine Figur")
+    b.turn = chess.BLACK
+    expect(not any(b.is_capture(r) for r in b.legal_moves), "rr3-4 Figur hängt schon")
+    b.turn = chess.WHITE
+    expect(all(not b.gives_check(b.parse_san(t)) for t in ("Qg7", "Qe3")), "rr3-4 Fallen Dg7 und De3")
     b = B("rr3-5")
     b1, b2 = b.copy(), b.copy()
     b1.push_san("Qg7#")

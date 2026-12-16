@@ -42,7 +42,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SITE = "https://chessleo.de"
 URL_RAETSEL = f"{SITE}/ratgeber/schachraetsel-kinder.html"
 URL_POSTER = f"{SITE}/ratgeber/schachfiguren-poster.html"
-LICENCE = "Kostenlos für Familie, Unterricht und Verein. Weitergeben erlaubt, Verkaufen nicht."
+LICENCE = "Kostenlos für Familie, Schule und Verein. Weitergeben erlaubt. Verkaufen nicht erlaubt, auch nicht in "\
+          "geänderter Form."
 STAND = "Stand: Dezember 2026"
 
 

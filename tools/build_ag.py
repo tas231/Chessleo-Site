@@ -645,7 +645,10 @@ def leitfaden():
         f'<li><b>Rätselheft „Matt in 1“</b> mit 24 Rätseln und Lösungen, für schnelle Kinder.</li></ul>'
         f'<h3>Fragen, Erfahrungen, Ideen?</h3><p>Lehrkräfte, AG-Leitungen und Vereine dürfen gern schreiben: '
         f'<b>chessleoacademy@gmail.com</b>. Bitte keine Namen oder Daten von Kindern mitschicken.</p>'
-        f'<h3>Nutzung</h3><p>{rg.LICENCE} Alle Texte, Spiele, Rätsel und Brettbilder sind von ChessLeo Academy. Die '
+        f'<h3>Nutzung</h3><p>Kostenlos für Familie, Schule und Verein. Sie dürfen alles kopieren, weitergeben und für '
+        f'Ihre Gruppe anpassen, auch wenn Sie für die AG oder den Kurs bezahlt werden. Nicht erlaubt ist, das Material '
+        f'oder eine geänderte Fassung zu verkaufen oder als eigenes Produkt anzubieten. Alle Texte, Spiele, Rätsel und '
+        f'Brettbilder sind von ChessLeo Academy. Die '
         f'Schachfiguren sind der eigene Satz „Klassisch“.</p>', None))
     return pages
 
@@ -818,8 +821,8 @@ def kopiervorlagen():
     pages.append(page(
         f'<div class="certificate"><img src="{coach_big}" alt="Coach Vogel"><h1>Urkunde</h1>'
         f'<p class="course">Schach-AG · Grundkurs</p><p class="sig" style="margin-top:16mm">Name</p>'
-        f'<p>hat beim Grundkurs der Schach-AG mitgemacht und dabei gelernt, wie alle Figuren ziehen, was Schach und '
-        f'Matt bedeuten und wie eine ganze Partie geht.</p>'
+        f'<p>hat beim Grundkurs der Schach-AG mitgemacht und dabei gelernt, wie alle Figuren ziehen, was Schach, '
+        f'Matt und Patt bedeuten und wie eine ganze Partie gespielt wird.</p>'
         f'<div class="sigs"><p class="sig">Ort und Datum</p><p class="sig">Leitung der Schach-AG</p></div></div>',
         None, full=True))
     return pages
@@ -869,7 +872,7 @@ def elternbrief():
     after = (f'<div class="letter"><div class="kicker">Schach-AG · Elternbrief nach dem Kurs</div>'
              f'<h2 style="margin-top:2mm">Wer Lust hat, macht weiter!</h2>'
              f'<p>Liebe Eltern,</p>'
-            f'<p>unser Grundkurs ist geschafft. Ihr Kind kennt jetzt alle Figuren und Regeln und hat eine erste ganze '
+            f'<p>unser Schach-Grundkurs ist geschafft. Ihr Kind kennt jetzt alle Figuren und Regeln und hat eine erste ganze '
             f'Partie gespielt. Nicht alles sitzt schon sicher, das ist ganz normal.</p>'
             f'<h3>Das hat Ihr Kind gelernt</h3><ul>'
             f'<li>wie alle Figuren ziehen und schlagen und was sie wert sind,</li>'
@@ -880,7 +883,7 @@ def elternbrief():
             f'<li><b>Zu Hause spielen:</b> Spielen Sie ab und zu eine Partie mit Ihrem Kind, auch wenn Sie selbst kein '
             f'Schach können: Ihr Kind erklärt Ihnen die Regeln. Die Spielkarten aus der AG gehen auch zu Hause.</li>'
             f'<li><b>Rätsel:</b> Kostenlos gibt es auf chessleo.de das Rätselheft „Matt in 1“ zum Ausdrucken.</li>'
-            f'<li><b>Wer die App hat:</b> In ChessLeo Academy geht es mit der 2. Klasse weiter, sobald alle acht '
+            f'<li><b>Wer die App besitzt:</b> In ChessLeo Academy geht es mit der 2. Klasse weiter, sobald alle acht '
             f'Lektionen der 1. Klasse geschafft sind. Dazu gibt es jeden Tag neue Rätsel.</li>'
             f'<li><b>Schachverein:</b> Viele Vereine haben Kindergruppen. Einen Verein in Ihrer Nähe finden Sie über den '
             f'Schachverband Ihres Bundeslandes.</li></ul>'
@@ -941,6 +944,22 @@ def main():
     problems = positions.check()
     if problems:
         sys.exit("Stellungen fehlerhaft:\n" + "\n".join(problems))
+    # Schleichwege: positions.safe_routes zählt nur Wege ohne Schlagen, also muss das auch im Text stehen
+    # (Tester 16.12.2026 fand sonst Zusatzwege über einen geschlagenen Läufer).
+    def strings(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, dict):
+            for v in x.values():
+                yield from strings(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                yield from strings(v)
+    routes = [t for name, v in vars(C).items() if name.isupper() for t in strings(v) if t.startswith("Schleichweg:")]
+    routes += [item[3] for rr in C.RAETSEL_RUNDEN.values() for item in rr["items"] if item[2] == "Schleichweg"]
+    missing = [t[:60] for t in routes if "nicht schlagen" not in t]
+    if len(routes) < 3 or missing:
+        sys.exit(f"Schleichweg ohne „nicht schlagen“: {missing or routes}")
     for folder in (BUILD, DOWNLOADS, WEB):
         folder.mkdir(parents=True, exist_ok=True)
     rule_boards()

@@ -221,7 +221,7 @@ MEETINGS = [
             ("23–40", "Spielen",
              "Königsjagd erklären (Spielkarte). Ein Kind zählt die Züge von Weiß mit Strichen. Nach jeder Runde "
              "tauschen.",
-             "„Weiß hat 15 Züge, um matt zu setzen. Aber Vorsicht: Patt ist ein Sieg für Schwarz!“"),
+             "„Weiß hat 10 Züge, um matt zu setzen. Aber Vorsicht: Patt ist ein Sieg für Schwarz!“"),
             ("40–45", "Abschluss",
              "Die drei Notausgänge gemeinsam aufsagen. Rätselblatt 3 austeilen.",
              "„Zu Hause: Rätselblatt 3 oder die ganze König-Lektion mit den Minispielen.“"),
@@ -237,10 +237,10 @@ MEETINGS = [
         game=dict(
             name="Königsjagd", board="spiel-koenigsjagd",
             setup="Weiß hat König, Dame und zwei Türme. Schwarz hat nur den König.",
-            rules=["Weiß beginnt. Weiß hat 15 Züge, um den schwarzen König matt zu setzen.",
+            rules=["Weiß beginnt. Weiß hat 10 Züge, um den schwarzen König matt zu setzen.",
                    "Ein anderes Kind zählt die weißen Züge mit Strichen.",
                    "Schwarz darf ungeschützte Figuren schlagen.",
-                   "Patt oder 15 Züge ohne Matt: Schwarz gewinnt. Dann Farben tauschen."],
+                   "Patt oder 10 Züge ohne Matt: Schwarz gewinnt. Dann Farben tauschen."],
             win="Weiß bei Matt, sonst Schwarz.",
         ),
         mistakes=[
@@ -567,7 +567,7 @@ WORKSHEETS = {
                                        "stärker?",
                  boards=["t4-mitte", "t4-ecke"], labels=["Mitte", "Ecke"], half=True, line=True,
                  answer="In der Mitte acht Felder, in der Ecke nur zwei. In der Mitte ist er stärker."),
-            dict(where="zuhause", text="Schleichweg: Der Springer will zum Stern. Er darf nur auf Felder springen, "
+            dict(where="zuhause", text="Schleichweg: Der Springer will zum Stern. Er darf nicht schlagen und nur auf Felder springen, "
                                        "die Turm und Läufer nicht angreifen. Schwarz zieht nicht. Male den Weg ein.",
                  boards=["t4-weg"],
                  answer="Vier Sprünge: d7–f8–e6–c7–a6. Es ist der einzige sichere Weg mit so wenigen Sprüngen."),
@@ -644,10 +644,10 @@ RAETSEL_RUNDEN = {
              "Le4: Er greift beide Türme an. Ld7 greift auch zwei Figuren an, dort schlägt ihn aber der schwarze "
              "Läufer."),
             ("rr1-5", 2, "Schleichweg",
-             "Der Turm will zum Stern. Er darf nur auf Felder ziehen, die kein Läufer angreift. Schwarz zieht nicht. "
+             "Der Turm will zum Stern. Er darf nicht schlagen und nur auf Felder ziehen, die kein Läufer angreift. Schwarz zieht nicht. "
              "Wie schafft er es in drei Zügen?",
              "Zwei Wege: f4–f1–a1–a2 oder f4–f6–a6–a2. Die kurzen Wege über f2 und a4 sind Fallen, dort schlägt ein "
-             "Läufer."),
+             "Läufer. Mit Schlagen ginge auch f4–c4–c2–a2, das ist hier verboten."),
             ("rr1-6", 2, "Rettung",
              "Der schwarze Turm greift den weißen Läufer an. Auf welches Feld kann der Läufer flüchten, ohne "
              "geschlagen zu werden?",
@@ -687,10 +687,10 @@ RAETSEL_RUNDEN = {
              "Dh4: Dort ist sie sicher und greift den Läufer d4 an, den niemand beschützt. Dxe8 und Dxd7 sind "
              "Fallen, beide Figuren sind beschützt."),
             ("rr2-5", 2, "Schleichweg",
-             "Die Dame will zum Stern. Sie darf nur auf Felder ziehen, die Schwarz nicht angreift. Schwarz zieht "
+             "Die Dame will zum Stern. Sie darf nicht schlagen und nur auf Felder ziehen, die Schwarz nicht angreift. Schwarz zieht "
              "nicht. Wie schafft sie es in drei Zügen?",
              "Zwei Wege: h7–b7–b2–a1 oder h7–d7–d1–a1. Jeder Weg mit zwei Zügen landet auf einem Feld, das Schwarz "
-             "angreift."),
+             "angreift. Wer auf g1 schlägt, findet weitere Wege, das ist hier verboten."),
             ("rr2-6", 2, "Lohnt es sich?",
              "Weiß will den Turm schlagen, aber ihn beschützt der Läufer. Mit welcher Figur schlägst du zuerst? "
              "Rechne die Punkte aus.",
@@ -723,7 +723,8 @@ RAETSEL_RUNDEN = {
              "Auf e6, f6 und f4. Die Felder links greift der Turm an, e4 und f5 der Läufer."),
             ("rr3-4", 2, "Schach-Sammler",
              "Weiß ist am Zug. Wie viele verschiedene Züge geben Schach? Finde alle!",
-             "Fünf: Dh7+, Dg7+, Df7+, Db6+ und Td7+. Ta4 ist kein Schach, der eigene Läufer steht dazwischen."),
+             "Fünf: Lc5+, Dc5+, Da5+, Td7+ und Ta4+. Lc5 und Dc5 sind zwei verschiedene Züge. Dg7 und De3 sind "
+             "kein Schach, dort stehen eigene Figuren dazwischen. Bei keinem Schach kann Schwarz etwas schlagen."),
             ("rr3-5", 2, "Patt-Falle",
              "Die weiße Dame zieht auf eines der beiden Punktfelder. Welcher Zug setzt matt, welcher macht Patt?",
              "Dg7 ist Matt, der weiße König beschützt die Dame. Df6 ist Patt: kein Schach, aber der schwarze König "
@@ -802,7 +803,7 @@ RAETSEL_RUNDEN = {
              "Nein: c5, c6, c7, c8, der König ist einen Schritt zu spät. Trick: ein Quadrat vom Bauern bis zur "
              "letzten Reihe malen (c4 bis g8). Steht der König darin, holt er den Bauern."),
             ("rr5-6", 2, "Bauern-Krieg",
-             "Bauern-Krieg, Weiß ist am Zug. Mit welchem Zug gewinnt Weiß sofort?",
+             "Bauern-Krieg, Weiß ist am Zug. Mit einem Zug gewinnt Weiß sofort, obwohl kein Bauer ankommt. Welcher?",
              "dxe3: Danach kann Schwarz keinen Bauern mehr ziehen. Wer nicht ziehen kann, verliert."),
             ("rr5-7", 3, "Überraschung",
              "Weiß setzt mit dem Bauern in einem Zug matt. Überlege gut, was aus ihm wird!",
