@@ -939,8 +939,8 @@ IDEAS = [
 ]
 
 SCHOOL_FACTS = [
-    ("Kauf", "Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Es gibt kein Abo "
-             "und keine In-App-Käufe."),
+    ("Kauf", "Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Ab 20 Lizenzen "
+             "gibt es 50 % Bildungsrabatt. Es gibt kein Abo und keine In-App-Käufe."),
     ("Geräte", "iPhone ab iOS 17, iPad ab iPadOS 17, Mac ab macOS 14. Für Android gibt es die App nicht, der Kurs "
                "geht aber ganz auf Papier."),
     ("Spielstand", "Er liegt auf dem Gerät, ohne Profile und ohne Abgleich. Für „Geteiltes iPad“ mit wechselnder "
