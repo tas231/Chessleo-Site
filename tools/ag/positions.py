@@ -8,6 +8,7 @@ Feld-Markierungen für boards: dots = Zielfelder (grün), rings = Schlagfelder (
 coins = Spielsteine, stars = Sterne, quest = Fragezeichen (Geheimfigur), arrows = Pfeile (von, nach),
 area = Rahmen um ein Rechteck (Ecke, Ecke).
 """
+import re
 import shutil
 import subprocess
 
@@ -104,8 +105,10 @@ P = {
     # Treffen 2 – Dame und Figurenwerte
     "t2-aufgabe": ("8/4b3/3n3r/8/8/8/3Q4/8", {}),
     "t2-aufgabe-loesung": ("8/4b3/3n3r/8/8/8/3Q4/8", dict(rings=["h6"], crosses=["d6"])),
-    "t2-freie-beute": ("6r1/3n2b1/1r6/8/3Q4/8/8/8", {}),
-    "t2-freie-beute-loesung": ("6r1/3n2b1/1r6/8/3Q4/8/8/8", dict(rings=["d7"], crosses=["b6", "g7"])),
+    # Nur Figuren aus Treffen 1 und 2: Den Turm b6 beschützt der Läufer a7 (vorher ein Springer d7, dessen
+    # Gangart erst in Treffen 4 kommt; Hinweis aus einer Prüfung am 16.12.2026).
+    "t2-freie-beute": ("6r1/b2b2b1/1r6/8/3Q4/8/8/8", {}),
+    "t2-freie-beute-loesung": ("6r1/b2b2b1/1r6/8/3Q4/8/8/8", dict(rings=["d7"], crosses=["b6", "g7"])),
     # Treffen 3 – König, Schach, Matt, Patt
     "t3-matt": ("7k/5KQ1/8/8/8/8/8/8 b - - 0 1", {}),
     "t3-patt": ("7k/5K2/6Q1/8/8/8/8/8 b - - 0 1", {}),
@@ -233,7 +236,7 @@ def check(problems=None, use_stockfish=True):
     expect(len(board("8/8/8/4Q3/8/8/8/8").attacks(chess.parse_square("e5"))) == 27, "t2 Dame e5 27 Felder")
     b = board(P["t2-freie-beute"][0])
     expect(captures(b, "d4") == ["b6", "d7", "g7"], f"t2 freie Beute Ziele {captures(b, 'd4')}")
-    expect(defenders(b, "d7") == [] and defenders(b, "b6") == ["d7"] and defenders(b, "g7") == ["g8"],
+    expect(defenders(b, "d7") == [] and defenders(b, "b6") == ["a7"] and defenders(b, "g7") == ["g8"],
            "t2 freie Beute Beschützer")
 
     # Treffen 3
@@ -366,6 +369,7 @@ def check(problems=None, use_stockfish=True):
     expect(b.is_valid() and "Ne7+" in [b.san(m) for m in b.legal_moves], "Idee Gabel")
 
     check_raetsel(expect, use_stockfish)
+    check_taught(expect)
 
     if use_stockfish and shutil.which("stockfish"):
         for key, want in (("idee-retter", "Bxe8"), ("idee-gabel", "Ne7+")):
@@ -502,8 +506,9 @@ RR = {
     "rr4-5-l": ("8/8/8/8/8/8/8/1N6", dict(stars=["d5", "g5"], arrows=[("b1", "d2"), ("d2", "f3"), ("f3", "g5")])),
     "rr4-6": ("8/1N6/8/r7/K7/2q5/1k6/8 w - - 0 1", {}),
     "rr4-6-l": ("8/1N6/8/r7/K7/2q5/1k6/8 w - - 0 1", dict(arrows=[("b7", "a5")])),
-    "rr4-7": ("5Brk/6pp/8/4N3/8/8/8/2K5 w - - 0 1", {}),
-    "rr4-7-l": ("5Brk/6pp/8/4N3/8/8/8/2K5 w - - 0 1", dict(arrows=[("e5", "f7")])),
+    # Läufer h7 statt Bauer: Sg6+ scheitert an Lxg6, nicht am schrägen Bauernschlagen (kommt erst in Treffen 5).
+    "rr4-7": ("5Brk/6pb/8/4N3/8/8/8/2K5 w - - 0 1", {}),
+    "rr4-7-l": ("5Brk/6pb/8/4N3/8/8/8/2K5 w - - 0 1", dict(arrows=[("e5", "f7")])),
     "rr4-8": (EMPTY, {}),
     "rr4-8-l": ("N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N/N1N1N1N1/1N1N1N1N", {}),
     # 5: Bauer
@@ -534,7 +539,7 @@ RR = {
     "rr6-4-l": ("rnb3k1/ppp2ppp/8/8/3q4/2N5/PPPQ1PPP/2B1R1K1 w - - 0 1", dict(arrows=[("e1", "e8")])),
     "rr6-5": ("rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4", {}),
     "rr6-5-l": ("rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4",
-                dict(rings=["f2"], dots=["e2", "f3", "g3"])),
+                dict(rings=["f2"], dots=["e2", "f3", "g3", "d4", "h3"])),
     "rr6-6": ("rnb1kb1r/pp1pqppp/5n2/1Np1p3/4P3/5N2/PPPPBPPP/R1BQ1RK1 w kq - 0 1", {}),
     "rr6-6-l": ("rnb1kb1r/pp1pqppp/5n2/1Np1p3/4P3/5N2/PPPPBPPP/R1BQ1RK1 w kq - 0 1",
                 dict(arrows=[("b5", "c7")], rings=["e8", "a8"])),
@@ -755,6 +760,42 @@ def pawn_runs_through(fen):
     return white(board(fen))
 
 
+def check_taught(expect):
+    """Keine Aufgabe braucht eine Regel, bevor sie im Kurs drankommt (Prüfung vom 16.12.2026).
+
+    - Vor Treffen 4 (Springer) deckt oder bedroht kein Springer eine Figur: Wer die Gangart nicht kennt, sieht
+      das nicht.
+    - Vor Treffen 5 (Bauer) kann kein Bauer etwas schlagen, weder sofort noch als Antwort auf ein Schach oder
+      ein Schlagen: Das schräge Schlagen lernen die Kinder erst dort.
+    Betrifft Aufgaben (t1–t4) und Rätsel-Runden (rr1–rr4), auch die Lösungsbilder.
+    """
+    for key, (fen, _) in P.items():
+        found = re.match(r"(?:t|rr)(\d)-", key)
+        if not found:
+            continue
+        meeting = int(found.group(1))
+        b = board(fen)
+        if meeting < 4:
+            for color in (chess.WHITE, chess.BLACK):
+                for square in b.pieces(chess.KNIGHT, color):
+                    hit = [chess.square_name(t) for t in b.attacks(square) if b.piece_at(t)]
+                    expect(not hit, f"{key}: Springer {chess.square_name(square)} deckt/bedroht {hit} vor Treffen 4")
+        if meeting < 5:
+            for color in (chess.WHITE, chess.BLACK):
+                for square in b.pieces(chess.PAWN, color):
+                    hit = [chess.square_name(t) for t in b.attacks(square)
+                           if b.piece_at(t) and b.piece_at(t).color != color]
+                    expect(not hit, f"{key}: Bauer {chess.square_name(square)} kann {hit} schlagen vor Treffen 5")
+            for move in list(b.legal_moves):
+                if not (b.gives_check(move) or b.is_capture(move)):
+                    continue
+                after = b.copy()
+                after.push(move)
+                pawn_takes = [after.san(r) for r in after.legal_moves
+                              if after.piece_type_at(r.from_square) == chess.PAWN and after.is_capture(r)]
+                expect(not pawn_takes, f"{key}: nach {b.san(move)} schlägt ein Bauer ({pawn_takes}) vor Treffen 5")
+
+
 def check_raetsel(expect, use_stockfish=True):
     sq = chess.parse_square
     B = lambda key: board(P[key][0])
@@ -888,6 +929,9 @@ def check_raetsel(expect, use_stockfish=True):
     expect(b.is_check() and [b.san(m) for m in b.legal_moves] == ["Nxa5"], "rr4-6 Notausgang")
     b = B("rr4-7")
     expect(mates_of(b) == ["Nf7#"] and {"Bxg7+", "Ng6+"} <= set(checks_of(b)), f"rr4-7 {mates_of(b)}")
+    after = B("rr4-7")
+    after.push_san("Ng6+")
+    expect([after.san(m) for m in after.legal_moves] == ["Bxg6"], "rr4-7 Sg6+: nur der Läufer schlägt")
     expect(peaceful(P["rr4-8-l"][0]) and len(board(P["rr4-8-l"][0]).piece_map()) == 32 and
            all(chess.BB_SQUARES[s] & chess.BB_LIGHT_SQUARES for s in board(P["rr4-8-l"][0]).piece_map()),
            "rr4-8 32 Springer")
@@ -930,10 +974,19 @@ def check_raetsel(expect, use_stockfish=True):
     probe = b.copy()
     probe.push(chess.Move.null())
     expect(mates_of(probe) == ["Qxf2#"], "rr6-5 Drohung Dxf2#")
-    for defence in ("Qe2", "Qf3", "g3"):
+    for defence in ("Qe2", "Qf3", "g3", "d4", "Nh3"):
         probe = b.copy()
         probe.push_san(defence)
         expect(not mates_in_one(probe), f"rr6-5 nach {defence} trotzdem Matt")
+    # Alle Züge, die das Matt verhindern. Kommt ein neuer dazu (Stellung geändert), muss die Lösung ihn nennen
+    # oder bewusst weglassen (Bxf7+, Ke2, Qh5, Qg4: schlechter, die Lösung sagt „am Brett prüfen“).
+    stops = set()
+    for move in b.legal_moves:
+        probe = b.copy()
+        probe.push(move)
+        if not mates_in_one(probe):
+            stops.add(b.san(move))
+    expect(stops == {"Qe2", "Qf3", "g3", "d4", "Nh3", "Bxf7+", "Ke2", "Qh5", "Qg4"}, f"rr6-5 Abwehrzüge {sorted(stops)}")
     b = B("rr6-6")
     expect(sorted(m for m in checks_of(b) if m.startswith("N")) == ["Nc7+", "Nd6+"], f"rr6-6 {checks_of(b)}")
     expect(mates_of(B("rr6-7")) == ["O-O#"], f"rr6-7 {mates_of(B('rr6-7'))}")

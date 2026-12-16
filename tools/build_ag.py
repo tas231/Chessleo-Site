@@ -41,6 +41,7 @@ DOWNLOADS = ROOT / "downloads"
 WEB = ROOT / "assets" / "schach-ag"
 PAGE = ROOT / "schach-ag-grundschule.html"
 URL = "https://chessleo.de/schach-ag-grundschule.html"
+HOME_URL = "https://chessleo.de/"  # QR auf Kinder- und Elternblättern: dort stehen keine Lösungen
 STAND = "Stand: Dezember 2026"
 PDF_LEITFADEN = "chessleo-schach-ag-leitfaden.pdf"
 PDF_KOPIEN = "chessleo-schach-ag-kopiervorlagen.pdf"
@@ -315,8 +316,8 @@ def page(inner, footer_label, full=False):
             f'{{FOOTER}}</section>', footer_label, full)
 
 
-def assemble(title, css, pages, label):
-    qr = rg.qr_svg(URL)
+def assemble(title, css, pages, label, qr_url):
+    qr = rg.qr_svg(qr_url)
     total = len(pages)
     out = []
     for i, (body, footer_label, full) in enumerate(pages, start=1):
@@ -402,7 +403,7 @@ def meeting_pages(m):
          f'<div class="motto"><div class="kicker">Merksatz an die Tafel</div>{motto}</div>'
          f'<div class="box tint"><h3>Vorbereitung</h3><ul>'
          f'<li><b>Je Brett:</b> {esc(m["material"])}.</li>'
-         f'<li><b>Kopien:</b> {esc(m["copies"])}.</li>'
+         f'<li><b>Kopien:</b> {esc(m["copies"])} ({esc(copy_pages(m["n"]))}).</li>'
          f'<li><b>App:</b> Lektion {esc(m["app"])}. {esc(m["app_plan"])}</li></ul></div>'
          f'<h3>Ablauf</h3><table><tr><th>Min</th><th>Was Sie tun</th><th>Was Sie sagen können</th></tr>{steps}</table>'
          f'{quiz}')
@@ -592,7 +593,8 @@ def leitfaden():
         f'weiter“.</li></ul>'
         f'<h3>Gut zu wissen</h3><ul><li>Der Spielstand liegt nur auf dem Gerät. Sie sehen den Fortschritt der Kinder '
         f'nicht, der Schach-Pass ersetzt das.</li><li>„Geteiltes iPad“ mit wechselnder Anmeldung ist nicht geeignet.'
-        f'</li></ul></div></div>'
+        f'</li><li>Die App gibt es nur für Apple-Geräte (iPhone, iPad, Mac), nicht für Android. Darum geht alles '
+        f'auch auf Papier.</li></ul></div></div>'
         f'<h3>Was Sie in welchem Treffen zeigen</h3><table><tr><th>Nr.</th><th>Lektion</th><th>Im Treffen</th></tr>'
         f'{app_rows}</table><p class="small">Die Zeiten gelten für den Klassenraum: Die App wurde einmal ganz durchgespielt und gemessen, dazu kommen ein bis zwei Minuten für Erklären, Ruhe und den Weg der Kinder nach vorn. Je nach Stimme auf dem Gerät kann es etwas mehr oder weniger sein. Spielen Sie die Lektion einmal vorher durch.</p>',
         None))
@@ -699,7 +701,9 @@ KOPIEN_CSS = """
 .cut span { position: absolute; left: 50%; top: -2.3mm; background: #fff; padding: 0 2mm; font-size: 7pt; color: #94a3b8;
             transform: translateX(-50%); }
 .values { font-size: 9pt; color: #334155; margin-top: 2mm; }
-.certificate { border: 2.5mm double #b98f2d; height: 100%; border-radius: 3mm; text-align: center; padding: 14mm 14mm 0; }
+.certificate { border: 2.5mm double #b98f2d; height: 100%; border-radius: 3mm; text-align: center; padding: 14mm 14mm 0;
+               position: relative; }
+.certificate .site { position: absolute; left: 0; right: 0; bottom: 5mm; font-size: 8pt; color: #7a5a10; }
 .certificate img { width: 52mm; }
 .certificate h1 { font-size: 46pt; color: #7a5a10; margin: 3mm 0 2mm; }
 .certificate .course { font-size: 15pt; font-weight: 700; }
@@ -745,7 +749,7 @@ def worksheet(n):
             q, v = text.split("\n", 1)
             text, verse = q, f'<p class="verse">{esc(v)}</p>'
         line = '<div class="line"></div>' if t.get("line") and not wide else ""
-        where = "Im Treffen" if t["where"] == "treffen" else "Zu Hause"
+        where = "Aus dem Treffen" if t["where"] == "treffen" else "Zu Hause"
         dia_html = ""
         if multi:
             dia_html = f'<div class="dia-row">{dias}</div>'
@@ -786,13 +790,34 @@ def game_card(m):
     rules = "".join(f"<li>{esc(r)}</li>" for r in g["rules"])
     values = ('<p class="values"><b>Werte:</b> Bauer 1 · Springer 3 · Läufer 3 · Turm 5 · Dame 9</p>'
               if m["n"] in (2, 6) else "")
-    return (f'<div class="card"><div>{diagram(g["board"])}</div><div><div class="kicker">Spielkarte · Treffen '
+    kind = "Regelkarte" if "Regelkarte" in m["copies"] else "Spielkarte"
+    return (f'<div class="card"><div>{diagram(g["board"])}</div><div><div class="kicker">{kind} · Treffen '
             f'{m["n"]}</div><h2>{esc(g["name"])}</h2><p>{esc(g["setup"])}</p><ol>{rules}</ol>'
             f'<div class="win">Gewonnen hat: {esc(g["win"])}</div>{values}</div>'
             f'<div class="src">chessleo.de · Schach-AG von ChessLeo Academy · {rg.LICENCE}</div></div>')
 
 
+_COPY_PAGES = {}
+
+
+def copy_pages(n):
+    """„Kopiervorlagen S. 2–3 und 15“: welche Seiten für Treffen n kopiert werden."""
+    if not _COPY_PAGES:
+        kopiervorlagen()
+    nums = sorted(set(_COPY_PAGES[n]))
+    groups = []
+    for x in nums:
+        if groups and x == groups[-1][-1] + 1:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    parts = [f"{g[0]}–{g[-1]}" if len(g) > 1 else str(g[0]) for g in groups]
+    text = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " und " + parts[-1]
+    return f"Kopiervorlagen S.\u00a0{text}"
+
+
 def kopiervorlagen():
+    _COPY_PAGES.clear()
     pages = []
     stations = []
     for n, piece, title, items in C.PASS_STATIONS:
@@ -807,12 +832,17 @@ def kopiervorlagen():
         f'<div class="name">Name:<span></span></div><div class="coachline">Coach Vogel sagt: Male einen Kreis an, '
         f'wenn du es kannst!</div></div><img src="{coach}" alt="Coach Vogel"></div>'
         f'<div class="pass">{"".join(stations)}</div>', "Schach-AG, Schach-Pass"))
+    _COPY_PAGES.setdefault(1, []).append(len(pages))
     for n in C.WORKSHEETS:
+        first = len(pages) + 1
         pages.extend(raetsel_runde(n))
         pages.extend(worksheet(n))
+        _COPY_PAGES.setdefault(n, []).extend(range(first, len(pages) + 1))
     cards = [m for m in C.MEETINGS]
     for i in range(0, len(cards), 2):
         pair = cards[i:i + 2]
+        for m in pair:
+            _COPY_PAGES.setdefault(m["n"], []).append(len(pages) + 1)
         body = game_card(pair[0])
         if len(pair) > 1:
             body += f'<div class="cut"><span>✂ hier schneiden</span></div>' + game_card(pair[1])
@@ -823,8 +853,10 @@ def kopiervorlagen():
         f'<p class="course">Schach-AG · Grundkurs</p><p class="sig" style="margin-top:16mm">Name</p>'
         f'<p>hat beim Grundkurs der Schach-AG mitgemacht und dabei gelernt, wie alle Figuren ziehen, was Schach, '
         f'Matt und Patt bedeuten und wie eine ganze Partie gespielt wird.</p>'
-        f'<div class="sigs"><p class="sig">Ort und Datum</p><p class="sig">Leitung der Schach-AG</p></div></div>',
+        f'<div class="sigs"><p class="sig">Ort und Datum</p><p class="sig">Leitung der Schach-AG</p></div>'
+        f'<div class="site">chessleo.de · Schach-AG von ChessLeo Academy</div></div>',
         None, full=True))
+    _COPY_PAGES.setdefault(C.MEETINGS[-1]["n"], []).append(len(pages))
     return pages
 
 
@@ -859,7 +891,7 @@ def elternbrief():
             f'dem Treffen. Es freut sich, wenn Sie mitraten.</li>'
             f'<li><b>Mitspielen:</b> Haben Sie ein Schachbrett? Lassen Sie sich das Spiel der Woche erklären und spielen '
             f'Sie eine Runde mit. Sie müssen dafür kein Schach können.</li>'
-            f'<li><b>Wer möchte, mit einer App:</b> In der AG nutzen wir ChessLeo Academy (iPhone, iPad, Mac). Coach '
+            f'<li><b>Wer möchte, mit einer App:</b> In der AG nutzen wir ChessLeo Academy (nur für iPhone, iPad und Mac). Coach '
             f'Vogel erklärt dort unter anderem die Figuren, und es gibt passende Spiele. Die App ist ein Einmalkauf, ohne Abo, '
             f'ohne Werbung und ohne Konto für das Kind.</li></ul>'
             f'<p><b>Die App ist kein Muss.</b> Das Rätselblatt zählt genauso. Im Schach-Pass Ihres Kindes wird beides '
@@ -964,7 +996,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
     rule_boards()
 
-    page_counts = {"leitfaden": len(leitfaden()), "kopiervorlagen": len(kopiervorlagen())}
+    page_counts = {"leitfaden": len(leitfaden()), "kopiervorlagen": len(kopiervorlagen()), "copy_pages": copy_pages}
     assert page_counts["leitfaden"] == 28, "Inhaltsverzeichnis des Leitfadens anpassen"
     page_html = page_template.render(C, web_board, describe, esc, page_counts)
     texts = [("Seite", page_html)]
@@ -979,7 +1011,7 @@ def main():
         built = []
         for key, title, css, pages, label, _ in docs:
             out = BUILD / f"{key}.html"
-            doc = assemble(title, css, pages, label)
+            doc = assemble(title, css, pages, label, URL if key == "leitfaden" else HOME_URL)
             out.write_text(doc, encoding="utf-8")
             texts.append((key, doc))
             built.append(out)

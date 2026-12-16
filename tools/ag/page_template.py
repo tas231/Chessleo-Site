@@ -132,6 +132,10 @@ HEAD = """<!DOCTYPE html>
       .ideas { grid-template-columns: 1fr; }
       .riddles { columns: 1; }
     }
+    @media (max-width: 680px) {
+      .with-board:has(figure + figure) { grid-template-columns: minmax(0, 1fr); }
+      .with-board:has(figure + figure) .boards { max-width: 360px; }
+    }
     @media (max-width: 520px) {
       h1 { font-size: 1.7rem; hyphens: auto; }
       .downloads { grid-template-columns: minmax(0, 1fr); }
@@ -174,6 +178,20 @@ FOOT = """
       <a href="/presse.html">Presse</a>
     </div>
   </footer>
+  <script>
+    // Ein Link auf #treffen-N (Übersichtstabelle, Lesezeichen) klappt das Treffen auch auf.
+    function openMeeting() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openMeeting);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#treffen-"]');
+      var target = link && document.getElementById(link.getAttribute('href').slice(1));
+      if (target && target.tagName === 'DETAILS') { target.open = true; }  // auch beim zweiten Klick auf denselben Link
+    });
+    openMeeting();
+  </script>
 </body>
 </html>
 """
@@ -251,7 +269,7 @@ def render(C, web_board, describe, esc, counts):
 """)
 
     for m in C.MEETINGS:
-        add(meeting(m, web_board, describe, esc, C.RAETSEL_RUNDEN[m["n"]]))
+        add(meeting(m, web_board, describe, esc, C.RAETSEL_RUNDEN[m["n"]], counts["copy_pages"](m["n"])))
 
     app_rows = "".join(f'<tr><td class="n">{m["n"]}</td><td>{esc(m["app"])}</td><td>{esc(m["app_plan"])}</td></tr>'
                        for m in C.MEETINGS)
@@ -262,7 +280,8 @@ def render(C, web_board, describe, esc, counts):
       <li><strong>Im Treffen:</strong> ein iPad oder Mac am Beamer, höchstens 7 Minuten. Coach Vogel erklärt die Figur,
       die Kinder antworten gemeinsam, bei Aufgaben macht ein Kind vorn den Zug.</li>
       <li><strong>Zu Hause:</strong> dieselbe Lektion noch einmal und das passende Spiel aus der Mini-Games Arena, etwa 10
-      Minuten. Familien ohne App nehmen das Rätselblatt. Im Schach-Pass zählen beide Wege gleich.</li>
+      Minuten. Familien ohne App nehmen das Rätselblatt. Im Schach-Pass zählen beide Wege gleich. Die App gibt es nur
+      für Apple-Geräte (iPhone, iPad, Mac), nicht für Android.</li>
       <li><strong>Für Sie:</strong> Die acht Lektionen der 1. Klasse sind von Anfang an offen. Einmal durchgespielt sind
       sie zugleich Ihr eigener Schachkurs.</li>
     </ul>
@@ -312,7 +331,7 @@ def figure(key, web_board, describe, esc, caption=""):
             f'loading="lazy">{cap}</figure>')
 
 
-def meeting(m, web_board, describe, esc, rr):
+def meeting(m, web_board, describe, esc, rr, copy_pages):
     n = m["n"]
     motto = "".join(f"<p>{esc(t)}</p>" for t in m["motto"])
     steps = "".join(f'<tr><td class="n">{esc(t)}</td><td><strong>{esc(phase)}:</strong> {esc(do)}</td>'
@@ -344,7 +363,7 @@ def meeting(m, web_board, describe, esc, rr):
       <div class="meeting-body">
         <p><strong>Ziel:</strong> {esc(m["goal"])}</p>
         <div class="motto">{motto}</div>
-        <p><strong>Vorbereitung:</strong> Je Brett {esc(m["material"])}. Kopien: {esc(m["copies"])}.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett {esc(m["material"])}. Kopien: {esc(m["copies"])} ({esc(copy_pages)}).</p>
         <p><strong>App:</strong> {esc(m["app_plan"])}</p>
         {timing}
         <h4>Ablauf</h4>

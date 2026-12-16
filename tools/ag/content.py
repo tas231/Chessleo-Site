@@ -200,7 +200,7 @@ MEETINGS = [
         motto=["Opa Theos drei Notausgänge: Weglaufen, Blockieren, Schlagen.",
                "Matt: Schach und kein Ausweg. Patt: kein Schach und kein Zug."],
         material="weißer König, weiße Dame, zwei weiße Türme, schwarzer König, ein Zettel für die Strichliste",
-        copies="Rätsel-Runde 3 und Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
+        copies="Rätsel-Runde 3 und Rätselblatt 3 (beidseitig) für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett",
         app="„5. Der König“",
         app_plan="Schritte 1 bis 3: die Gangart, die goldene Regel und Opa Theos drei Notausgänge. In Schritt 3 kommt "
                  "ein Kind nach vorn und rettet den König. Etwa 3 bis 4 Minuten. Matt und Patt zeigen Sie danach am Brett.",
@@ -255,7 +255,7 @@ MEETINGS = [
         ],
         fast="Die Rätsel-Runde 3 bis zum Knobelstern. Oder am Brett: Weißer König f7, weiße Dame g5, schwarzer König h8, Weiß am Zug. Es gibt fünf Züge, die matt "
              "setzen, und zwei, die Patt machen. Wer findet sie? (Lösung im Leitfaden bei den Lösungen.)",
-        stuck="Königsjagd mit mehr Zügen (20 statt 15) oder gemeinsam mit einem Helferkind.",
+        stuck="Königsjagd mit mehr Zügen (15 statt 10) oder gemeinsam mit einem Helferkind.",
         done="Das Kind zeigt bei einem Schach einen Ausweg und erklärt Matt und Patt mit eigenen Worten. Nicht jedes "
              "Kind schafft das schon, in Treffen 4 kommt Matt noch einmal.",
         home_app="Lektion 5 „Der König“ ganz, dazu Arena: Matt-Detektiv oder Patt-Falle",
@@ -523,8 +523,8 @@ WORKSHEETS = {
                  boards=["t2-aufgabe"], answer="Freie Beute ist der Turm. Der Springer ist eine Falle: Läufer und Turm "
                  "beschützen ihn."),
             dict(where="zuhause", text="Die Dame kann drei Figuren schlagen. Nur eine ist freie Beute. Welche?",
-                 boards=["t2-freie-beute"], answer="Der Springer. Den Turm links beschützt der Springer, den Läufer "
-                 "beschützt der Turm oben."),
+                 boards=["t2-freie-beute"], answer="Der Läufer in der Mitte. Den Turm beschützt der Läufer ganz "
+                 "links, den Läufer rechts beschützt der Turm oben."),
             dict(where="zuhause", text="Leo hat einen Turm und einen Läufer geschlagen. Lina hat die Dame geschlagen. "
                                        "Wer hat mehr Punkte?",
                  line=True, answer="Lina: Die Dame ist 9 Punkte wert. Leo hat 5 + 3 = 8."),
@@ -771,7 +771,8 @@ RAETSEL_RUNDEN = {
              "schlagen, denn die Dame beschützt ihn."),
             ("rr4-7", 3, "Eingesperrt",
              "Weiß setzt in einem Zug matt. Vorsicht: Zwei andere Schachgebote sind kein Matt!",
-             "Sf7#: Der schwarze König ist von seinen eigenen Figuren eingesperrt. Lxg7+ und Sg6+ sind nur Schach."),
+             "Sf7#: Der schwarze König ist von seinen eigenen Figuren eingesperrt. Lxg7+ und Sg6+ sind nur Schach: "
+             "Nach Lxg7+ schlägt der König oder der Turm, nach Sg6+ der Läufer h7."),
             ("rr4-8", 3, "Knobelstern",
              "Wie viele Springer passen auf das Brett, ohne dass einer einen anderen angreift? Tipp: Denk an die "
              "Farben.",
@@ -836,12 +837,13 @@ RAETSEL_RUNDEN = {
              "nach Schlagen!"),
             ("rr6-5", 2, "Drei Fragen",
              "Weiß ist am Zug. Was droht Schwarz? Wie verteidigst du dich?",
-             "Schwarz droht Dxf2 matt, der Läufer c5 hilft dabei. Gut sind De2 oder Df3 (sie beschützen f2) oder "
-             "g3, das zugleich die Dame angreift."),
+             "Schwarz droht Dxf2 matt, der Läufer c5 hilft dabei. Gut sind De2 oder Df3 (sie beschützen f2), g3 "
+             "(greift zugleich die Dame an) oder d4 (sperrt den Läufer und greift ihn an). Auch Sh3 beschützt f2, "
+             "steht am Rand aber schlechter. Ein anderer Zug? Am Brett prüfen, ob Dxf2 dann noch matt ist."),
             ("rr6-6", 2, "Drei Fragen",
              "Weiß ist am Zug. Zwei Springerzüge geben Schach. Welcher gewinnt etwas?",
              "Sc7+: Schach und Angriff auf den Turm a8 (Gabel). Der König muss weg, dann schlägt der Springer den "
-             "Turm. Sd6+ schlägt die Dame."),
+             "Turm. Bei Sd6+ schlägt die schwarze Dame den Springer."),
             ("rr6-7", 3, "Matt mit Rochade",
              "Weiß setzt in einem Zug matt, mit einem ganz besonderen Zug. Mit welchem?",
              "Kurze Rochade (das Lösungsbild zeigt die Stellung danach): Der Turm landet auf f1 und gibt Schach. "
@@ -939,7 +941,8 @@ IDEAS = [
 SCHOOL_FACTS = [
     ("Kauf", "Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Es gibt kein Abo "
              "und keine In-App-Käufe."),
-    ("Geräte", "iPhone ab iOS 17, iPad ab iPadOS 17, Mac ab macOS 14."),
+    ("Geräte", "iPhone ab iOS 17, iPad ab iPadOS 17, Mac ab macOS 14. Für Android gibt es die App nicht, der Kurs "
+               "geht aber ganz auf Papier."),
     ("Spielstand", "Er liegt auf dem Gerät, ohne Profile und ohne Abgleich. Für „Geteiltes iPad“ mit wechselnder "
                    "Anmeldung ist die App nicht geeignet, dort kann der Fortschritt verloren gehen. Am besten "
                    "funktioniert ein Gerät für die ganze Gruppe."),

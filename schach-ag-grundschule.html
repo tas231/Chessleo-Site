@@ -126,6 +126,10 @@
       .ideas { grid-template-columns: 1fr; }
       .riddles { columns: 1; }
     }
+    @media (max-width: 680px) {
+      .with-board:has(figure + figure) { grid-template-columns: minmax(0, 1fr); }
+      .with-board:has(figure + figure) .boards { max-width: 360px; }
+    }
     @media (max-width: 520px) {
       h1 { font-size: 1.7rem; hyphens: auto; }
       .downloads { grid-template-columns: minmax(0, 1fr); }
@@ -216,7 +220,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Das Brett liegt richtig. Turm und Läufer ziehen und schlagen richtig: Keiner springt über andere Figuren, und eigene Figuren schlägt man nicht.</p>
         <div class="motto"><p>Rechts unten ist ein helles Feld.</p><p>Der Turm fährt gerade, der Läufer fährt schräg. Keiner springt.</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett ein weißer und ein schwarzer Turm, ein weißer und ein schwarzer Läufer, zehn Spielsteine (Knöpfe, Münzen oder Muggelsteine). Kopien: Schach-Pass, Rätsel-Runde 1 und Rätselblatt 1 für jedes Kind, Spielkarte „Sammel-Duell“ für jedes Brett.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett ein weißer und ein schwarzer Turm, ein weißer und ein schwarzer Läufer, zehn Spielsteine (Knöpfe, Münzen oder Muggelsteine). Kopien: Schach-Pass, Rätsel-Runde 1 und Rätselblatt 1 für jedes Kind, Spielkarte „Sammel-Duell“ für jedes Brett (Kopiervorlagen S. 1–3 und 15).</p>
         <p><strong>App:</strong> Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte 2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 und 2. Läufer: Schritt 1, dann die Schritte 2 und 3 überspringen, dann Schritt 4 „Sternenjagd“: Ein Kind kommt nach vorn und sammelt mit dem Läufer vier Sterne ein. Schritt 5 ist für zu Hause. Zusammen etwa 4 bis 5 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“: Tippen Sie auf „Überspringen“, sonst wird die Zeit knapp. Die Kinder sehen ihn zu Hause.</p>
         
         <h4>Ablauf</h4>
@@ -251,7 +255,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Die Dame zieht wie Turm und Läufer zusammen. Die Kinder kennen die Werte der Figuren und fragen vor dem Schlagen: „Kann mich jemand zurückschlagen?“</p>
         <div class="motto"><p>Die Dame kann alles, was Turm und Läufer können.</p><p>Vor dem Schlagen schauen: Wer schlägt zurück?</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett Turm, Läufer und Dame für jede Seite. Kopien: Rätsel-Runde 2 und Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett Turm, Läufer und Dame für jede Seite. Kopien: Rätsel-Runde 2 und Rätselblatt 2 für jedes Kind, Spielkarte „Beutejagd“ für jedes Brett (Kopiervorlagen S. 4–5 und 15).</p>
         <p><strong>App:</strong> Schritte 1 bis 3: die Superkraft, der Wert von 9 Punkten und der Geleitschutz. Etwa 3 bis 4 Minuten.</p>
         
         <h4>Ablauf</h4>
@@ -286,7 +290,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Der König zieht ein Feld in jede Richtung. Er zieht nie auf ein angegriffenes Feld. Die Kinder erkennen Schach und kennen die drei Auswege. Matt heißt: Schach und kein Ausweg. Patt heißt: kein Schach, aber auch kein Zug.</p>
         <div class="motto"><p>Opa Theos drei Notausgänge: Weglaufen, Blockieren, Schlagen.</p><p>Matt: Schach und kein Ausweg. Patt: kein Schach und kein Zug.</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett weißer König, weiße Dame, zwei weiße Türme, schwarzer König, ein Zettel für die Strichliste. Kopien: Rätsel-Runde 3 und Rätselblatt 3 für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett weißer König, weiße Dame, zwei weiße Türme, schwarzer König, ein Zettel für die Strichliste. Kopien: Rätsel-Runde 3 und Rätselblatt 3 (beidseitig) für jedes Kind, Spielkarte „Königsjagd“ für jedes Brett (Kopiervorlagen S. 6–8 und 16).</p>
         <p><strong>App:</strong> Schritte 1 bis 3: die Gangart, die goldene Regel und Opa Theos drei Notausgänge. In Schritt 3 kommt ein Kind nach vorn und rettet den König. Etwa 3 bis 4 Minuten. Matt und Patt zeigen Sie danach am Brett.</p>
         
         <h4>Ablauf</h4>
@@ -321,7 +325,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Der Springer zieht im L: zwei Felder gerade und eins zur Seite. Er springt über andere Figuren und landet nie auf einem Nachbarfeld. Matt wird ein zweites Mal geübt.</p>
         <div class="motto"><p>Der Springer hüpft im L, über alle hinweg.</p><p>Er landet immer auf der anderen Farbe.</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett ein weißer und ein schwarzer Springer, zehn Spielsteine. Kopien: Rätsel-Runde 4 und Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett ein weißer und ein schwarzer Springer, zehn Spielsteine. Kopien: Rätsel-Runde 4 und Rätselblatt 4 für jedes Kind, Spielkarte „Springer-Sammeln“ für jedes Brett (Kopiervorlagen S. 9–10 und 16).</p>
         <p><strong>App:</strong> Schritte 1 bis 3: das magische L, Schlagen beim Landen und das Rand-Problem. Etwa 3 Minuten.</p>
         
         <h4>Ablauf</h4>
@@ -356,7 +360,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Der Bauer zieht ein Feld geradeaus, beim ersten Zug auch zwei. Er schlägt schräg nach vorn und zieht nie zurück. Auf der letzten Reihe wird er umgewandelt. Die Kinder stellen alle Figuren allein auf.</p>
         <div class="motto"><p>Der Bauer geht geradeaus und schlägt schräg.</p><p>Die Dame steht auf ihrer Farbe.</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett ein ganzes Schachspiel. Kopien: Rätsel-Runde 5 und Rätselblatt 5 für jedes Kind, Spielkarte „Bauern-Krieg“ für jedes Brett.</p>
+        <p><strong>Vorbereitung:</strong> Je Brett ein ganzes Schachspiel. Kopien: Rätsel-Runde 5 und Rätselblatt 5 für jedes Kind, Spielkarte „Bauern-Krieg“ für jedes Brett (Kopiervorlagen S. 11–12 und 17).</p>
         <p><strong>App:</strong> Schritte 1 bis 5. Hier ist jeder Schritt eine kleine Aufgabe mit einem Zug: Fünf Kinder kommen nacheinander nach vorn. Schritt 4 zeigt das Schlagen im Vorbeigehen, einen seltenen Sondertrick: Das Kind tippt den Schlag, den Coach Vogel zeigt. Üben müssen Sie ihn im Grundkurs nicht. Etwa 6 bis 7 Minuten.</p>
         
         <h4>Ablauf</h4>
@@ -391,7 +395,7 @@
       <div class="meeting-body">
         <p><strong>Ziel:</strong> Die Kinder kennen die Rochade und spielen eine ganze Partie nach den Regeln, zu Ende oder bis zum Zählen.</p>
         <div class="motto"><p>Rochade: Der König zieht zwei Felder zum Turm, der Turm springt über ihn.</p><p>Berührt – geführt.</p></div>
-        <p><strong>Vorbereitung:</strong> Je Brett ein ganzes Schachspiel. Kopien: Rätsel-Runde 6, Rätselblatt 6 und Elternbrief, Seite 2 („Wer Lust hat, macht weiter“) für jedes Kind, Regelkarte für jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen).</p>
+        <p><strong>Vorbereitung:</strong> Je Brett ein ganzes Schachspiel. Kopien: Rätsel-Runde 6, Rätselblatt 6 und Elternbrief, Seite 2 („Wer Lust hat, macht weiter“) für jedes Kind, Regelkarte für jedes Brett, Urkunde für jedes Kind (vorher Namen eintragen) (Kopiervorlagen S. 13–14 und 17–18).</p>
         <p><strong>App:</strong> Bis einschließlich Rochade-Quiz: die Burg, „Ab in die Burg!“ (drei Kinder rochieren nacheinander), die drei Gesetze und das Quiz mit fünf Ja/Nein-Fragen, die alle laut beantworten. Etwa 6 bis 7 Minuten. Das letzte Minispiel „Welche Seite ist frei?“ ist für zu Hause.</p>
         <p>Dieses Treffen hat einen eigenen Ablauf.</p>
         <h4>Ablauf</h4>
@@ -427,7 +431,8 @@
       <li><strong>Im Treffen:</strong> ein iPad oder Mac am Beamer, höchstens 7 Minuten. Coach Vogel erklärt die Figur,
       die Kinder antworten gemeinsam, bei Aufgaben macht ein Kind vorn den Zug.</li>
       <li><strong>Zu Hause:</strong> dieselbe Lektion noch einmal und das passende Spiel aus der Mini-Games Arena, etwa 10
-      Minuten. Familien ohne App nehmen das Rätselblatt. Im Schach-Pass zählen beide Wege gleich.</li>
+      Minuten. Familien ohne App nehmen das Rätselblatt. Im Schach-Pass zählen beide Wege gleich. Die App gibt es nur
+      für Apple-Geräte (iPhone, iPad, Mac), nicht für Android.</li>
       <li><strong>Für Sie:</strong> Die acht Lektionen der 1. Klasse sind von Anfang an offen. Einmal durchgespielt sind
       sie zugleich Ihr eigener Schachkurs.</li>
     </ul>
@@ -453,7 +458,7 @@
     finden Sie über den Schachverband Ihres Bundeslandes.</p>
 
     <h2>Gut zu wissen für Schulen</h2>
-    <ul><li><strong>Kauf:</strong> Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Es gibt kein Abo und keine In-App-Käufe.</li><li><strong>Geräte:</strong> iPhone ab iOS 17, iPad ab iPadOS 17, Mac ab macOS 14.</li><li><strong>Spielstand:</strong> Er liegt auf dem Gerät, ohne Profile und ohne Abgleich. Für „Geteiltes iPad“ mit wechselnder Anmeldung ist die App nicht geeignet, dort kann der Fortschritt verloren gehen. Am besten funktioniert ein Gerät für die ganze Gruppe.</li><li><strong>Daten:</strong> Die Kinder brauchen kein Konto. Es gibt keine Werbung und kein Tracking.</li><li><strong>Internet:</strong> Lektionen brauchen keins. Die Eröffnungs-Abfrage bei Lichess im Freien Spiel ist ab Werk eingeschaltet. Sie lässt sich in den Einstellungen unter „Lichess.org Verbindung“ ausschalten.</li></ul>
+    <ul><li><strong>Kauf:</strong> Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Es gibt kein Abo und keine In-App-Käufe.</li><li><strong>Geräte:</strong> iPhone ab iOS 17, iPad ab iPadOS 17, Mac ab macOS 14. Für Android gibt es die App nicht, der Kurs geht aber ganz auf Papier.</li><li><strong>Spielstand:</strong> Er liegt auf dem Gerät, ohne Profile und ohne Abgleich. Für „Geteiltes iPad“ mit wechselnder Anmeldung ist die App nicht geeignet, dort kann der Fortschritt verloren gehen. Am besten funktioniert ein Gerät für die ganze Gruppe.</li><li><strong>Daten:</strong> Die Kinder brauchen kein Konto. Es gibt keine Werbung und kein Tracking.</li><li><strong>Internet:</strong> Lektionen brauchen keins. Die Eröffnungs-Abfrage bei Lichess im Freien Spiel ist ab Werk eingeschaltet. Sie lässt sich in den Einstellungen unter „Lichess.org Verbindung“ ausschalten.</li></ul>
 
     <h2 id="kontakt">Fragen aus Schule oder Verein?</h2>
     <p>Lehrkräfte, AG-Leitungen und Vereine dürfen gern schreiben, auch mit Erfahrungen aus der eigenen Gruppe: <a href="mailto:chessleoacademy@gmail.com?subject=ChessLeo%20Schach-AG">chessleoacademy@gmail.com</a>.</p>
@@ -468,5 +473,19 @@
       <a href="/presse.html">Presse</a>
     </div>
   </footer>
+  <script>
+    // Ein Link auf #treffen-N (Übersichtstabelle, Lesezeichen) klappt das Treffen auch auf.
+    function openMeeting() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openMeeting);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#treffen-"]');
+      var target = link && document.getElementById(link.getAttribute('href').slice(1));
+      if (target && target.tagName === 'DETAILS') { target.open = true; }  // auch beim zweiten Klick auf denselben Link
+    });
+    openMeeting();
+  </script>
 </body>
 </html>
