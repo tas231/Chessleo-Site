@@ -309,12 +309,17 @@ def render(C, web_board, describe, esc, counts):
     <p>Zu Hause geht es in der App mit der 2. Klasse weiter, dazu gibt es jeden Tag neue Rätsel im „Täglichen
     Puzzle“. Einen Schachverein in der Nähe
     finden Sie über den Schachverband Ihres Bundeslandes.</p>
+    <p>Wie es ein ganzes Schuljahr weitergehen kann, mit Ideen für zwischendurch, Schulturnier und Wettbewerben, steht
+    im Ratgeber <a href="/ratgeber/schach-ag-gruenden.html#schuljahr">Eine Schach-AG an der Grundschule gründen</a>.</p>
 """)
 
     facts = "".join(f"<li><strong>{esc(k)}:</strong> {esc(v)}</li>" for k, v in C.SCHOOL_FACTS)
     add(f"""
     <h2>Gut zu wissen für Schulen</h2>
     <ul>{facts}</ul>
+    <p>Wie Sie eine AG an Ihrer Schule auf den Weg bringen, mit Gründen für die Schulleitung, Materialliste und
+    Mustertext für die AG-Liste: <a href="/ratgeber/schach-ag-gruenden.html">Eine Schach-AG an der Grundschule
+    gründen</a>.</p>
 
     <h2 id="kontakt">Fragen aus Schule oder Verein?</h2>
     <p>Lehrkräfte, AG-Leitungen und Vereine dürfen gern schreiben, auch mit Erfahrungen aus der eigenen Gruppe: <a href="mailto:chessleoacademy@gmail.com?subject=ChessLeo%20Schach-AG">chessleoacademy@gmail.com</a>.</p>
