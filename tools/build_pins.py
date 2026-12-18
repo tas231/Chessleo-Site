@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die Pinterest-Bilder (1000 × 1500 px, Hochformat 2:3) für die Ratgeber-Seiten.
 
-  ../ChessLeo/venv/bin/python -I tools/build_pins.py [--out ORDNER]
+  ../ChessLeo/venv/bin/python -I tools/build_pins.py [--out ORDNER] [--only 06 07 …]
 
 Plan: docs/RATGEBER_PLAN.md im App-Repo. Die Bilder zeigen echte Seiten der PDFs und die Brettbilder der Artikel,
 also erst tools/build_ratgeber.py laufen lassen. Ausgabe als JPG (Standard: _build/pinterest/, nicht im Git).
@@ -26,12 +26,15 @@ CSS = """
 html, body { margin: 0; width: 1000px; height: 1500px; overflow: hidden; }
 body { font-family: 'Outfit', sans-serif; background: #fbf5e6; color: #0f172a; }
 .pin { position: relative; width: 1000px; height: 1500px; display: flex; flex-direction: column; }
-.top { padding: 64px 70px 0; }
-.brand { font-weight: 700; font-size: 25px; letter-spacing: 0.08em; color: #8a5a00; text-transform: uppercase; }
-h1 { margin: 18px 0 0; font-size: 88px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; }
+/* Pinterest zeigt Pinnwand-Titelbilder als Quadrat aus der Mitte (y 250 bis 1250): Titel erst ab y 300. */
+.head { height: 140px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 70px;
+        background: #0f172a; color: #fff; }
+.brand { font-weight: 700; font-size: 25px; letter-spacing: 0.08em; color: #fbbf24; text-transform: uppercase; }
+.top { padding: 36px 70px 0; }
+h1 { margin: 52px 0 0; font-size: 88px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; }
 h1.long { font-size: 76px; }
 .sub { margin-top: 18px; font-size: 42px; line-height: 1.18; font-weight: 600; color: #b45309; }
-.visual { position: relative; flex: 1; margin: 34px 70px 36px; }
+.visual { position: relative; flex: 1; margin: 34px 70px 40px; }
 .paper { position: absolute; background: #fff; border-radius: 6px; box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28); }
 .board { display: block; border: 5px solid #5b4a2e; border-radius: 6px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22); }
 .coach { position: absolute; filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.25)); }
@@ -43,10 +46,18 @@ h1.long { font-size: 76px; }
 .points li { position: relative; padding-left: 40px; margin-top: 14px; }
 .points li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 16px; height: 16px;
                      border-radius: 50%; background: #f59e0b; }
-.bottom { height: 168px; display: flex; align-items: center; justify-content: space-between; padding: 0 70px;
-          background: #0f172a; color: #fff; }
-.badge { padding: 16px 30px; border-radius: 999px; background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 34px; }
-.site { font-size: 56px; font-weight: 800; letter-spacing: -0.01em; }
+.check { margin: 6px 20px 0; padding: 34px 44px; background: #fff; border-radius: 18px;
+         box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); list-style: none; counter-reset: q; }
+.check li { position: relative; padding: 19px 0 19px 76px; font-size: 40px; font-weight: 600; line-height: 1.2;
+            border-top: 2px solid #f1e7cf; counter-increment: q; }
+.check li:first-child { border-top: none; }
+.check li::before { content: ""; position: absolute; left: 0; top: 50%; width: 44px; height: 44px; margin-top: -22px;
+                    border: 4px solid #b45309; border-radius: 10px; box-sizing: border-box; }
+.check li::after { content: counter(q); position: absolute; left: 0; top: 50%; width: 44px; height: 44px;
+                   margin-top: -22px; font-size: 26px; line-height: 44px; font-weight: 800; color: #b45309;
+                   text-align: center; }
+.badge { display: inline-block; padding: 12px 28px; border-radius: 999px; background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 34px; }
+.site { font-size: 50px; font-weight: 800; letter-spacing: -0.01em; }
 """
 
 
@@ -58,13 +69,13 @@ def page_images(pdf, prefix, dpi=150):
     return lambda page: data_uri(Path(f"{out}-{page}.png"))
 
 
-def pin(title, sub, visual, badge, long_title=False):
-    return (f'<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>{html.escape(title)}</title>'
+def pin(title, sub, visual, badge, long_title=False, brand="ChessLeo Academy · Ratgeber", lang="de"):
+    return (f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"><title>{html.escape(title)}</title>'
             f'<link href="/assets/fonts/fonts.css" rel="stylesheet"><style>{CSS}</style></head><body>'
-            f'<div class="pin"><div class="top"><div class="brand">ChessLeo Academy · Ratgeber</div>'
+            f'<div class="pin"><div class="head"><span class="brand">{brand}</span><span class="site">chessleo.de</span></div>'
+            f'<div class="top"><span class="badge">{badge}</span>'
             f'<h1{" class=long" if long_title else ""}>{title}</h1><div class="sub">{sub}</div></div>'
             f'<div class="visual">{visual}</div>'
-            f'<div class="bottom"><span class="badge">{badge}</span><span class="site">chessleo.de</span></div>'
             f'</div></body></html>')
 
 
@@ -95,7 +106,7 @@ def pins():
         "Kostenloses PDF", long_title=True)
     yield "03-schachfiguren-poster", pin(
         "So ziehen die Schachfiguren", "Poster zum Ausdrucken, A4 und A3",
-        paper(plakat(1), 110, 0, 640, 2),
+        paper(plakat(1), 140, 0, 580, 2),
         "Kostenloses PDF")
     grid = "".join(f'<figure><img class="board" src="{board(name)}" alt=""><figcaption>{label}</figcaption></figure>'
                    for name, label in [("aufstellung", "Aufstellung"), ("regeln-rochade-vorher", "Rochade"),
@@ -111,6 +122,25 @@ def pins():
         + '<ul class="points"><li>Woran Sie merken, dass Ihr Kind so weit ist</li>'
           '<li>Fünf Lernschritte im eigenen Tempo</li><li>Auch mit 10, 12 oder 14 nicht zu spät</li></ul>',
         "Ratgeber für Eltern", long_title=True)
+    # 18.12.2026: je ein Pin für die neuen Seiten (Schach-AG gründen, App-Prüffragen, englisches Poster).
+    leitfaden = page_images(DOWNLOADS / "chessleo-schach-ag-leitfaden.pdf", "ag-leitfaden")
+    vorlagen = page_images(DOWNLOADS / "chessleo-schach-ag-kopiervorlagen.pdf", "ag-vorlagen")
+    yield "06-schach-ag-gruenden", pin(
+        "Eine Schach-AG an der Grundschule gründen", "Sieben Schritte, mit Kosten und Checkliste",
+        paper(leitfaden(1), 0, 70, 570, -5) + paper(vorlagen(2), 290, 20, 570, 4),
+        "Ratgeber für Schulen", long_title=True)
+    fragen = ["Werbung, Abo oder Käufe?", "In der Kategorie „Kinder“?", "Welche Daten sammelt sie?",
+              "Chat oder Spiele mit Fremden?", "Lernweg Schritt für Schritt?", "Geht es ohne viel Lesen?",
+              "Passen Gegner und Hilfen?", "Läuft sie ohne Internet?"]
+    yield "07-gute-schach-app-fuer-kinder", pin(
+        "Schach-App für Kinder: Woran Eltern eine gute erkennen", "Acht Fragen, die Sie selbst prüfen",
+        '<ul class="check">' + "".join(f"<li>{html.escape(q)}</li>" for q in fragen) + "</ul>",
+        "Ratgeber für Eltern", long_title=True)
+    poster_en = page_images(DOWNLOADS / "chessleo-chess-pieces-poster-en-a4.pdf", "poster-en")
+    yield "08-chess-pieces-poster-en", pin(
+        "How the Chess Pieces Move", "Poster to print, A4 and A3",
+        paper(poster_en(1), 140, 0, 580, 2),
+        "Free PDF", brand="ChessLeo Academy · Guide", lang="en")
 
 
 def screenshot(server, page, out_png):
@@ -125,6 +155,8 @@ def screenshot(server, page, out_png):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "_build" / "pinterest")
+    parser.add_argument("--only", nargs="*", default=[], metavar="NR",
+                        help="nur diese Pins bauen, z. B. --only 06 07 (die veröffentlichten bleiben unberührt)")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     folder = BUILD / "pins"
@@ -132,6 +164,8 @@ def main():
     server = serve()
     try:
         for name, page_html in pins():
+            if args.only and name.split("-")[0] not in args.only:
+                continue
             page = folder / f"{name}.html"
             page.write_text(page_html, encoding="utf-8")
             png = folder / f"{name}.png"
