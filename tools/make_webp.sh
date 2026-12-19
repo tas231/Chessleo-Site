@@ -13,6 +13,8 @@ for base in screen-zaubertisch screen-design-edel screen-design-bunt screen-scho
   done
 done
 cwebp -quiet -q 82 -m 6 -sharp_yuv screen-freeplay.png -o screen-freeplay.webp
+# Christmas gift box on the German start page (Dec 2026): shown 150 px wide (84 px on phones), a tablet screenshot in portrait.
+cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 450 0 xmas-zaubertisch-de.jpg -o xmas-zaubertisch-de.webp
 
 # Logo is shown 148 px wide, contact badge 92 px, avatars 96 px: three times that is enough for every screen.
 cwebp -quiet -q 85 -m 6 -alpha_q 90 -resize 444 0 logo-artistic-transparent.png -o logo-artistic-transparent.webp
