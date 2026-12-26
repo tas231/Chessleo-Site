@@ -954,3 +954,45 @@ SCHOOL_FACTS = [
     ("Internet", "Lektionen brauchen keins. Die Eröffnungs-Abfrage bei Lichess im Freien Spiel ist ab Werk "
                  "eingeschaltet. Sie lässt sich in den Einstellungen unter „Lichess.org Verbindung“ ausschalten."),
 ]
+
+# Infoblatt „ChessLeo auf Schul-iPads“ (27.12.2026): Angaben für den App-Antrag beim Schulträger. Die Fragen kommen aus
+# echten Formularen (Bremen, Bayern, Hamm). Nur Tatsachen aus App und App Store, keine rechtliche Bewertung.
+SCHULANTRAG_STAND = "Version 1.0.11, Dezember 2026"
+SCHULANTRAG_APP = [
+    ("Name im App Store", "ChessLeo: Schach für Kinder"),
+    ("Anbieter", "Tobias Schudy (ChessLeo Academy)"),
+    ("Link", "apps.apple.com/de/app/id6814943166"),
+    ("Gerät, Größe, Sprachen", "iPad ab iPadOS 17, rund 263 MB, Deutsch und sechs weitere Sprachen"),
+    ("Alter", "Kategorie „Kinder“, Freigabe 4+. Gemacht für Grundschulkinder von etwa 6 bis 10 Jahren"),
+    ("Preis", "4,99 € einmalig, eine Lizenz je Gerät. Ab 20 Lizenzen 50 % Bildungsrabatt (Apple School Manager)"),
+]
+SCHULANTRAG_FRAGEN = [
+    ("Registrierung oder Konto nötig?", "Nein", "Auch eine E-Mail-Adresse wird nicht abgefragt."),
+    ("Werbung oder Tracking?", "Nein", "Auch keine Werbe-Kennung und keine Analyse-Dienste."),
+    ("In-App-Käufe, Abo, Zusatzlizenz?", "Nein", "Mit dem Kauf ist alles enthalten."),
+    ("Daten an den Anbieter?", "Nein", "Die App schickt ihm keine. Im App Store steht „Keine Daten erfasst“."),
+    ("Was speichert das iPad?", "Spielstand", "Dazu Einstellungen und, nur wenn jemand ihn einträgt, einen Namen für "
+                                              "Urkunde oder Spielerprofil. Ein Spitzname genügt."),
+    ("Internet nötig?", "Nein", "Lektionen, Rätsel, Mini-Games und Partien gegen den Computer laufen ohne."),
+    ("Spielen mit anderen Kindern?", "Freiwillig", "Im selben Raum oder mit Freunden über Apple Game Center, ohne "
+                                                   "Chat. Mehrspieler-Spiele in Game Center kann die Geräteverwaltung "
+                                                   "sperren."),
+    ("Zugriff auf das lokale Netzwerk?", "Ja, ablehnbar", "Für Partien im selben Raum meldet sich die App mit Spitzname, "
+                                                          "Avatar und einer Zufallskennung bei Geräten in der Nähe. "
+                                                          "Ohne Erlaubnis läuft alles andere weiter."),
+    ("Kamera, Mikrofon, Standort?", "Nein", "Die App fragt nicht danach."),
+    ("„Geteiltes iPad“?", "Nicht geeignet", "Der Spielstand liegt auf dem Gerät, ohne Profile und ohne Abgleich."),
+]
+SCHULANTRAG_TEXTE = [
+    ("Kurzbeschreibung",
+     "ChessLeo Academy ist eine Schachschule für Grundschulkinder. Coach Vogel erklärt in über 40 Lektionen Schritt für "
+     "Schritt die Figuren und Regeln, erste Mattbilder und Endspiele und liest jede Lektion vor. Dazu gibt es Rätsel, "
+     "Mini-Games und Partien gegen verschieden starke Computergegner. Einmalkauf ohne Werbung, Abo und Konto."),
+    ("Einsatz in der Schach-AG (eine Lizenz genügt)",
+     "Schach-AG oder Ganztag, Jahrgangsstufen 1 bis 4. Ein iPad am Beamer zeigt höchstens 7 Minuten je Treffen die neue "
+     "Figur. Danach lösen die Kinder Rätsel auf Papier und spielen am Brett. Grundlage ist der kostenlose Grundkurs in "
+     "6 Treffen von chessleo.de."),
+    ("Einsatz auf Kinder-iPads (eine Lizenz je Gerät)",
+     "Freiarbeit oder Ganztag, Jahrgangsstufen 1 bis 4. Jedes Kind geht die Lektionen im eigenen Tempo durch und nimmt "
+     "immer dasselbe iPad, weil der Spielstand auf dem Gerät bleibt."),
+]

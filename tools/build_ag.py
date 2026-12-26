@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Baut die Schach-AG für die Grundschule (Plan: docs/SCHACH_AG_PLAN.md im App-Repo).
 
-  ../ChessLeo/venv/bin/python -I tools/build_ag.py [--page-only]
+  ../ChessLeo/venv/bin/python -I tools/build_ag.py [--page-only | --only schulantrag]
 
 Schreibt
   downloads/chessleo-schach-ag-leitfaden.pdf        Leitfaden für die Lehrkraft (6 Treffen à 45 Minuten)
   downloads/chessleo-schach-ag-kopiervorlagen.pdf   Schach-Pass, Rätselblätter, Spielkarten, Urkunde
   downloads/chessleo-schach-ag-elternbrief.pdf      Elternbrief zum Ausfüllen
+  downloads/chessleo-schul-ipads-app-antrag.pdf     Infoblatt mit den Angaben für den App-Antrag beim Schulträger
   assets/schach-ag/*.webp                           Brettbilder und Vorschaubilder für die Seite
   schach-ag-grundschule.html                        die Seite selbst (aus denselben Texten)
 Zwischendateien liegen in _build/ag (nicht im Git).
@@ -46,6 +47,7 @@ STAND = "Stand: Dezember 2026"
 PDF_LEITFADEN = "chessleo-schach-ag-leitfaden.pdf"
 PDF_KOPIEN = "chessleo-schach-ag-kopiervorlagen.pdf"
 PDF_ELTERN = "chessleo-schach-ag-elternbrief.pdf"
+PDF_ANTRAG = "chessleo-schul-ipads-app-antrag.pdf"
 
 # Fremde Namen und Ausdrücke, die nie in unseren Texten stehen dürfen (Urheberrecht, Marken, kein Vergleich mit
 # benannten Mitbewerbern). Treffer brechen den Build ab.
@@ -929,6 +931,41 @@ def elternbrief():
     return [page(body, "Schach-AG, Elternbrief"), page(after, "Schach-AG, Elternbrief")]
 
 
+# --- Infoblatt für den App-Antrag -----------------------------------------------------------------------------------
+
+ANTRAG_CSS = """
+.sheet { font-size: 9pt; line-height: 1.32; }
+.sheet .lead { margin: 0 34mm 2.4mm 0; }
+.sheet h3 { margin: 3mm 0 1mm; }
+.sheet td { padding: 0.95mm 1.6mm; font-size: 8.8pt; line-height: 1.28; }
+.sheet td.k { width: 47mm; font-weight: 600; }
+.sheet td.a { width: 25mm; font-weight: 800; }
+.sheet .box { padding: 2mm 3mm; margin-bottom: 1.8mm; }
+.sheet .box p { margin: 0; }
+.sheet .box b { display: block; color: #8a5a00; font-size: 8.5pt; }
+.sheet .coach { position: absolute; right: 0; top: 0; width: 25mm; margin: 0; float: none; }
+"""
+
+
+def schulantrag():
+    app = "".join(f'<tr><td class="k">{esc(k)}</td><td>{esc(v)}</td></tr>' for k, v in C.SCHULANTRAG_APP)
+    fragen = "".join(f'<tr><td class="k">{esc(q)}</td><td class="a">{esc(a)}</td><td>{esc(t)}</td></tr>'
+                     for q, a, t in C.SCHULANTRAG_FRAGEN)
+    texte = "".join(f'<div class="box tint"><b>{esc(k)}</b><p>{esc(t)}</p></div>' for k, t in C.SCHULANTRAG_TEXTE)
+    body = (f'<div class="sheet"><img class="coach" src="{image_uri(ROOT / "assets" / "coach-vogel-freigestellt-preview.webp", 420)}" alt="">'
+            f'<div class="kicker">Für Schulen · {esc(C.SCHULANTRAG_STAND)}</div>'
+            f'<h1 style="margin:1mm 0 1.6mm">ChessLeo auf Schul-iPads</h1>'
+            f'<p class="lead">In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf die '
+            f'Schul-iPads. Hier stehen die Angaben, nach denen solche Formulare fragen. Alles darf übernommen werden.</p>'
+            f'<h3>Angaben zur App</h3><table>{app}</table>'
+            f'<h3>Daten, Werbung und Käufe</h3><table>{fragen}</table>'
+            f'<h3>Textbausteine zum Übernehmen</h3>{texte}'
+            f'<p class="small"><b>Vor dem Antrag:</b> Manche Schulträger verlangen die Zustimmung der Fach- oder '
+            f'Gesamtkonferenz oder haben feste Stichtage. Die Angaben kommen vom Anbieter und ersetzen nicht die Prüfung '
+            f'durch die Schule. Datenschutzerklärung: chessleo.de/#privacy. Fragen: chessleoacademy@gmail.com</p></div>')
+    return [page(body, "Infoblatt für Schulen")]
+
+
 # --- Prüfen ------------------------------------------------------------------------------------------------------
 
 def check_blocklist(texts):
@@ -973,6 +1010,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--page-only", action="store_true", help="only the web page and its pictures, no PDFs")
     parser.add_argument("--draft", action="store_true", help="print the PDFs even if text overflows (to look at it)")
+    parser.add_argument("--only", choices=["leitfaden", "kopiervorlagen", "elternbrief", "schulantrag"],
+                        help="build just this PDF (and the page), leave the others untouched")
     args = parser.parse_args()
     problems = positions.check()
     if problems:
@@ -1008,11 +1047,15 @@ def main():
                 ("kopiervorlagen", "Schach-AG: Kopiervorlagen", KOPIEN_CSS, kopiervorlagen(),
                  "Schach-AG, Kopiervorlagen", PDF_KOPIEN),
                 ("elternbrief", "Schach-AG: Elternbrief", ELTERN_CSS, elternbrief(), "Schach-AG, Elternbrief",
-                 PDF_ELTERN)]
+                 PDF_ELTERN),
+                ("schulantrag", "ChessLeo auf Schul-iPads: Angaben für den App-Antrag", ANTRAG_CSS, schulantrag(),
+                 "Infoblatt für Schulen", PDF_ANTRAG)]
+        if args.only:
+            docs = [d for d in docs if d[0] == args.only]
         built = []
         for key, title, css, pages, label, _ in docs:
             out = BUILD / f"{key}.html"
-            doc = assemble(title, css, pages, label, URL if key == "leitfaden" else HOME_URL)
+            doc = assemble(title, css, pages, label, URL if key in ("leitfaden", "schulantrag") else HOME_URL)
             out.write_text(doc, encoding="utf-8")
             texts.append((key, doc))
             built.append(out)
@@ -1034,9 +1077,9 @@ def main():
                 rg.print_pdf(server, out, DOWNLOADS / pdf_name)
         finally:
             server.shutdown()
-        previews(DOWNLOADS / PDF_LEITFADEN, "leitfaden", [1])
-        previews(DOWNLOADS / PDF_KOPIEN, "kopiervorlagen", [2])
-        previews(DOWNLOADS / PDF_ELTERN, "elternbrief", [1])
+        shots = {"leitfaden": [1], "kopiervorlagen": [2], "elternbrief": [1], "schulantrag": [1]}
+        for key, *_rest, pdf_name in docs:
+            previews(DOWNLOADS / pdf_name, key, shots[key])
     PAGE.write_text(page_html, encoding="utf-8")
     print(f"{PAGE.relative_to(ROOT)} geschrieben")
 

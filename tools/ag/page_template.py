@@ -75,6 +75,11 @@ HEAD = """<!DOCTYPE html>
     .download strong { margin-top: 0.75rem; font-size: 1.05rem; }
     .download span { color: var(--muted); font-size: 0.92rem; }
     .download .get { margin-top: auto; padding-top: 0.6rem; color: var(--gold); font-weight: 700; }
+    .downloads.one { grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
+    .downloads.one .download { flex-direction: row; gap: 1rem; align-items: center; }
+    .downloads.one .download img { width: 110px; flex: none; }
+    .downloads.one .download strong { display: block; margin-top: 0; }
+    .downloads.one .download .get { margin: 0 0 0 auto; padding-top: 0; white-space: nowrap; }
     .more-downloads { margin-top: 0.8rem; }
 
     .routine { display: flex; overflow: hidden; border-radius: 0.8rem; margin: 0.8rem 0 0.4rem; }
@@ -142,6 +147,10 @@ HEAD = """<!DOCTYPE html>
       .download { flex-direction: row; gap: 0.9rem; align-items: center; }
       .download img { width: 92px; flex: none; }
       .download strong { margin-top: 0; }
+      .downloads.one .download { flex-wrap: wrap; }
+      .downloads.one .download img { width: 92px; }
+      .downloads.one .download div { flex: 1 1 0; min-width: 0; }
+      .downloads.one .download .get { flex-basis: 100%; margin: 0; }
       .with-board, .with-board:has(figure + figure) { grid-template-columns: minmax(0, 1fr); }
       .with-board .boards { max-width: 240px; }
       .steps-table thead { display: none; }
@@ -319,6 +328,17 @@ def render(C, web_board, describe, esc, counts):
     add(f"""
     <h2>Gut zu wissen für Schulen</h2>
     <ul>{facts}</ul>
+    <h3 id="schul-ipads">Die App auf Schul-iPads beantragen</h3>
+    <p>In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf die Schul-iPads. Das
+    Infoblatt hat die Antworten auf die üblichen Fragen und fertige Textbausteine.</p>
+    <div class="downloads one">
+      <a class="download" href="/downloads/chessleo-schul-ipads-app-antrag.pdf">
+        <img src="/assets/schach-ag/schulantrag-seite-1.webp" width="700" height="990" alt="Infoblatt „ChessLeo auf Schul-iPads“" loading="lazy">
+        <div><strong>Infoblatt „ChessLeo auf Schul-iPads“</strong>
+        <span>1 Seite: Angaben zur App, Daten und Käufen, dazu Kurzbeschreibung und Einsatz zum Übernehmen.</span></div>
+        <span class="get">PDF laden</span>
+      </a>
+    </div>
     <p>Wie Sie eine AG an Ihrer Schule auf den Weg bringen, mit Gründen für die Schulleitung, Materialliste und
     Mustertext für die AG-Liste: <a href="/ratgeber/schach-ag-gruenden.html">Eine Schach-AG an der Grundschule
     gründen</a>.</p>
