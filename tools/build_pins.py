@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_ratgeber import BUILD, CHROME, DOWNLOADS, ROOT, data_uri, serve  # noqa: E402
 
 W, H = 1000, 1500
+# Ganze iPad-Bildschirme für die App-Pins (nur lokal im App-Repo, ohne Emojis und Datum)
+APP_SCREENS = ROOT.parent / "ChessLeo" / "RawAssets" / "Advertisement" / "Pinterest" / "Quellen_App-Pins"
 
 CSS = """
 * { box-sizing: border-box; }
@@ -57,6 +59,13 @@ h1.long { font-size: 76px; }
                    margin-top: -22px; font-size: 26px; line-height: 44px; font-weight: 800; color: #b45309;
                    text-align: center; }
 .badge { display: inline-block; padding: 12px 28px; border-radius: 999px; background: #fbbf24; color: #0f172a; font-weight: 800; font-size: 34px; }
+.app { display: flex; justify-content: center; gap: 24px; }
+.app .side { display: flex; flex-direction: column; gap: 24px; }
+.ipad { display: block; border: 9px solid #0f172a; border-radius: 26px; background: #0f172a;
+        box-shadow: 0 20px 44px rgba(15, 23, 42, 0.30); }
+.app .main { height: 784px; }
+.app .side .ipad { height: 380px; border-width: 7px; border-radius: 20px; }
+.facts { margin-top: 30px; font-size: 36px; font-weight: 700; text-align: center; }
 .site { font-size: 50px; font-weight: 800; letter-spacing: -0.01em; }
 """
 
@@ -91,6 +100,14 @@ def board(name):
 def coach(left, top, width):
     src = data_uri(ROOT / "assets" / "coach-vogel-freigestellt.png")
     return f'<img class="coach" src="{src}" alt="" style="left:{left}px; top:{top}px; width:{width}px;">'
+
+
+def app_visual(lang, facts):
+    """Startseite groß, daneben eine Lektion und ein Minispiel: immer der ganze Bildschirm."""
+    src = {name: data_uri(APP_SCREENS / f"{name}-{lang}.png") for name in ("start", "lektion", "springer")}
+    return (f'<div class="app"><img class="ipad main" src="{src["start"]}" alt=""><div class="side">'
+            f'<img class="ipad" src="{src["lektion"]}" alt=""><img class="ipad" src="{src["springer"]}" alt="">'
+            f'</div></div><div class="facts">{facts}</div>')
 
 
 def pins():
@@ -141,6 +158,15 @@ def pins():
         "How the Chess Pieces Move", "Poster to print, A4 and A3",
         paper(poster_en(1), 140, 0, 580, 2),
         "Free PDF", brand="ChessLeo Academy · Guide", lang="en")
+    # 26.12.2026: die App selbst, zeitlos (ohne Festschmuck), Ziel ist die Startseite.
+    yield "09-schach-app-fuer-kinder", pin(
+        "Schach-App für Kinder von 6 bis 10", "Coach Vogel liest jede Lektion vor",
+        app_visual("de", "Ohne Werbung · ohne Abo · einmal kaufen"),
+        "Für iPad, iPhone und Mac", brand="ChessLeo Academy")
+    yield "10-chess-app-for-kids-en", pin(
+        "Chess App for Kids Ages 6 to 10", "Coach Bird reads every lesson aloud",
+        app_visual("en", "No ads · no subscription · pay once"),
+        "For iPad, iPhone and Mac", brand="ChessLeo Academy", lang="en")
 
 
 def screenshot(server, page, out_png):
