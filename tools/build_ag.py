@@ -651,7 +651,8 @@ def leitfaden():
         f'Ihre Gruppe anpassen, auch wenn Sie für die AG oder den Kurs bezahlt werden. Nicht erlaubt ist, das Material '
         f'oder eine geänderte Fassung zu verkaufen oder als eigenes Produkt anzubieten. Alle Texte, Spiele, Rätsel und '
         f'Brettbilder sind von ChessLeo Academy. Die '
-        f'Schachfiguren sind der eigene Satz „Klassisch“.</p>', None))
+        f'Schachfiguren sind der eigene Satz „Klassisch“.</p>'
+        f'<h3>Transparenz</h3><p>{esc(C.TRANSPARENZ)}</p>', None))
     return pages
 
 

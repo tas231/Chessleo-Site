@@ -211,7 +211,8 @@ def render(C, web_board, describe, esc, counts):
 """)
 
     add(f"""    <h2>Alles zum Ausdrucken</h2>
-    <p>Kostenlos für Unterricht, AG und Verein. Alles in A4, auch schwarz-weiß gut lesbar.</p>
+    <p>Kostenlos für Unterricht, AG und Verein. Kopieren, weitergeben und anpassen ist erlaubt, verkaufen nicht. Alles in
+    A4, auch schwarz-weiß gut lesbar.</p>
     <div class="downloads">
       <a class="download" href="/downloads/chessleo-schach-ag-leitfaden.pdf">
         <img src="/assets/schach-ag/leitfaden-seite-1.webp" width="700" height="990" alt="Titelseite des Leitfadens mit Coach Vogel" loading="lazy">
@@ -232,6 +233,7 @@ def render(C, web_board, describe, esc, counts):
         <span class="get">PDF laden</span>
       </a>
     </div>
+    <p class="more-downloads"><strong>Transparenz:</strong> {esc(C.TRANSPARENZ)}</p>
     <p class="more-downloads">Dazu passen das <a href="/ratgeber/schachfiguren-poster.html">Poster „So ziehen die
     Schachfiguren“</a> für das Klassenzimmer und das <a href="/ratgeber/schachraetsel-kinder.html">Rätselheft „Matt in
     1“</a> für schnelle Kinder.</p>
