@@ -13,9 +13,11 @@ for base in screen-zaubertisch screen-design-edel screen-design-bunt screen-scho
   done
 done
 cwebp -quiet -q 82 -m 6 -sharp_yuv screen-freeplay.png -o screen-freeplay.webp
-# Christmas gift box on the start page of every language (Dec 2026): shown 150 px wide (84 px on phones), a tablet screenshot in portrait.
-for lang in de en es fr tr zh zh-hant; do
-  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 450 0 xmas-zaubertisch-$lang.jpg -o xmas-zaubertisch-$lang.webp
+# Gift cards on the start pages (Christmas in every language, Lunar New Year in Chinese, Ramazan Bayrami in Turkish):
+# shown 150 px wide (84 px on phones), a tablet screenshot in portrait.
+for name in xmas-zaubertisch-de xmas-zaubertisch-en xmas-zaubertisch-es xmas-zaubertisch-fr xmas-zaubertisch-tr \
+            xmas-zaubertisch-zh xmas-zaubertisch-zh-hant cny-zaubertisch-zh cny-zaubertisch-zh-hant bayram-zaubertisch-tr; do
+  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 450 0 "$name.jpg" -o "$name.webp"
 done
 
 # Logo is shown 148 px wide, contact badge 92 px, avatars 96 px: three times that is enough for every screen.
