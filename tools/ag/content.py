@@ -951,8 +951,8 @@ SCHOOL_FACTS = [
                    "Anmeldung ist die App nicht geeignet, dort kann der Fortschritt verloren gehen. Am besten "
                    "funktioniert ein Gerät für die ganze Gruppe."),
     ("Daten", "Die Kinder brauchen kein Konto. Es gibt keine Werbung und kein Tracking."),
-    ("Internet", "Lektionen brauchen keins. Die Eröffnungs-Abfrage bei Lichess im Freien Spiel ist ab Werk "
-                 "eingeschaltet. Sie lässt sich in den Einstellungen unter „Lichess.org Verbindung“ ausschalten."),
+    ("Internet", "Lektionen, Rätsel, Mini-Games und Partien gegen den Computer brauchen keins. Online gehen nur Partien mit "
+                 "Freunden über Game Center und der Link zum Bewerten."),
 ]
 
 # Infoblatt „ChessLeo auf Schul-iPads“ (27.12.2026): Angaben für den App-Antrag beim Schulträger. Die Fragen kommen aus
