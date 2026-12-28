@@ -4,7 +4,7 @@
 
 Warum eine eigene Fassung (Antwort des eduki-Teams vom 28.12.2026 und Hilfe-Center):
 - Das Material muss nach dem Herunterladen sofort und ohne andere Anwendungen einsetzbar sein. Auf der Website beginnt
-  „Neues“ mit der App am Beamer, hier steht dort der Weg am Brett. Die App ist ein freiwilliger Zusatz (Seite 27).
+  „Neues“ mit der App am Beamer, hier steht dort der Weg am Brett. Die App ist ein freiwilliger Zusatz (Seite 28).
 - Erlaubt ist ein Verweis auf die eigene Website, nicht auf andere Plattformen. QR-Code und Adresse
   bleiben deshalb wie auf der Website (Nutzer, 28.12.2026).
 - KI-Nutzung muss im Material stehen (Quellenangaben), zusätzlich zur Angabe beim Hochladen.
@@ -16,7 +16,7 @@ alten Satz stehen zu lassen.
 import re
 
 LICENCE = "Kostenlos auf eduki · Mit KI-Unterstützung erstellt"
-APP_PAGE = 27
+APP_PAGE = 28
 
 # „Neues“ am Brett, je Treffen: (Was Sie tun, Was Sie sagen können). Stellungen: check_boards().
 NEUES = {
@@ -158,7 +158,8 @@ def app_page(pages, page, esc, C):
         f'<li>Ein iPad oder Mac für die ganze Gruppe, am Beamer oder großen Bildschirm, mit Ton.</li>'
         f'<li>Die Lektionen stehen in der <b>Schach-Grundschule</b>, 1. Klasse. Alle acht sind von Anfang an offen.</li>'
         f'<li><b>„Weiter“</b> geht zum nächsten Schritt, bei Minispielen erst, wenn die Aufgabe gelöst ist.</li>'
-        f'<li>Prolog und Aufwärm-Quiz lassen sich im Treffen „Überspringen“.</li></ul></div>'
+        f'<li>Der Prolog der App kann den Einstieg auf Seite 5 ersetzen. Prolog und Aufwärm-Quiz lassen sich '
+        f'„Überspringen“.</li></ul></div>'
         f'<div><h3>Gut zu wissen</h3><ul>'
         f'<li>Zu Hause zählen App und Rätselblatt im Schach-Pass gleich. Kein Kind braucht die App.</li>'
         f'<li>Die Kinder brauchen kein Konto. Es gibt keine Werbung und kein Tracking.</li>'
@@ -189,16 +190,16 @@ def sources_page(page, esc, url):
 
 
 def rewrite(key, pages, page, esc, C, url):
-    """Seiten eines Dokuments umbauen. Reihenfolge im Leitfaden: die App-Seite wandert von 5 nach 27."""
+    """Seiten eines Dokuments umbauen. Reihenfolge im Leitfaden: die App-Seite wandert von 5 nach 28."""
     if key == "leitfaden":
-        assert len(pages) == 28
+        assert len(pages) == 29
         pages = list(pages)
-        toc_old = [("Die App im Treffen", 5)] + [(f"Treffen {m['n']}: {m['short']}", 6 + 3 * i)
+        toc_old = [("Die App im Treffen", 5), (C.PROLOG["title"], 6)] + [(f"Treffen {m['n']}: {m['short']}", 7 + 3 * i)
                                                  for i, m in enumerate(C.MEETINGS)] + \
-                  [("Häufige Situationen", 24), ("Beobachtungsbogen", 25), ("Lösungen der Rätselblätter", 26),
-                   ("Wer Lust hat, macht weiter", 27), ("Gut zu wissen für Schulen", 28)]
+                  [("Häufige Situationen", 25), ("Beobachtungsbogen", 26), ("Lösungen der Rätselblätter", 27),
+                   ("Wer Lust hat, macht weiter", 28), ("Gut zu wissen für Schulen", 29)]
         toc_new = [(t, p - 1) for t, p in toc_old[1:-1]] + [("Wer möchte: eine App dazu", APP_PAGE),
-                                                            ("Quellen und Hinweise", 28)]
+                                                            ("Quellen und Hinweise", 29)]
         def toc(items):
             return "".join(f"<li>{esc(t)} <span>· Seite {p}</span></li>" for t, p in items)
         pages[0] = edit(pages[0], [
@@ -217,8 +218,9 @@ def rewrite(key, pages, page, esc, C, url):
              "<li>Seite 4 lesen und jede Figur einmal selbst am Brett ziehen. Mehr Vorwissen brauchen Sie nicht.</li>", 1),
             ("<li>Die Lektion des Tages in der App öffnen, Ton prüfen.</li>",
              "<li>„Neues“ einmal selbst am Vorführbrett zeigen.</li>", 1)], "Vorbereitung")
+        pages[5] = edit(pages[5], [(f'<p class="small"><b>Mit der App:</b> {esc(C.PROLOG["app"])}</p>', "", 1)], "Prolog")
         for i, m in enumerate(C.MEETINGS):
-            a, b = 5 + 3 * i, 6 + 3 * i
+            a, b = 6 + 3 * i, 7 + 3 * i
             pages[a] = edit(pages[a], [
                 (f'<li><b>App:</b> Lektion {esc(m["app"])}. {esc(m["app_plan"])}</li>',
                  f'<li><b>App (freiwillig):</b> siehe Seite {APP_PAGE}.</li>', 1)], f"Treffen {m['n']}")
@@ -226,12 +228,12 @@ def rewrite(key, pages, page, esc, C, url):
                 (f'<p><b>Mit der App:</b> {esc(m["home_app"])}.<br><b>Ohne App:</b> {esc(m["home_paper"])}.</p>',
                  f'<p>{esc(m["home_paper"])}.</p><p class="small">Wer die App hat: {esc(m["home_app"])}.</p>', 1)],
                 f"Treffen {m['n']}, zweite Seite")
-        body, label, full = pages[26]
+        body, label, full = pages[27]
         body, n = re.subn(r'<p class="small"><b>In der App:</b> .*?</p>', "", body)
         assert n == len(C.IDEAS), f"Ideen: {n} App-Zeilen"
         ideas = (body, label, full)
-        pages = pages[:4] + pages[5:26] + [ideas, app_page(pages, page, esc, C), sources_page(page, esc, url)]
-        assert len(pages) == 28
+        pages = pages[:4] + pages[5:27] + [ideas, app_page(pages, page, esc, C), sources_page(page, esc, url)]
+        assert len(pages) == 29
         return pages
     if key == "kopiervorlagen":
         out, cards = [], 0

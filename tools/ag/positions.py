@@ -92,6 +92,9 @@ def german(san):
 # key: (fen, marks). fen ohne Zugrecht = Minispiel/Bild ohne Könige.
 
 P = {
+    # Prolog (vor Treffen 1): Grundstellung und das Mattbild aus dem Prolog der App
+    "prolog-start": ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", {}),
+    "prolog-matt": ("R6k/8/6K1/8/8/8/8/8 b - - 0 1", dict(crosses=["g7", "g8", "h7"])),
     # Treffen 1 – Turm und Läufer
     "t1-aufgabe": ("3r4/8/p2n4/8/6b1/8/3R4/5B2", {}),
     "t1-aufgabe-loesung": ("3r4/8/p2n4/8/6b1/8/3R4/5B2", dict(rings=["d6", "a6"])),
@@ -194,6 +197,15 @@ def check(problems=None, use_stockfish=True):
         if not cond:
             problems.append(text)
 
+    # Prolog: Grundstellung mit 16 Figuren je Seite; Bild B ist matt, der Turm gibt Schach, die Kreuze sind genau
+    # die Felder neben dem König, und jedes davon greift Weiß an
+    b = board(P["prolog-start"][0])
+    expect(b == chess.Board() and all(chess.popcount(b.occupied_co[c]) == 16 for c in chess.COLORS), "Prolog A")
+    b = board(P["prolog-matt"][0])
+    king = b.king(chess.BLACK)
+    expect(b.is_checkmate() and names(b.checkers()) == ["a8"], "Prolog B kein Matt durch den Turm")
+    expect(names(b.attacks(king)) == P["prolog-matt"][1]["crosses"], "Prolog B: Kreuze falsch")
+    expect(all(b.attackers(chess.WHITE, s) for s in b.attacks(king)), "Prolog B: Fluchtfeld frei")
     # Treffen 1
     b = board(P["t1-aufgabe"][0])
     expect(captures(b, "d2") == ["d6"], f"t1 Turm schlägt {captures(b, 'd2')}")

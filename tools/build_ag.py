@@ -177,8 +177,15 @@ def web_board(key):
     return f"/assets/schach-ag/ag-{key}.webp"
 
 
+ALT = {"prolog-start": "Grundstellung: Weiß unten, Schwarz oben, jede Seite mit 16 Figuren.",
+       "prolog-matt": "Weiß: König g6, Turm a8. Schwarz: König h8. Schwarz ist matt, die Felder g7, g8 und h7 sind mit "
+                      "Kreuzen markiert."}
+
+
 def describe(key):
     """Alt text: pieces per side, then the marks."""
+    if key in ALT:
+        return ALT[key]
     fen, marks = marks_for(key)
     b = positions.board(fen)
     parts = []
@@ -363,6 +370,13 @@ LEITFADEN_CSS = """
 .solution-dia.two .dia-row figure { flex: 0 0 30mm; max-width: 30mm; }
 .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 5mm; margin-bottom: 2mm; }
 .rules-grid figure p { font-size: 8.8pt; margin-top: 1mm; }
+.prolog-dia { display: grid; grid-template-columns: 51mm 51mm; justify-content: center; gap: 14mm; margin: 1.5mm 0 1.5mm; }
+.prolog-steps td.min { width: 5mm; } .prolog-steps td.say { width: 43%; }
+.team { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5mm; margin-bottom: 3mm; }
+.team div { text-align: center; font-size: 8.8pt; line-height: 1.3; border: 0.35mm solid #d6c7a6; border-radius: 2.5mm;
+            padding: 1.5mm; }
+.team img { width: 11mm; display: block; margin: 0 auto 0.5mm; }
+.team i { display: block; color: #334155; margin-top: 0.5mm; }
 .observe td, .observe th { border: 0.3mm solid #cbbf9f; height: 8.6mm; }
 .observe th { height: auto; font-size: 7.5pt; text-transform: none; letter-spacing: 0; color: #0f172a; }
 .observe td:first-child { width: 48mm; }
@@ -390,6 +404,26 @@ def overview_table():
         f"<td>{esc(m['game']['name'])}</td><td>{esc(m['motto'][0])}</td></tr>" for m in C.MEETINGS)
     return (f'<table class="meetings"><tr><th>Nr.</th><th>Thema</th><th>App im Treffen</th><th>Spielen</th>'
             f'<th>Merksatz</th></tr>{rows}</table>')
+
+
+def prolog_page():
+    p = C.PROLOG
+    assert sum(count for _, _, count, _ in p["team"]) == 16
+    dias = "".join(f"<figure>{diagram(k)}<figcaption>{esc(cap)}</figcaption></figure>" for k, cap in p["boards"])
+    steps = "".join(f'<tr><td class="min">{i}</td><td><b>{esc(part)}</b><br>{esc(do)}</td><td class="say">{esc(say)}</td>'
+                    f'</tr>' for i, (part, do, say) in enumerate(p["steps"], start=1))
+    team = "".join(f'<div><img src="{piece_icon(PIECE_TYPES[k])}" alt=""><b>{count} × {esc(name)}</b><i>„{esc(line)}“</i>'
+                   f'</div>' for k, name, count, line in p["team"])
+    questions = "".join(f"<li>{esc(q)} <span class='small'>({esc(a)})</span></li>" for q, a in p["questions"])
+    asks = "".join(f"<p><b>{esc(q)}</b> {esc(a)}</p>" for q, a in p["asks"])
+    return page(
+        f'<div class="head"><div><div class="kicker">Zum Start von Treffen 1 · etwa 4 Minuten</div>'
+        f'<h2>{esc(p["title"])}</h2></div></div><p>{esc(p["intro"])}</p><div class="prolog-dia">{dias}</div>'
+        f'<table class="prolog-steps"><tr><th></th><th>Was Sie tun</th><th>Was Sie sagen können</th></tr>{steps}</table>'
+        f'<h3>Das Team: Sätze zum Vorlesen</h3><div class="team">{team}</div>'
+        f'<div class="cols"><div class="box"><h3>Drei Fragen zum Schluss</h3><ol>{questions}</ol></div>'
+        f'<div class="box"><h3>Wenn ein Kind fragt</h3>{asks}</div></div>'
+        f'<p class="small">{esc(p["later"])}</p><p class="small"><b>Mit der App:</b> {esc(p["app"])}</p>', None)
 
 
 def meeting_pages(m):
@@ -472,10 +506,10 @@ def leitfaden():
     pages = []
     coach = image_uri(ROOT / "assets" / "coach-vogel-freigestellt-preview.webp")
     toc_items = [("Der Kurs auf einer Seite", 2), ("Vorbereitung", 3), ("Schnellstart: alle Regeln", 4),
-                 ("Die App im Treffen", 5)] + [(f"Treffen {m['n']}: {m['short']}", 6 + 3 * i)
+                 ("Die App im Treffen", 5), (C.PROLOG["title"], 6)] + [(f"Treffen {m['n']}: {m['short']}", 7 + 3 * i)
                                                for i, m in enumerate(C.MEETINGS)] + \
-                [("Häufige Situationen", 24), ("Beobachtungsbogen", 25), ("Lösungen der Rätselblätter", 26),
-                 ("Wer Lust hat, macht weiter", 27), ("Gut zu wissen für Schulen", 28)]
+                [("Häufige Situationen", 25), ("Beobachtungsbogen", 26), ("Lösungen der Rätselblätter", 27),
+                 ("Wer Lust hat, macht weiter", 28), ("Gut zu wissen für Schulen", 29)]
     toc = "".join(f"<li>{esc(t)} <span>· Seite {p}</span></li>" for t, p in toc_items)
     pages.append(page(
         f'<div class="kicker">ChessLeo Academy · Leitfaden für die Lehrkraft</div>'
@@ -503,7 +537,7 @@ def leitfaden():
         f'</ul><p>Die <b>Rätsel-Runde</b> hat acht Rätsel von leicht bis knifflig. Niemand muss alle schaffen, aber '
         f'kein Paar wartet auf die nächste Aufgabe. Das <b>Spielen fällt nie weg</b>. Wird es knapp, geht die '
         f'Rätsel-Runde mit nach Hause. Bei einer Doppelstunde: zwei Treffen hintereinander, dazwischen 5 Minuten '
-        f'Pause. Treffen 6 hat einen eigenen Ablauf.</p>'
+        f'Pause. Treffen 1 beginnt mit dem Prolog „Was ist Schach?“, Treffen 6 hat einen eigenen Ablauf.</p>'
         f'<h3>Die sechs Treffen</h3>{overview_table()}'
         f'<h3>Warum diese Reihenfolge?</h3><p>Erst die Figuren, die gerade und schräg fahren (Turm, Läufer, Dame). Dann '
         f'der König mit Schach, Matt und Patt. Springer und Bauer kommen zum Schluss, weil sie besondere Regeln haben. '
@@ -551,6 +585,8 @@ def leitfaden():
     grid = "".join(f'<figure>{diagram(k)}<p><b>{esc(t)}</b> {esc(d)}</p></figure>' for k, t, d in piece_rules)
     pages.append(page(
         f'<div class="head"><h2>Schnellstart: alle Regeln auf einer Seite</h2></div>'
+        f'<p><b>Ziel:</b> Zwei spielen, Weiß gegen Schwarz, immer abwechselnd. Gewonnen hat, wer den König des '
+        f'anderen matt setzt.</p>'
         f'<p class="small">Grüne Punkte: Felder, auf die die Figur ziehen kann. Rote Kreise: was sie schlagen kann.</p>'
         f'<div class="rules-grid">{grid}</div>'
         f'<div class="cols"><div>'
@@ -584,8 +620,8 @@ def leitfaden():
         f'<li><b>„Weiter“</b> beendet den Satz von Coach Vogel und geht zum nächsten Schritt. Bei Minispielen geht '
         f'„Weiter“ erst, wenn die Aufgabe gelöst ist.</li>'
         f'<li>Auf einem neuen Gerät startet beim Öffnen der Schach-Grundschule zuerst der <b>Prolog „Was ist '
-        f'Schach?“</b> (knapp 3 Minuten). Im Treffen tippen Sie besser auf „Überspringen“, dann kommt er nicht '
-        f'wieder. Die Kinder sehen ihn zu Hause als Erstes.</li>'
+        f'Schach?“</b> (knapp 3 Minuten). In Treffen 1 kann er den Einstieg am Brett ersetzen (Seite 6). Sonst tippen '
+        f'Sie auf „Überspringen“.</li>'
         f'<li>Erscheint vor einer Lektion ein <b>Aufwärm-Quiz</b>, lösen Sie es gemeinsam oder tippen auf '
         f'„Überspringen“.</li>'
         f'<li>Halten Sie an, wann Sie wollen. Fragen Sie: „Was hat Coach Vogel gerade gesagt?“</li>'
@@ -604,6 +640,7 @@ def leitfaden():
         f'{app_rows}</table><p class="small">Die Zeiten gelten für den Klassenraum: Die App wurde einmal ganz durchgespielt und gemessen, dazu kommen ein bis zwei Minuten für Erklären, Ruhe und den Weg der Kinder nach vorn. Je nach Stimme auf dem Gerät kann es etwas mehr oder weniger sein. Spielen Sie die Lektion einmal vorher durch.</p>',
         None))
 
+    pages.append(prolog_page())
     for m in C.MEETINGS:
         pages.extend(meeting_pages(m))
 
@@ -1082,7 +1119,7 @@ def main():
     rule_boards()
 
     page_counts = {"leitfaden": len(leitfaden()), "kopiervorlagen": len(kopiervorlagen()), "copy_pages": copy_pages}
-    assert page_counts["leitfaden"] == 28, "Inhaltsverzeichnis des Leitfadens anpassen"
+    assert page_counts["leitfaden"] == 29, "Inhaltsverzeichnis des Leitfadens anpassen"
     page_html = page_template.render(C, web_board, describe, esc, page_counts)
     texts = [("Seite", page_html)]
     docs = []

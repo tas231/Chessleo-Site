@@ -9,6 +9,7 @@ Lektions- und Spielnamen genau wie in der App (AcademyHomeView.swift, MiniGamesH
 """
 
 GOALS = [
+    "erklären, worum es beim Schach geht und wann man gewonnen hat,",
     "das Brett richtig hinlegen und die Figuren allein aufstellen,",
     "mit allen Figuren richtig ziehen und schlagen,",
     "ein Schach erkennen und den König retten,",
@@ -43,6 +44,53 @@ LESSONS = {
     8: "8. Die Rochade",
 }
 
+# --- Prolog: eigene Seite vor Treffen 1 (Nutzer, 28.12.2026) ----------------------------------------------------
+# Aufbau und Figurensätze wie der Prolog der App (ChessPrologContent.swift). steps: (Teil, was Sie tun, was Sie sagen)
+
+PROLOG = dict(
+    title="Prolog: Was ist Schach?",
+    intro="So beginnt das erste Treffen: Die Kinder erfahren, worum es geht, bevor sie die erste Figur ziehen. Stellen "
+          "Sie vorher auf dem Vorführbrett alle Figuren auf (Bild A). Für Bild B brauchen Sie nur drei Figuren.",
+    boards=[("prolog-start", "A: So beginnt jede Partie"), ("prolog-matt", "B: Schachmatt, Weiß hat gewonnen")],
+    steps=[
+        ("Zwei Königreiche",
+         "Bild A zeigen. Ein Kind zeigt auf das weiße Königreich, ein anderes auf das schwarze.",
+         "„Schach ist ein Spiel für zwei: Weiß gegen Schwarz. Ihr zieht immer abwechselnd. Weiß fängt an.“"),
+        ("Das Team",
+         "Die sechs verschiedenen Figuren nacheinander hochhalten und ihren Satz vorlesen (unten). Die Kinder "
+         "sprechen die Namen nach.",
+         "„Jeder hat 16 Figuren. Es gibt sechs verschiedene, und jede zieht anders.“"),
+        ("Das Ziel",
+         "Bild B aufbauen. Mit dem Finger vom Turm zum schwarzen König fahren: Der Turm greift ihn an. Dann auf jedes "
+         "Kreuz zeigen und fragen: Kann er dorthin? Nein, auch dort wird er angegriffen.",
+         "„Gewonnen hat, wer den König des anderen angreift, sodass er nicht mehr entkommen kann. Das heißt Schachmatt. "
+         "Alle Figuren schlagen müsst ihr dafür nicht.“"),
+        ("Jetzt seid ihr dran",
+         "Die drei Fragen stellen (unten). Dann geht es mit „Neues“ weiter.",
+         "„Heute lernt ihr zwei Figuren kennen: den Turm und den Läufer. Nach sechs Treffen spielt ihr eine ganze "
+         "Partie.“"),
+    ],
+    team=[
+        ("king", "König", 1, "Ich bin die wichtigste Figur. Beschütze mich gut!"),
+        ("queen", "Dame", 1, "Ich bin die stärkste Figur im Team!"),
+        ("rook", "Turm", 2, "Ich sehe aus wie eine Burg."),
+        ("bishop", "Läufer", 2, "Ich flitze gern schräg."),
+        ("knight", "Springer", 2, "Ich bin ein Pferd und hüpfe über andere Figuren!"),
+        ("pawn", "Bauer", 8, "Wir sind viele und sehr mutig!"),
+    ],
+    questions=[
+        ("Wie viele spielen mit?", "Zwei, Weiß und Schwarz."),
+        ("Wer macht den ersten Zug?", "Weiß."),
+        ("Wann hat man gewonnen?", "Wenn der König des anderen angegriffen ist und nicht mehr entkommen kann: Schachmatt."),
+    ],
+    asks=[
+        ("„Wird der König geschlagen?“", "Nein. Bei Schachmatt ist die Partie vorbei, er bleibt auf dem Brett."),
+        ("„Gewinnt immer jemand?“", "Nein, eine Partie kann auch unentschieden enden. Mehr dazu in Treffen 3."),
+    ],
+    later="Die Kinder müssen sich noch nichts merken außer dem Ziel. Matt üben sie in Treffen 3, das Aufstellen in Treffen 5.",
+    app="Der Prolog „Start hier: Was ist Schach?“ kann diesen Einstieg ersetzen, mit Erklären etwa 4 Minuten.",
+)
+
 # --- Die sechs Treffen -----------------------------------------------------------------------------------------
 # steps: (Minuten, Phase, was Sie tun, was Sie sagen können)
 
@@ -52,7 +100,7 @@ MEETINGS = [
         title="Brett, Turm und Läufer",
         short="Brett, Turm, Läufer",
         piece="rook",
-        goal="Das Brett liegt richtig. Turm und Läufer ziehen und schlagen richtig: Keiner springt über andere "
+        goal="Die Kinder wissen, wann man gewonnen hat. Das Brett liegt richtig. Turm und Läufer ziehen und schlagen richtig: Keiner springt über andere "
              "Figuren, und eigene Figuren schlägt man nicht.",
         motto=["Rechts unten ist ein helles Feld.", "Der Turm fährt gerade, der Läufer fährt schräg. Keiner springt."],
         material="ein weißer und ein schwarzer Turm, ein weißer und ein schwarzer Läufer, zehn Spielsteine "
@@ -62,26 +110,28 @@ MEETINGS = [
         app_plan="Brett: Schritt 1 („Das 64-Felder-Königreich“) und Schritt 4 („Weiß unten rechts!“), die Schritte "
                  "2 und 3 mit „Weiter“ überspringen. Turm: Schritte 1 und 2. Läufer: Schritt 1, dann die Schritte 2 und 3 "
                  "überspringen, dann Schritt 4 „Sternenjagd“: Ein Kind kommt nach vorn und sammelt mit dem Läufer "
-                 "vier Sterne ein. Schritt 5 ist für zu Hause. Zusammen etwa 4 bis 5 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist Schach?“: Tippen Sie auf "
-                 "„Überspringen“, sonst wird die Zeit knapp. Die Kinder sehen ihn zu Hause.",
+                 "vier Sterne ein. Schritt 5 ist für zu Hause. Zusammen etwa 4 bis 5 Minuten. Auf einem neuen Gerät kommt vorher der Prolog „Was ist "
+                 "Schach?“: Er kann den Einstieg am Brett ersetzen, sonst tippen Sie auf „Überspringen“.",
         steps=[
-            ("0–5", "Ankommen",
-             "Begrüßen, die drei AG-Regeln an die Tafel. Fragen, wer schon eine Schachfigur kennt. Kinder, die schon "
-             "spielen, werden Ihre Helfer.",
-             "„Schach spielen zwei. Heute lernt ihr die ersten zwei Figuren, und dann spielt ihr gleich mit ihnen.“"),
-            ("5–15", "Neues",
+            ("0–4", "Ankommen",
+             "Begrüßen, die drei AG-Regeln an die Tafel. Kinder, die schon spielen, werden Ihre Helfer.",
+             "„Wer hat schon einmal Schach gespielt oder zugeschaut?“"),
+            ("4–8", "Prolog",
+             "„Was ist Schach?“ zeigen (steht direkt vor diesem Treffen): zwei Königreiche, das Team, das Ziel.",
+             "„Gewonnen hat, wer den König des anderen schachmatt setzt.“"),
+            ("8–17", "Neues",
              "App am Beamer (Plan oben). Danach am Brett: Brett so drehen, dass rechts unten ein helles Feld liegt. "
              "Den Turm zeigen: gerade, so weit er will. Dann den Läufer auf ein helles Feld stellen: Ein Kind "
              "fährt mit dem Finger eine Schräge entlang, ein zweites Kind eine andere. Fragen: Welche Farbe haben "
              "alle Felder? Merksatz an die Tafel.",
              "„Fahrt mit dem Finger Feld für Feld. Steht etwas im Weg, ist dort Schluss. Steht dort ein Gegner, "
              "darf man ihn schlagen.“"),
-            ("15–23", "Rätseln",
+            ("17–24", "Rätseln",
              "Bild A (Turm-Felder) zu zweit am Brett nachstellen oder auf dem Blatt anmalen. Bild B (Läufer-Felder) "
              "am Vorführbrett: Die Paare legen auf jedes Feld, das der Läufer erreicht, einen Spielstein. Gemeinsam "
              "auflösen. Dann Rätsel-Runde 1 zu zweit, jedes Paar in seinem Tempo.",
              "„Welche Felder erreicht der Turm? Und der Läufer: Welche Farbe haben alle seine Felder?“"),
-            ("23–40", "Spielen",
+            ("24–40", "Spielen",
              "Sammel-Duell erklären (Spielkarte), vormachen, spielen lassen. Sind alle Steine weg oder 7 Minuten um: zählen, dann Farben tauschen. "
              "Herumgehen und auf Springen über Figuren achten.",
              "„Wer auf einem Stein landet, nimmt ihn. Wer am Ende mehr Steine hat, gewinnt.“"),
@@ -119,9 +169,9 @@ MEETINGS = [
         ],
         fast="Die Rätsel-Runde 1 bis zum Knobelstern. Dann einen eigenen Schleichweg für das Nachbarpaar erfinden.",
         stuck="Mit nur einer Figur spielen: erst nur Türme, in der zweiten Runde nur Läufer.",
-        done="Das Kind legt das Brett richtig hin und zieht Turm und Läufer, ohne zu springen.",
+        done="Das Kind weiß, wann man gewonnen hat, legt das Brett richtig hin und zieht Turm und Läufer, ohne zu springen.",
         home_app="Lektion 2 „Der Turm“ oder 3 „Der Läufer“, dazu ein Spiel aus der Arena: Turm-Münzrausch oder "
-                 "Läufer-Labyrinth. Wer die App neu hat, beginnt mit dem Prolog „Start hier: Was ist Schach?“",
+                 "Läufer-Labyrinth. Wer die App neu hat, beginnt mit „Start hier: Was ist Schach?“",
         home_paper="Rätselblatt 1 und offene Rätsel",
         tight="Brett-Lektion nur Schritt 4, ohne Sternenjagd. Bild B gemeinsam am Vorführbrett.",
     ),
@@ -858,7 +908,7 @@ RAETSEL_RUNDEN = {
 }
 
 PASS_STATIONS = [
-    (1, "rook", "Brett, Turm, Läufer", ["Ich lege das Brett richtig hin.", "Turm und Läufer ziehen bei mir richtig."]),
+    (1, "rook", "Brett, Turm, Läufer", ["Ich weiß, wann man gewonnen hat.", "Ich lege das Brett richtig hin.", "Turm und Läufer ziehen bei mir richtig."]),
     (2, "queen", "Dame", ["Ich kenne die Werte der Figuren.", "Ich schaue vor dem Schlagen, wer zurückschlägt."]),
     (3, "king", "König", ["Ich erkenne ein Schach.", "Ich kenne Opa Theos drei Notausgänge."]),
     (4, "knight", "Springer", ["Mein Springer hüpft im L.", "Ich finde seine acht Felder in der Mitte."]),

@@ -116,6 +116,7 @@ HEAD = """<!DOCTYPE html>
     .boards img { display: block; width: 100%; height: auto; border-radius: 0.3rem; }
     .boards figure { margin: 0; }
     .boards figcaption { text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .prolog-boards { grid-template-columns: 1fr 1fr; max-width: 520px; gap: 1rem; margin: 0.6rem 0; }
     details.solution { margin-top: 0.4rem; }
     details.solution summary { cursor: pointer; color: var(--gold); font-weight: 700; }
     details.solution p { padding-left: 0.75rem; border-left: 2px solid var(--gold); }
@@ -258,7 +259,8 @@ def render(C, web_board, describe, esc, counts):
     <ul>{routine}</ul>
     <p>Die Rätsel-Runde hat acht Rätsel von leicht bis knifflig. Niemand muss alle schaffen, aber kein Paar wartet auf
     die nächste Aufgabe. Das Spielen fällt nie weg. Wird es knapp, geht die Rätsel-Runde mit nach Hause. Bei einer
-    Doppelstunde laufen zwei Treffen hintereinander. Treffen 6 hat einen eigenen Ablauf.</p>
+    Doppelstunde laufen zwei Treffen hintereinander. Treffen 1 beginnt mit dem Prolog „Was ist
+    Schach?“, Treffen 6 hat einen eigenen Ablauf.</p>
     <p><strong>Sie brauchen:</strong> ein Schachspiel für je zwei Kinder, zehn Spielsteine je Brett (Knöpfe, Münzen
     oder Muggelsteine) und die Kopien. Wer mag, nimmt ein iPad oder einen Mac mit ChessLeo Academy am Beamer dazu.</p>
 """)
@@ -279,6 +281,7 @@ def render(C, web_board, describe, esc, counts):
     Lösungen der Rätsel-Runde.</p>
 """)
 
+    add(prolog(C.PROLOG, web_board, describe, esc))
     for m in C.MEETINGS:
         add(meeting(m, web_board, describe, esc, C.RAETSEL_RUNDEN[m["n"]], counts["copy_pages"](m["n"])))
 
@@ -356,6 +359,34 @@ def figure(key, web_board, describe, esc, caption=""):
     cap = f"<figcaption>{esc(caption)}</figcaption>" if caption else ""
     return (f'<figure><img src="{web_board(key)}" width="560" height="560" alt="{esc(describe(key))}" '
             f'loading="lazy">{cap}</figure>')
+
+
+def prolog(p, web_board, describe, esc):
+    boards = "".join(figure(k, web_board, describe, esc, cap) for k, cap in p["boards"])
+    steps = "".join(f'<tr><td class="n">{i}</td><td><strong>{esc(part)}:</strong> {esc(do)}</td>'
+                    f'<td class="say">{esc(say)}</td></tr>' for i, (part, do, say) in enumerate(p["steps"], start=1))
+    team = "".join(f"<li><strong>{count} × {esc(name)}:</strong> „{esc(line)}“</li>" for _, name, count, line in p["team"])
+    questions = "".join(f"<li>{esc(q)} <em>({esc(a)})</em></li>" for q, a in p["questions"])
+    asks = "".join(f"<li><strong>{esc(q)}</strong> {esc(a)}</li>" for q, a in p["asks"])
+    return f"""
+    <details class="meeting" id="prolog">
+      <summary><span class="nr">★</span><span><span class="t">{esc(p["title"])}</span><br><span class="g">Zum Start von Treffen 1 · etwa 4 Minuten</span></span></summary>
+      <div class="meeting-body">
+        <p>{esc(p["intro"])}</p>
+        <div class="boards prolog-boards">{boards}</div>
+        <table class="steps-table"><thead><tr><th></th><th>Was Sie tun</th><th>Was Sie sagen können</th></tr></thead>
+        <tbody>{steps}</tbody></table>
+        <h4>Das Team: Sätze zum Vorlesen</h4>
+        <ul>{team}</ul>
+        <h4>Drei Fragen zum Schluss</h4>
+        <ol>{questions}</ol>
+        <h4>Wenn ein Kind fragt</h4>
+        <ul>{asks}</ul>
+        <p>{esc(p["later"])}</p>
+        <p><strong>Mit der App:</strong> {esc(p["app"])}</p>
+      </div>
+    </details>
+"""
 
 
 def meeting(m, web_board, describe, esc, rr, copy_pages):
