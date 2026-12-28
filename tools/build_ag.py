@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die Schach-AG für die Grundschule (Plan: docs/SCHACH_AG_PLAN.md im App-Repo).
 
-  ../ChessLeo/venv/bin/python -I tools/build_ag.py [--page-only | --only schulantrag]
+  ../ChessLeo/venv/bin/python -I tools/build_ag.py [--page-only | --only schulantrag | --eduki]
 
 Schreibt
   downloads/chessleo-schach-ag-leitfaden.pdf        Leitfaden für die Lehrkraft (6 Treffen à 45 Minuten)
@@ -10,7 +10,8 @@ Schreibt
   downloads/chessleo-schul-ipads-app-antrag.pdf     Infoblatt mit den Angaben für den App-Antrag beim Schulträger
   assets/schach-ag/*.webp                           Brettbilder und Vorschaubilder für die Seite
   schach-ag-grundschule.html                        die Seite selbst (aus denselben Texten)
-Zwischendateien liegen in _build/ag (nicht im Git).
+Zwischendateien liegen in _build/ag (nicht im Git). --eduki baut nur die Fassung für eduki.com (tools/ag/eduki.py)
+nach _build/ag/eduki und lässt Seite und Downloads unberührt.
 
 Vor dem Bauen: alle Stellungen prüfen (tools/ag/positions.py, python-chess + Stockfish). Nach dem Bauen: kein Text
 läuft über den Seitenrand (Chrome misst jede Seite), und kein gesperrter fremder Name steht im Text (BLOCKLIST).
@@ -34,6 +35,7 @@ sys.path.insert(0, str(ROOT / "tools" / "ag"))
 import boards  # noqa: E402
 import build_ratgeber as rg  # noqa: E402
 import content as C  # noqa: E402
+import eduki  # noqa: E402
 import page_template  # noqa: E402
 import positions  # noqa: E402
 
@@ -318,14 +320,15 @@ def page(inner, footer_label, full=False):
             f'{{FOOTER}}</section>', footer_label, full)
 
 
-def assemble(title, css, pages, label, qr_url):
+def assemble(title, css, pages, label, qr_url, licence=None):
+    """licence: eigener Nutzungssatz in der Fußzeile (eduki-Fassung), sonst der Satz der Website."""
     qr = rg.qr_svg(qr_url)
     total = len(pages)
     out = []
     for i, (body, footer_label, full) in enumerate(pages, start=1):
         foot = "" if full else (
             f'<div class="footer">{qr}<div><div class="site">chessleo.de</div>'
-            f'<div class="small">{footer_label or label} von ChessLeo Academy · {rg.LICENCE} · {STAND}</div></div>'
+            f'<div class="small">{footer_label or label} von ChessLeo Academy · {licence or rg.LICENCE} · {STAND}</div></div>'
             f'<div class="pageno">Seite {i} von {total}</div></div>')
         out.append(body.replace("{FOOTER}", foot))
     script = ("<script>window.addEventListener('load',function(){document.fonts.ready.then(function(){"
@@ -1006,8 +1009,48 @@ def previews(pdf, prefix, pages, width=700):
         img.save(WEB / f"{prefix}-seite-{p}.webp", quality=86)
 
 
+def build_eduki(draft=False):
+    problems = eduki.check_boards(chess)
+    if problems:
+        sys.exit("eduki, Stellungen fehlerhaft:\n" + "\n".join(problems))
+    eduki.adapt(C)
+    folder = BUILD / "eduki"
+    folder.mkdir(parents=True, exist_ok=True)
+    rule_boards()
+    kopien = kopiervorlagen()  # zuerst: legt die Seitenzahlen für den Leitfaden fest
+    docs = [("leitfaden", "Schach-AG: Leitfaden für die Lehrkraft", LEITFADEN_CSS, leitfaden(), "Schach-AG, Leitfaden",
+             "1-schach-ag-leitfaden.pdf"),
+            ("kopiervorlagen", "Schach-AG: Kopiervorlagen", KOPIEN_CSS, kopien, "Schach-AG, Kopiervorlagen",
+             "2-schach-ag-kopiervorlagen.pdf"),
+            ("elternbrief", "Schach-AG: Elternbrief", ELTERN_CSS, elternbrief(), "Schach-AG, Elternbrief",
+             "3-schach-ag-elternbrief.pdf")]
+    texts, built = [], []
+    for key, title, css, pages, label, pdf_name in docs:
+        pages = eduki.rewrite(key, pages, page, esc, C, URL)
+        doc = assemble(title, css, pages, label, URL if key == "leitfaden" else HOME_URL, licence=eduki.LICENCE)
+        out = folder / f"{key}.html"
+        out.write_text(doc, encoding="utf-8")
+        texts.append((key, doc))
+        built.append((out, folder / pdf_name))
+    hits = check_blocklist(texts) + eduki.check(texts)
+    if hits:
+        sys.exit("eduki, nicht erlaubt im Text:\n" + "\n".join(hits))
+    server = rg.serve()
+    try:
+        over = [line for out, _ in built for line in check_overflow(server, out)]
+        if over:
+            print("Text läuft über:\n" + "\n".join(over))
+            if not draft:
+                sys.exit(1)
+        for out, pdf in built:
+            rg.print_pdf(server, out, pdf)
+    finally:
+        server.shutdown()
+
+
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--eduki", action="store_true", help="only the version for eduki.com, into _build/ag/eduki")
     parser.add_argument("--page-only", action="store_true", help="only the web page and its pictures, no PDFs")
     parser.add_argument("--draft", action="store_true", help="print the PDFs even if text overflows (to look at it)")
     parser.add_argument("--only", choices=["leitfaden", "kopiervorlagen", "elternbrief", "schulantrag"],
@@ -1032,6 +1075,8 @@ def main():
     missing = [t[:60] for t in routes if "nicht schlagen" not in t]
     if len(routes) < 3 or missing:
         sys.exit(f"Schleichweg ohne „nicht schlagen“: {missing or routes}")
+    if args.eduki:
+        return build_eduki(args.draft)
     for folder in (BUILD, DOWNLOADS, WEB):
         folder.mkdir(parents=True, exist_ok=True)
     rule_boards()
