@@ -940,7 +940,7 @@ IDEAS = [
 
 # Seite und Leitfaden (26.12.2026): Der Deutsche Bildungsserver verlangt, dass KI-Inhalte kenntlich gemacht sind.
 TRANSPARENZ = ("Texte, Rätsel und Zeichnungen dieses Kurses sind mit Unterstützung von KI-Werkzeugen entstanden. Alle "
-               "Stellungen und Lösungen wurden mit Schachprogrammen nachgerechnet, die Inhalte hat Tobias Schudy geprüft.")
+               "Stellungen und Lösungen wurden mit Schachprogrammen nachgerechnet, die Inhalte wurden geprüft.")
 
 SCHOOL_FACTS = [
     ("Kauf", "Schulen können die App über den Apple School Manager kaufen, eine Lizenz je Gerät. Ab 20 Lizenzen "
