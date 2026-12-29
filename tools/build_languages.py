@@ -298,7 +298,7 @@ def build_page(source, i18n, lang, root_description):
     page = re.sub(r"[ \t]*<!-- DE-ONLY:BEGIN -->.*?<!-- DE-ONLY:END -->\n", "", page, flags=re.S)
     # Parts for other languages only (the English guide, the poster PDF of each language). In index.html they sit in a
     # comment, so the German page never shows them: "<!-- ONLY:en,fr" on its own line, the HTML, then "ONLY:END -->".
-    # The HTML must not contain "--" and is not translated.
+    # The HTML must not contain a comment of its own. Texts with a data-i18n key are translated below, others are not.
     page = re.sub(r"[ \t]*<!-- ONLY:([a-z,-]+)\n(.*?)\n[ \t]*ONLY:END -->\n",
                   lambda m: m.group(2) + "\n" if lang in m.group(1).split(",") else "", page, flags=re.S)
     if "ONLY:" in page.replace("DE-ONLY", ""):
