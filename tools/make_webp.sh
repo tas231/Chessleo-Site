@@ -38,4 +38,8 @@ cwebp -quiet -q 85 -m 6 -resize 330 0 app-icon.png -o app-icon-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 universal-family-banner.jpg -o universal-family-banner-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 chessleo-key-visual.jpg -o chessleo-key-visual-preview.webp
 
+# Overview on the German start page: the team at the board (up to 1180 px wide) and five kings from the piece sets.
+cwebp -quiet -q 80 -m 6 -resize 1800 0 chessleo-key-visual.jpg -o ueberblick-team.webp
+cwebp -quiet -q 84 -m 6 -alpha_q 90 ueberblick-koenige.png -o ueberblick-koenige.webp
+
 echo "WebP images rebuilt."
