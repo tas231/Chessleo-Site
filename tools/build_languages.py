@@ -9,7 +9,7 @@ table in its script). This script writes
 with the text already in that language (search engines see real text, not a JavaScript switch),
 their own title, description, canonical link and Open Graph tags, and it fills the
 SEO-LANG block (hreflang links, og:locale, JSON-LD) on every page, the German one included.
-It also writes sitemap.xml.
+It also writes sitemap.xml, each address with the day its file last changed (from git).
 
   python3 tools/build_languages.py          build
   python3 tools/build_languages.py --check  exit 1 if a generated file is out of date
@@ -19,7 +19,9 @@ A GitHub Action runs it after every push to main, so forgetting it only costs a 
 import html
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -346,12 +348,31 @@ def build_page(source, i18n, lang, root_description):
     return page, count
 
 
-def sitemap():
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def last_change(url, changed):
+    """The day the page behind this address last changed, for <lastmod>. Google only trusts the value while it is true,
+    so it comes from git: today for a file with uncommitted changes, else the day of its last commit."""
+    path = url.removeprefix(SITE).lstrip("/")
+    if not path or path.endswith("/"):
+        path += "index.html"
+    if path in changed or git("status", "--porcelain", "--", path):
+        return date.today().isoformat()
+    return git("log", "-1", "--format=%as", "--", path)
+
+
+def sitemap(changed):
+    """`changed`: files this run rewrites, relative to the repository."""
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        sys.exit("sitemap.xml needs the full git history for <lastmod> (GitHub Action: fetch-depth: 0)")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
         lines.append("  <url>")
         lines.append(f"    <loc>{page_url(lang)}</loc>")
+        lines.append(f"    <lastmod>{last_change(page_url(lang), changed)}</lastmod>")
         for other in LANGS:
             lines.append(f'    <xhtml:link rel="alternate" hreflang="{HTML_LANG[other]}" href="{page_url(other)}"/>')
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("en")}"/>')
@@ -360,6 +381,7 @@ def sitemap():
     for url in PRESS_URLS.values():
         lines.append("  <url>")
         lines.append(f"    <loc>{url}</loc>")
+        lines.append(f"    <lastmod>{last_change(url, changed)}</lastmod>")
         for other, other_url in PRESS_URLS.items():
             lines.append(f'    <xhtml:link rel="alternate" hreflang="{other}" href="{other_url}"/>')
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{PRESS_URLS["en"]}"/>')
@@ -368,13 +390,15 @@ def sitemap():
     for de, en in GUIDE_PAIRS:
         for url in (de, en):
             lines += ["  <url>", f"    <loc>{SITE}{url}</loc>",
+                      f"    <lastmod>{last_change(url, changed)}</lastmod>",
                       f'    <xhtml:link rel="alternate" hreflang="de" href="{SITE}{de}"/>',
                       f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/>',
                       f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{en}"/>',
                       "  </url>"]
     # German only.
     for url in GERMAN_ONLY_URLS:
-        lines += ["  <url>", f"    <loc>{url}</loc>", "  </url>"]
+        lines += ["  <url>", f"    <loc>{url}</loc>",
+                  f"    <lastmod>{last_change(url, changed)}</lastmod>", "  </url>"]
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -392,7 +416,9 @@ def main():
         page, count = build_page(outputs[source_path], i18n, lang, root_description)
         outputs[ROOT / lang / "index.html"] = page
         print(f"{lang}: {count} translated text blocks")
-    outputs[ROOT / "sitemap.xml"] = sitemap()
+    changed = {path.relative_to(ROOT).as_posix() for path, content in outputs.items()
+               if not path.exists() or path.read_text(encoding="utf-8") != content}
+    outputs[ROOT / "sitemap.xml"] = sitemap(changed)
 
     stale = []
     for path, content in outputs.items():

@@ -12,6 +12,8 @@ on:
       - presse.html
       - en/press.html
       - schach-ag-grundschule.html
+      - ratgeber/**
+      - en/guide/**
 
 permissions:
   contents: write
@@ -25,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # build_languages.py takes <lastmod> in sitemap.xml from the git history
       - name: Build language pages
         run: python3 tools/build_languages.py
       - name: Commit generated files if they changed

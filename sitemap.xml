@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chessleo.de/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -13,6 +14,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/en/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -24,6 +26,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/es/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -35,6 +38,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/fr/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -46,6 +50,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/tr/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -57,6 +62,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/zh/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -68,6 +74,7 @@
   </url>
   <url>
     <loc>https://chessleo.de/zh-hant/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://chessleo.de/es/"/>
@@ -79,92 +86,108 @@
   </url>
   <url>
     <loc>https://chessleo.de/presse.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/presse.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/press.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/press.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/press.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/presse.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/press.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/press.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/</loc>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/chess-rules-for-kids.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachregeln-einfach-erklaert.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-rules-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schach-lernen-ab-welchem-alter.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/what-age-can-kids-learn-chess.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/good-chess-app-for-kids.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/gute-schach-app-fuer-kinder.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/good-chess-app-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachraetsel-kinder.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachraetsel-kinder.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/chess-puzzles-for-kids.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachraetsel-kinder.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-puzzles-for-kids.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schachfiguren-poster.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachfiguren-poster.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/en/guide/chess-pieces-poster.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://chessleo.de/ratgeber/schachfiguren-poster.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chessleo.de/en/guide/chess-pieces-poster.html"/>
   </url>
   <url>
     <loc>https://chessleo.de/schach-ag-grundschule.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://chessleo.de/ratgeber/schach-ag-gruenden.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
