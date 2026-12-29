@@ -2328,6 +2328,18 @@
         padding: 0.35rem 0.7rem;
         font-size: 0.78rem;
       }
+      /* Handy: gleich nach dem Titel das App-Bild, dann Text, Knöpfe und Preis; die drei Designs kommen zuletzt. */
+      .hero-visual {
+        display: contents;
+      }
+      .hero-visual .mockup-wrapper {
+        order: 4;
+        width: 100%;
+      }
+      .hero-switcher-wrap {
+        order: 7;
+        margin: 0.4rem 0 0;
+      }
       .maker-note a {
         display: block;
         margin: 0.3rem 0 0;
@@ -2772,6 +2784,23 @@
           if (event.key === 'ArrowRight') show(current + 1);
         });
         dialog.addEventListener('close', function () { shots[current].focus(); });
+      })();
+    </script>
+    <script>
+      // Am Handy stehen die drei Design-Knöpfe unter dem App-Bild. Ist es beim Antippen oben schon aus dem
+      // Fenster gerutscht, kommt es zurück ins Bild, sonst sähe man vom neuen Design nichts.
+      (function () {
+        var frame = document.querySelector('.hero-visual .mockup-frame');
+        var bar = document.querySelector('.sticky-nav');
+        if (!frame || !bar) return;
+        document.querySelectorAll('.hero-switch-btn').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var hidden = bar.offsetHeight + 12 - frame.getBoundingClientRect().top;
+            if (hidden <= 0) return;
+            var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollBy({ top: -hidden, behavior: calm ? 'instant' : 'smooth' });
+          });
+        });
       })();
     </script>
     <!-- DE-ONLY:END -->
