@@ -20,6 +20,12 @@ for name in xmas-zaubertisch-de xmas-zaubertisch-en xmas-zaubertisch-es xmas-zau
   cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 450 0 "$name.jpg" -o "$name.webp"
 done
 
+# Overview on the German start page (iPhone, 1206 x 2622): the card shows it 144 px wide, a click opens the large one.
+for name in lektion minispiel raetsel gegner sticker eltern; do
+  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 1000 0 "ueberblick-$name-de.png" -o "ueberblick-$name-de.webp"
+  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 440 0 "ueberblick-$name-de.png" -o "ueberblick-$name-de-thumb.webp"
+done
+
 # Logo is shown 148 px wide, contact badge 92 px, avatars 96 px: three times that is enough for every screen.
 cwebp -quiet -q 85 -m 6 -alpha_q 90 -resize 444 0 logo-artistic-transparent.png -o logo-artistic-transparent.webp
 cwebp -quiet -q 85 -m 6 -alpha_q 90 -resize 276 0 logo-print-dark.png -o logo-print-dark.webp
@@ -37,9 +43,5 @@ done
 cwebp -quiet -q 85 -m 6 -resize 330 0 app-icon.png -o app-icon-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 universal-family-banner.jpg -o universal-family-banner-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 chessleo-key-visual.jpg -o chessleo-key-visual-preview.webp
-
-# Overview on the German start page: the team at the board (up to 1180 px wide) and five kings from the piece sets.
-cwebp -quiet -q 80 -m 6 -resize 1800 0 chessleo-key-visual.jpg -o ueberblick-team.webp
-cwebp -quiet -q 84 -m 6 -alpha_q 90 ueberblick-koenige.png -o ueberblick-koenige.webp
 
 echo "WebP images rebuilt."
