@@ -62,21 +62,21 @@ TRAILER = {
     "de": {
         "name": "ChessLeo Academy – Schach lernen für Kinder (Trailer)",
         "description": "Die werbefreie Schachschule für Kinder von 6 bis 10 in 32 Sekunden: Coach Vogel liest alles "
-                       "vor, 5 Schulklassen, 28 Minispiele, 6.300+ Rätsel und Gegner, die mitwachsen.",
+                       "vor, 5 Schulklassen, 29 Minispiele, 6.300+ Rätsel und Gegner, die mitwachsen.",
     },
     "en": {
         "name": "ChessLeo Academy – Learn Chess for Kids (Trailer)",
         "description": "The ad-free chess school for kids aged 6 to 10 in 32 seconds: Coach Bird reads it all aloud, "
-                       "5 school grades, 28 mini-games, 6,300+ puzzles and opponents who grow with your child.",
+                       "5 school grades, 29 mini-games, 6,300+ puzzles and opponents who grow with your child.",
     },
     "fr": {
         "name": "ChessLeo Academy – Apprendre les échecs pour les enfants (Bande-annonce)",
         "description": "L’école d’échecs sans publicité pour les enfants de 6 à 10 ans en 32 secondes : Coach Oiseau "
-                       "lit tout à voix haute, 5 classes, 28 mini-jeux, 6 300+ énigmes et des adversaires à sa mesure.",
+                       "lit tout à voix haute, 5 classes, 29 mini-jeux, 6 300+ énigmes et des adversaires à sa mesure.",
     },
     "zh": {
         "name": "ChessLeo Academy – 儿童学国际象棋（32 秒宣传片）",
-        "description": "专为 6 至 10 岁儿童打造的无广告国际象棋小学：小鸟教练全程语音朗读，5 个进阶年级、28 款趣味小游戏、6,300+ 道战术谜题以及陪孩子一起成长的对弈伙伴。",
+        "description": "专为 6 至 10 岁儿童打造的无广告国际象棋小学：小鸟教练全程语音朗读，5 个进阶年级、29 款趣味小游戏、6,300+ 道战术谜题以及陪孩子一起成长的对弈伙伴。",
     },
 }
 TRAILER_UPLOAD_DATE = "2026-11-28T12:00:00+01:00"

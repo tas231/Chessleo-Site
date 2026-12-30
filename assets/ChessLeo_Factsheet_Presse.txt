@@ -36,7 +36,7 @@ Abschluss:          Ein persönliches druckbares Meister-Diplom nach bestandener
 
 MINISPIELE & RÄTSEL
 -------------------
-Minispiele:         28 Minispiele & Übungen zur spielerischen Vertiefung:
+Minispiele:         29 Minispiele & Übungen zur spielerischen Vertiefung:
                     Taktik-Detektive (Gabel, Matt, Abzug, Köder), Turm-Münzrausch (5 Stufen),
                     Feld-Ninja, Wachposten, Patt-Falle, Bauern-Krieg und Springer-Parcours
 Taktik-Rätsel:      6.300+ Taktik-Rätsel von 500 bis 2.500 Elo (inkl. täglichen Puzzles und Rätsel-Turm)

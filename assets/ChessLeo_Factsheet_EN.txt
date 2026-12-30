@@ -36,7 +36,7 @@ Graduation:         One personal printable Master Diploma upon passing the maste
 
 MINI-GAMES & PUZZLES
 --------------------
-Mini-Games:         28 Mini-Games & Drills for playful reinforcement:
+Mini-Games:         29 Mini-Games & Drills for playful reinforcement:
                     Tactics Detectives (Fork, Mate, Discovered Attack, Decoy), Rook Coin Rush (5 levels),
                     Square Ninja, Lookout, Stalemate Trap, Pawn War, and Knight’s Course
 Tactic Puzzles:     6,300+ tactic puzzles from 500 to 2,500 Elo (including daily puzzles and puzzle tower)
