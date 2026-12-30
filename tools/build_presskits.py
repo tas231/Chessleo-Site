@@ -42,7 +42,7 @@ STAND = "07.12.2026"
 # again). All 7 kits rebuilt on 2026-12-02 with the new Staunton piece set.
 # All 7 rebuilt again on 2026-12-07: README licence line names „Schachbuch“ (since 2026-12-05), factsheets DE/EN/
 # ZH-Hant say „4 Gegner, Titan in 5 Stufen“ with the measured ChessLeo-Elo values.
-STAND_BY_LANG: dict[str, str] = {}
+STAND_BY_LANG: dict[str, str] = {"en": "30.12.2026", "fr": "30.12.2026"}  # factsheets: names as in the app
 
 # In-game screenshots that must not appear before the matching release (empty: the sticker album is live since 1.0.5).
 NOT_YET_RELEASED: set[str] = set()

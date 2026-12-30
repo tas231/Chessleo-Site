@@ -29,7 +29,7 @@ Coach & Mentor:     Coach Bird reads every lesson aloud – also for kids who ca
 Curriculum:         Prologue 'What is Chess?' (6 interactive pages) plus 5 progressive grades:
                     • Grade 1: The chessboard, movement of all pieces from pawn to queen, en passant (ninja special rule)
                     • Grade 2: Piece values, golden opening rules (center, develop pieces, castling), and first tactics (knight fork, pin, skewer)
-                    • Grade 3: First checkmate patterns (ladder mate, kiss of death), recognizing and defending scholar's mate, Italian game
+                    • Grade 3: First checkmate patterns (staircase mate, kiss of death), recognizing and defending scholar's mate, Italian game
                     • Grade 4: 7 master checkmate patterns (back rank mate, smothered mate, swallow's tail, etc.) and the master exam with Coach Bird
                     • Grade 5: Endgames (opposition, key squares, fortress, skewer in rook endgames) – unlocks after passing the master exam
 Graduation:         One personal printable Master Diploma upon passing the master exam at the end of Grade 4 (printable via AirPrint)
@@ -37,8 +37,8 @@ Graduation:         One personal printable Master Diploma upon passing the maste
 MINI-GAMES & PUZZLES
 --------------------
 Mini-Games:         28 Mini-Games & Drills for playful reinforcement:
-                    Tactics Detectives (Fork, Mate, Discovered Attack, Decoy), Rook’s Coin Rush (5 levels),
-                    Square Ninja, Lookout, Stalemate Trap, Pawn Wars, and Knight’s Course
+                    Tactics Detectives (Fork, Mate, Discovered Attack, Decoy), Rook Coin Rush (5 levels),
+                    Square Ninja, Lookout, Stalemate Trap, Pawn War, and Knight’s Course
 Tactic Puzzles:     6,300+ tactic puzzles from 500 to 2,500 Elo (including daily puzzles and puzzle tower)
 
 GAME MODES & VISUAL WORLDS
