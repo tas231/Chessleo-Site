@@ -319,6 +319,12 @@ def build_page(source, i18n, lang, root_description):
             gameplay = 'id="gameplay' in tag
             suffix = MEDIA_LANG.get(lang, lang) if gameplay else lang
             tag = tag.replace("-de.webp", f"-{suffix}.webp").replace("-de.mp4", f"-{suffix}.mp4")
+        if 'class="store-badge-img"' in tag:
+            # Apple's badge has another width in every language; the attributes keep the page from jumping.
+            svg = (ROOT / "assets" / "appstore" / f"badge-{lang}.svg").read_text(encoding="utf-8")
+            width, height = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
+            tag = tag.replace("badge-de.svg", f"badge-{lang}.svg")
+            tag = re.sub(r'width="\d+" height="56"', f'width="{round(width / height * 56)}" height="56"', tag)
         return tag
 
     page = re.sub(r"<(img|video|source)\b[^>]*>", localize_media, page)

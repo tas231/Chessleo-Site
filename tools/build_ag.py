@@ -994,9 +994,9 @@ def schulantrag():
     texte = "".join(f'<div class="box tint"><b>{esc(k)}</b><p>{esc(t)}</p></div>' for k, t in C.SCHULANTRAG_TEXTE)
     body = (f'<div class="sheet"><img class="coach" src="{image_uri(ROOT / "assets" / "coach-vogel-freigestellt-preview.webp", 420)}" alt="">'
             f'<div class="kicker">Für Schulen · {esc(C.SCHULANTRAG_STAND)}</div>'
-            f'<h1 style="margin:1mm 0 1.6mm">ChessLeo auf Schul-iPads</h1>'
-            f'<p class="lead">In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf die '
-            f'Schul-iPads. Hier stehen die Angaben, nach denen solche Formulare fragen. Alles darf übernommen werden.</p>'
+            f'<h1 style="margin:1mm 0 1.6mm">ChessLeo auf dem Schul-iPad</h1>'
+            f'<p class="lead">In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf das '
+            f'Schul-iPad. Hier stehen die Angaben, nach denen solche Formulare fragen. Alles darf übernommen werden.</p>'
             f'<h3>Angaben zur App</h3><table>{app}</table>'
             f'<h3>Daten, Werbung und Käufe</h3><table>{fragen}</table>'
             f'<h3>Textbausteine zum Übernehmen</h3>{texte}'
@@ -1130,7 +1130,7 @@ def main():
                  "Schach-AG, Kopiervorlagen", PDF_KOPIEN),
                 ("elternbrief", "Schach-AG: Elternbrief", ELTERN_CSS, elternbrief(), "Schach-AG, Elternbrief",
                  PDF_ELTERN),
-                ("schulantrag", "ChessLeo auf Schul-iPads: Angaben für den App-Antrag", ANTRAG_CSS, schulantrag(),
+                ("schulantrag", "ChessLeo auf dem Schul-iPad: Angaben für den App-Antrag", ANTRAG_CSS, schulantrag(),
                  "Infoblatt für Schulen", PDF_ANTRAG)]
         if args.only:
             docs = [d for d in docs if d[0] == args.only]
