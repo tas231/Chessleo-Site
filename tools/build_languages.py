@@ -328,6 +328,9 @@ def build_page(source, i18n, lang, root_description):
         return tag
 
     page = re.sub(r"<(img|video|source)\b[^>]*>", localize_media, page)
+    # App pictures of the overview, the chess school and the game analysis: same name, one file per language. Not only in
+    # <img>: the overview buttons name their large picture in data-large.
+    page = re.sub(r"(/assets/(?:ueberblick-[a-z]+|schule-[a-z]+|partieanalyse))-de\b", rf"\g<1>-{lang}", page)
 
     # The press page exists in German and English only; every other language links the English one.
     if lang != "de":

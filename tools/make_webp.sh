@@ -20,15 +20,20 @@ for name in xmas-zaubertisch-de xmas-zaubertisch-en xmas-zaubertisch-es xmas-zau
   cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 450 0 "$name.jpg" -o "$name.webp"
 done
 
-# Overview on the German start page (iPad, landscape, 1640 x 1192): the card shows it up to 480 px wide, a click opens the large one.
-for name in lektion minispiel raetsel gegner sticker eltern; do
-  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 1400 0 "ueberblick-$name-de.png" -o "ueberblick-$name-de.webp"
-  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 800 0 "ueberblick-$name-de.png" -o "ueberblick-$name-de-thumb.webp"
-done
-
-# German start page: lessons in the school section and the game review (iPad, landscape, 2360 x 1536).
-for name in schule-prolog schule-laeufer schule-italienisch partieanalyse; do
-  cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 1400 0 "$name-de.png" -o "$name-de.webp"
+# Start pages: six overview cards (iPad, landscape, 1640 x 1192; shown up to 480 px wide, a click opens the large one),
+# three lessons and the game analysis (iPad, landscape, 2360 x 1536). Only the German originals are in the repository; those
+# of the other languages (about 80 MB) are in the app folder, RawAssets/Advertisement/Website-Bilder. To rebuild one,
+# copy its PNG to assets/ first; a missing PNG leaves the WebP as it is.
+for lang in de en es fr tr zh zh-hant; do
+  for name in lektion minispiel raetsel gegner sticker eltern; do
+    [ -f "ueberblick-$name-$lang.png" ] || continue
+    cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 1400 0 "ueberblick-$name-$lang.png" -o "ueberblick-$name-$lang.webp"
+    cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 800 0 "ueberblick-$name-$lang.png" -o "ueberblick-$name-$lang-thumb.webp"
+  done
+  for name in schule-prolog schule-laeufer schule-italienisch partieanalyse; do
+    [ -f "$name-$lang.png" ] || continue
+    cwebp -quiet -q 82 -m 6 -sharp_yuv -resize 1400 0 "$name-$lang.png" -o "$name-$lang.webp"
+  done
 done
 
 # Logo is shown 148 px wide, contact badge 92 px, avatars 96 px: three times that is enough for every screen.
