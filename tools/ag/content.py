@@ -1005,7 +1005,7 @@ SCHOOL_FACTS = [
                  "Freunden über Game Center und der Link zum Bewerten."),
 ]
 
-# Infoblatt „ChessLeo auf Schul-iPads“ (27.12.2026): Angaben für den App-Antrag beim Schulträger. Die Fragen kommen aus
+# Infoblatt „ChessLeo auf dem Schul-iPad“ (27.12.2026): Angaben für den App-Antrag beim Schulträger. Die Fragen kommen aus
 # echten Formularen (Bremen, Bayern, Hamm). Nur Tatsachen aus App und App Store, keine rechtliche Bewertung.
 SCHULANTRAG_STAND = "Version 1.0.11, Dezember 2026"
 SCHULANTRAG_APP = [
@@ -1042,7 +1042,7 @@ SCHULANTRAG_TEXTE = [
      "Schach-AG oder Ganztag, Jahrgangsstufen 1 bis 4. Ein iPad am Beamer zeigt höchstens 7 Minuten je Treffen die neue "
      "Figur. Danach lösen die Kinder Rätsel auf Papier und spielen am Brett. Grundlage ist der kostenlose Grundkurs in "
      "6 Treffen von chessleo.de."),
-    ("Einsatz auf Kinder-iPads (eine Lizenz je Gerät)",
+    ("Einsatz mit einem iPad je Kind (eine Lizenz je Gerät)",
      "Freiarbeit oder Ganztag, Jahrgangsstufen 1 bis 4. Jedes Kind geht die Lektionen im eigenen Tempo durch und nimmt "
      "immer dasselbe iPad, weil der Spielstand auf dem Gerät bleibt."),
 ]

@@ -331,13 +331,13 @@ def render(C, web_board, describe, esc, counts):
     add(f"""
     <h2>Gut zu wissen für Schulen</h2>
     <ul>{facts}</ul>
-    <h3 id="schul-ipads">Die App auf Schul-iPads beantragen</h3>
-    <p>In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf die Schul-iPads. Das
+    <h3 id="schul-ipads">Die App fürs Schul-iPad beantragen</h3>
+    <p>In vielen Orten kommt eine App nur auf Antrag beim Schulträger oder Medienzentrum auf das Schul-iPad. Das
     Infoblatt hat die Antworten auf die üblichen Fragen und fertige Textbausteine.</p>
     <div class="downloads one">
       <a class="download" href="/downloads/chessleo-schul-ipads-app-antrag.pdf">
-        <img src="/assets/schach-ag/schulantrag-seite-1.webp" width="700" height="990" alt="Infoblatt „ChessLeo auf Schul-iPads“" loading="lazy">
-        <div><strong>Infoblatt „ChessLeo auf Schul-iPads“</strong>
+        <img src="/assets/schach-ag/schulantrag-seite-1.webp" width="700" height="990" alt="Infoblatt „ChessLeo auf dem Schul-iPad“" loading="lazy">
+        <div><strong>Infoblatt „ChessLeo auf dem Schul-iPad“</strong>
         <span>1 Seite: Angaben zur App, Daten und Käufen, dazu Kurzbeschreibung und Einsatz zum Übernehmen.</span></div>
         <span class="get">PDF laden</span>
       </a>
