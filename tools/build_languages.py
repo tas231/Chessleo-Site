@@ -57,6 +57,9 @@ PRESS_URLS = {"de": "https://chessleo.de/presse.html", "en": "https://chessleo.d
 # <!-- TRAILER:BEGIN --> … <!-- TRAILER:END --> block.
 # Source: scripts/build_trailer.py in the app repo (YouTube master, re-encoded for the web at 1080p).
 TRAILER_LANGS = ("de", "en", "fr", "zh")
+# The button "Hear Coach Bird" (2026-12-31): only the languages whose lessons are recorded in the app. The others use the
+# device's own voice and lose the <!-- VOICE:BEGIN --> … <!-- VOICE:END --> block. Files: assets/coach-voice-<lang>.mp3.
+VOICE_LANGS = ("de", "en", "zh", "zh-hant")
 TRAILER_BLOCKS = 2  # the button next to the App Store button and the video window
 TRAILER = {
     "de": {
@@ -307,6 +310,10 @@ def build_page(source, i18n, lang, root_description):
         page, removed = re.subn(r"[ \t]*<!-- TRAILER:BEGIN -->.*?<!-- TRAILER:END -->\n", "", page, flags=re.S)
         if removed != TRAILER_BLOCKS:
             sys.exit(f"index.html: {removed} TRAILER blocks found, expected {TRAILER_BLOCKS}")
+    if lang not in VOICE_LANGS:
+        page, removed = re.subn(r"[ \t]*<!-- VOICE:BEGIN -->.*?<!-- VOICE:END -->\n", "", page, flags=re.S)
+        if removed != 1:
+            sys.exit(f"index.html: {removed} VOICE blocks found, expected 1")
     page, count = translate_body(page, i18n, lang)
     page = translate_attributes(page, i18n, lang)
 
@@ -331,6 +338,8 @@ def build_page(source, i18n, lang, root_description):
     # App pictures of the overview, the chess school and the game analysis: same name, one file per language. Not only in
     # <img>: the overview buttons name their large picture in data-large.
     page = re.sub(r"(/assets/(?:ueberblick-[a-z]+|schule-[a-z]+|partieanalyse))-de\b", rf"\g<1>-{lang}", page)
+
+    page = page.replace("/assets/coach-voice-de.mp3", f"/assets/coach-voice-{lang}.mp3")
 
     # The press page exists in German and English only; every other language links the English one.
     if lang != "de":
