@@ -2433,6 +2433,111 @@
       }
     }
   </style>
+  <!-- DE-ONLY:BEGIN -->
+  <style>
+    /* „Ein Brett für jeden Bildschirm“ (#geraete): Apples Originalrahmen, alle im selben Maßstab. --mm = Pixel je Millimeter,
+       --w = Breite des Geräts in mm. Apple verlangt: nicht kippen, nicht überlappen, kein Schatten auf dem Gerät, im
+       richtigen Größenverhältnis, mindestens 200 px hoch (developer.apple.com/app-store/marketing/guidelines). */
+    .device-grid {
+      --mm: 1.72;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .device-tile {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.25rem 1.5rem 2.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.75rem;
+      text-align: center;
+    }
+    .device-tile.is-mac { grid-column: span 8; }
+    .device-tile.is-iphone { grid-column: span 4; }
+    .device-tile h3,
+    .device-stage h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+    .device-tile p,
+    .device-stage p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-wrap: balance;
+    }
+    .device-shots {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1.1rem;
+      margin-top: auto;
+    }
+    .device-shots img {
+      display: block;
+      flex: none;
+      width: calc(var(--mm) * var(--w) * 1px);
+      height: auto;
+    }
+    .device-stage {
+      margin-top: 1.25rem;
+      padding: 3rem 1.5rem 3.5rem;
+      border: 1px solid var(--card-border);
+      border-radius: 1.75rem;
+      background: radial-gradient(60% 65% at 50% 58%, #1b2a4a 0%, #0b1120 100%);
+      text-align: center;
+    }
+    .device-stage h3 { font-size: 2rem; }
+    .device-stage p { font-size: 1.1rem; }
+    .device-stage img {
+      display: block;
+      width: min(100%, 720px);
+      height: auto;
+      margin: 2.5rem auto 0;
+    }
+    @media (max-width: 1139px) {
+      .device-tile.is-mac,
+      .device-tile.is-duo { grid-column: span 12; }
+      .device-tile.is-ipad { grid-column: span 8; }
+    }
+    /* Handy: ein Gerät je Karte, so groß wie möglich. Das zugeklappte Duo fällt weg, sonst wären beide zu klein. */
+    @media (max-width: 799px) {
+      .device-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .device-grid,
+      .device-stage { margin-inline: -0.75rem; }
+      .device-tile {
+        gap: 1.5rem;
+        padding: 1.75rem 0 2rem;
+      }
+      .device-tile > div:first-child { padding: 0 1.1rem; }
+      .device-tile h3 { font-size: 1.3rem; }
+      .device-shots { width: 100%; }
+      .device-shots img { width: min(100%, var(--phone)); }
+      .device-shots .is-closed { display: none; }
+      .device-stage { padding: 2rem 0.6rem 2.25rem; }
+      .device-stage h3 { font-size: 1.5rem; }
+      .device-stage p { font-size: 1rem; padding: 0 0.5rem; }
+      .device-stage img { margin-top: 1.5rem; }
+    }
+  </style>
+  <!-- DE-ONLY:END -->
 </head>
 <body>
 
@@ -2865,6 +2970,77 @@
       </div>
     </section>
 
+    <!-- DE-ONLY:BEGIN -->
+    <!-- GERÄTE: Kacheln und Duo-Bühne (Nutzer 02.01.2027: „live erst mit der nächsten Version“).
+         SPERRE: Der Abschnitt steckt in einem <template> und erscheint nur auf preview.chessleo.de und lokal. Auf chessleo.de
+         bleibt er unsichtbar und lädt keine Bilder, auch wenn preview nach main geht. Grund: Die Bilder des iPhone Duo zeigen
+         das Layout der Version nach 1.0.12.
+         FREISCHALTEN, sobald diese Version im Store ist (iOS und Mac): die Zeilen <template …> und </template> und das Skript
+         darunter löschen. Bilder: assets/geraete-<name>-de.webp, Originale und Werkzeug nur lokal im App-Ordner,
+         RawAssets/Advertisement/Website-Bilder/2027-01-02_geraete. -->
+    <template id="devicesNextVersion">
+    <section id="geraete">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">iPhone, iPad &amp; Mac</span>
+          <h2 class="section-title">Ein Brett für jeden Bildschirm</h2>
+          <p class="section-desc">Ein Kauf gilt für alle Geräte, und das Brett passt sich jedem Bildschirm an.</p>
+        </div>
+        <ul class="device-grid">
+          <li class="device-tile is-mac">
+            <div>
+              <h3>Das ganz große Brett</h3>
+              <p>Am Mac hast du Brett, Notation und Tipp zugleich im Blick.</p>
+            </div>
+            <div class="device-shots">
+              <img src="/assets/geraete-mac-de.webp?v=1" srcset="/assets/geraete-mac-de-klein.webp?v=1 1000w, /assets/geraete-mac-de.webp?v=1 1876w" sizes="(max-width: 799px) 94vw, 625px" alt="ChessLeo auf dem MacBook Air: eine Partie gegen Leo mit großem Brett und Notation" width="1876" height="1137" loading="lazy" style="--w: 363.4; --phone: 96%">
+            </div>
+          </li>
+          <li class="device-tile is-iphone">
+            <div>
+              <h3>Die Partie für unterwegs</h3>
+              <p>Auf dem iPhone bleibt alles Wichtige nah am Brett.</p>
+            </div>
+            <div class="device-shots">
+              <img src="/assets/geraete-iphone-de.webp?v=1" alt="ChessLeo auf dem iPhone 18 Pro: dieselbe Partie im Hochformat" width="510" height="1053" loading="lazy" style="--w: 72.7; --phone: 9.5rem">
+            </div>
+          </li>
+          <li class="device-tile is-ipad">
+            <div>
+              <h3>Der Zaubertisch</h3>
+              <p>Auf dem iPad beginnt hier jedes Abenteuer.</p>
+            </div>
+            <div class="device-shots">
+              <img src="/assets/geraete-ipad-de.webp?v=1" srcset="/assets/geraete-ipad-de-klein.webp?v=1 860w, /assets/geraete-ipad-de.webp?v=1 1280w" sizes="(max-width: 799px) 84vw, 428px" alt="ChessLeo auf dem iPad Air: der gemalte Zaubertisch mit Coach Vogel, Rätsel-Turm und Schach-Grundschule" width="1280" height="923" loading="lazy" style="--w: 248.6; --phone: 92%">
+            </div>
+          </li>
+          <li class="device-tile is-duo">
+            <div>
+              <h3>Klein in der Tasche, groß im Spiel</h3>
+              <p>Klapp das iPhone Duo auf, und das Brett wächst mit.</p>
+            </div>
+            <div class="device-shots">
+              <img class="is-closed" src="/assets/geraete-duo-zu-de.webp?v=1" alt="ChessLeo auf dem zugeklappten iPhone Duo" width="500" height="699" loading="lazy" style="--w: 84.5">
+              <img src="/assets/geraete-duo-offen-de.webp?v=1" alt="ChessLeo auf dem aufgeklappten iPhone Duo: links das Brett, rechts Gegner und Notation" width="1000" height="717" loading="lazy" style="--w: 176.3; --phone: 88%">
+            </div>
+          </li>
+        </ul>
+        <div class="device-stage">
+          <h3>Aufklappen und lernen</h3>
+          <p>Schachschule auf dem iPhone Duo: links das Brett, rechts erklärt Coach Vogel.</p>
+          <img src="/assets/geraete-duo-buch-de.webp?v=1" srcset="/assets/geraete-duo-buch-de-klein.webp?v=1 1050w, /assets/geraete-duo-buch-de.webp?v=1 2100w" sizes="(max-width: 799px) 90vw, 720px" alt="Halb aufgeklapptes iPhone Duo mit der Lektion zur Italienischen Partie: links das Brett mit den vier goldenen Feldern, rechts Coach Vogel" width="2100" height="1660" loading="lazy">
+        </div>
+      </div>
+    </section>
+    </template>
+    <script>
+      (function () {
+        if (['preview.chessleo.de', 'localhost', '127.0.0.1'].indexOf(location.hostname) < 0) return;
+        var next = document.getElementById('devicesNextVersion');
+        next.parentNode.replaceChild(next.content, next);
+      })();
+    </script>
+    <!-- DE-ONLY:END -->
     <dialog class="shot-dialog" id="shotDialog" aria-label="App-Bild in groß" data-i18n-aria-label="shot_label">
       <button type="button" class="shot-close" id="shotClose" aria-label="Bild schließen" data-i18n-aria-label="shot_close">✕</button>
       <img id="shotImage" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1400" height="1018">

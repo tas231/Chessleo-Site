@@ -54,4 +54,15 @@ cwebp -quiet -q 85 -m 6 -resize 330 0 app-icon.png -o app-icon-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 universal-family-banner.jpg -o universal-family-banner-preview.webp
 cwebp -quiet -q 80 -m 6 -resize 1200 0 chessleo-key-visual.jpg -o chessleo-key-visual-preview.webp
 
+# Devices section (#geraete, German only so far): Apple's own frames with real app screens, on a transparent background. The PNG
+# originals are only in the app folder, RawAssets/Advertisement/Website-Bilder/2027-01-02_geraete/website; copy one here to
+# rebuild it. Three pictures have a smaller copy for phones.
+for entry in "mac 1876 1000" "ipad 1280 860" "duo-buch 2100 1050" "iphone 510" "duo-zu 500" "duo-offen 1000"; do
+  set -- $entry
+  [ -f "geraete-$1-de.png" ] || continue
+  cwebp -quiet -q 86 -alpha_q 100 -m 6 -sharp_yuv -resize "$2" 0 "geraete-$1-de.png" -o "geraete-$1-de.webp"
+  [ -n "${3:-}" ] || continue
+  cwebp -quiet -q 86 -alpha_q 100 -m 6 -sharp_yuv -resize "$3" 0 "geraete-$1-de.png" -o "geraete-$1-de-klein.webp"
+done
+
 echo "WebP images rebuilt."
