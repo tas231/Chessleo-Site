@@ -2536,6 +2536,43 @@
       .device-stage p { font-size: 1rem; padding: 0 0.5rem; }
       .device-stage img { margin-top: 1.5rem; }
     }
+    /* Spielvideo und Partie-Analyse im Rahmen des iPad Air. Kein Hintergrund und kein Schatten: Apple erlaubt beides nicht
+       am Gerät. Die Prozentwerte sind die Bildschirmöffnung des Rahmens plus 2 Pixel, die Kante liegt unter dem Rahmen. */
+    .device-shot {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .device-shot > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .device-shot p {
+      margin: 0.9rem 0 0;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .ipad-frame {
+      position: relative;
+      aspect-ratio: 2584 / 1864;
+    }
+    .ipad-frame video {
+      position: absolute;
+      left: 4.334%;
+      top: 6.009%;
+      width: 91.486%;
+      height: 88.197%;
+      object-fit: cover;
+    }
+    .ipad-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
   </style>
   <!-- DE-ONLY:END -->
 </head>
@@ -3338,6 +3375,21 @@
 
         <!-- SPLIT SHOWCASE: Freies Spiel / Gameplay Video -->
         <div class="showcase-split">
+          <!-- DE-ONLY:BEGIN -->
+          <!-- Apples Originalrahmen (iPad Air): Der Rahmen liegt als Bild über dem Video und bleibt unbewegt und unverdeckt, darum
+               steht der Bildtext darunter. Aufgenommen am 02.01.2027 mit App-Version 1.0.12. gameplay-preview-de.mp4 bleibt
+               liegen, darauf zeigen Links in Einreichungen. Die Kennung gameplayVideo startet das Video (Skript am Seitenende). -->
+          <div class="device-shot">
+            <div class="ipad-frame">
+              <video id="gameplayVideo" width="1652" height="1148" loop muted playsinline preload="none" poster="/assets/geraete-spiel-de.webp?v=1" aria-label="ChessLeo auf dem iPad Air: eine Partie gegen Leo. Coach Vogel gibt erst einen Hinweis und zeigt dann den Zug.">
+                <source src="/assets/geraete-spiel-de.mp4?v=1" type="video/mp4">
+              </video>
+              <img src="/assets/geraete-ipad-rahmen.webp?v=1" alt="" width="1808" height="1305" loading="lazy">
+            </div>
+            <p>Schachpartie gegen Leo</p>
+          </div>
+          <!-- DE-ONLY:END -->
+          <!-- ONLY:en,es,fr,tr,zh,zh-hant
           <div class="showcase-img-wrap" style="position: relative;">
             <video id="gameplayVideo" width="1280" height="960" loop muted playsinline preload="none" poster="/assets/screen-freeplay-de.webp?v=20261202" style="width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 0 20px 45px rgba(0,0,0,0.65); border: 2px solid var(--card-border); display: block;">
               <source id="gameplayVideoSource" src="/assets/gameplay-preview-de.mp4?v=20261202" type="video/mp4">
@@ -3345,6 +3397,7 @@
             </video>
             <div class="screen-badge" data-i18n="screen_badge_freeplay" style="position: absolute; bottom: 1.25rem; left: 1.25rem; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.18); padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.88rem; color: #f8fafc; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.5); pointer-events: none;">Schachpartie gegen Leo</div>
           </div>
+          ONLY:END -->
           <div class="showcase-content">
             <span class="section-tag" style="background: var(--emerald-bg); color: var(--emerald);" data-i18n="showcase_coach_tag">Interaktiver Coach</span>
             <h3 data-i18n="showcase_coach_title">Coach Vogel erklärt jeden Zug – freundlich und geduldig</h3>
@@ -3355,9 +3408,16 @@
 
         <!-- SPLIT SHOWCASE: Partie-Analyse (Bild je Sprache: iPad-Simulator, eigene Partie gegen Lina) -->
         <div class="showcase-split" id="partieanalyse" style="direction: rtl;">
+          <!-- DE-ONLY:BEGIN -->
+          <div class="device-shot" style="direction: ltr;">
+            <img src="/assets/geraete-analyse-de.webp?v=1" srcset="/assets/geraete-analyse-de-klein.webp?v=1 1100w, /assets/geraete-analyse-de.webp?v=1 1808w" sizes="(max-width: 700px) 92vw, 640px" width="1808" height="1305" alt="Partie-Analyse nach einer Partie gegen Lina: Alle Züge sind bewertet, beim Fehler im 11. Zug heißt es „Finde einen besseren Zug“" data-i18n-alt="analysis_alt" loading="lazy">
+          </div>
+          <!-- DE-ONLY:END -->
+          <!-- ONLY:en,es,fr,tr,zh,zh-hant
           <div class="showcase-img-wrap" style="direction: ltr;">
             <img src="/assets/partieanalyse-de.webp?v=2" width="1400" height="911" alt="Partie-Analyse nach einer Partie gegen Lina: Alle Züge sind bewertet, beim Fehler im 11. Zug heißt es „Finde einen besseren Zug“" data-i18n-alt="analysis_alt" loading="lazy">
           </div>
+          ONLY:END -->
           <div class="showcase-content" style="direction: ltr;">
             <span class="section-tag" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;" data-i18n="analysis_tag">Nach der Partie</span>
             <h3 data-i18n="analysis_title">Partie-Analyse: Aus Fehlern werden Rätsel</h3>
